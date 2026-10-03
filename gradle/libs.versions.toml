@@ -1,0 +1,44 @@
+[versions]
+# Kotlin follows the version Spring Boot 4.1 is built and tested against.
+kotlin = "2.3.21"
+spring-boot = "4.1.1"
+kotest = "6.2.5"
+jgit = "7.8.0.202609011348-r"
+jte = "3.2.4"
+springdoc = "3.1.1"
+wiremock = "3.13.2"
+playwright = "1.63.0"
+htmx = "2.0.11"
+
+[libraries]
+# Versions managed by the Spring Boot BOM are omitted.
+spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-starter-jdbc = { module = "org.springframework.boot:spring-boot-starter-jdbc" }
+spring-boot-starter-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-starter-webmvc-test = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
+spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-testcontainers" }
+flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql" }
+postgresql = { module = "org.postgresql:postgresql" }
+jackson-kotlin = { module = "tools.jackson.module:jackson-module-kotlin" }
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
+testcontainers-junit = { module = "org.testcontainers:testcontainers-junit-jupiter" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
+jgit = { module = "org.eclipse.jgit:org.eclipse.jgit", version.ref = "jgit" }
+jgit-ssh = { module = "org.eclipse.jgit:org.eclipse.jgit.ssh.apache", version.ref = "jgit" }
+jte-kotlin = { module = "gg.jte:jte-kotlin", version.ref = "jte" }
+jte-spring = { module = "gg.jte:jte-spring-boot-starter-4", version.ref = "jte" }
+springdoc = { module = "org.springdoc:springdoc-openapi-starter-webmvc-api", version.ref = "springdoc" }
+wiremock = { module = "org.wiremock:wiremock-standalone", version.ref = "wiremock" }
+playwright = { module = "com.microsoft.playwright:playwright", version.ref = "playwright" }
+htmx = { module = "org.webjars.npm:htmx.org", version.ref = "htmx" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+jte = { id = "gg.jte.gradle", version.ref = "jte" }
