@@ -104,7 +104,7 @@ id,date,description,amount,balance,owner,type,kind,rate,status
 | `rate` | Monthly rate as a decimal with 4 places (e.g. `0.0200`) on **app-posted** interest rows. Blank otherwise (imported interest labels are unreliable, R-18; D-50). |
 | `status` | `posted` \| `void` (D-45). |
 
-**File order:** ascending `date`; same-day ties ordered by owner (Connor, Kathleen, Elizabeth), then Spending before Savings, then order of insertion. Same-day Savings: allowance before interest. This matches D-26.
+**File order:** ascending `date`, then owner (Connor, Kathleen, Elizabeth), then Spending before Savings (D-26). Rows with the same date, owner and account keep **insertion order**: that's sheet order for the seed and posting order for app rows, so a Sunday's allowance comes before that day's interest because it's posted first. Line endings are **CRLF** (RFC 4180, as in the seed). The data repo's `.gitattributes` marks `*.csv -text`.
 
 **Migrating v1 to v2 (one time, on the first API start that sees a v1 header)**, D-50:
 - `Beginning Balance` → `opening`; `Allowance…` with amount > 0 → `allowance`; `Interest (…` → `interest`; `Audit…` → `adjustment`; everything else → `deposit` if amount > 0, otherwise `withdrawal`. "Everything else" includes "HouseBank Interest on Loan" (−) and the **5 negative `Allowance` rows** (R-28), which become `withdrawal`.

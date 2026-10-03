@@ -9,3 +9,10 @@ dependencies {
     testImplementation(libs.kotest.assertions)
     testRuntimeOnly(libs.junit.launcher)
 }
+
+tasks.test {
+    // Golden tests read the frozen seed (D-56) and exercise ops/init-data-repo.sh.
+    systemProperty("kinderledger.root", rootProject.projectDir.absolutePath)
+    inputs.file(rootProject.file("wip/export/kinder-ledger.csv"))
+    inputs.file(rootProject.file("ops/init-data-repo.sh"))
+}
