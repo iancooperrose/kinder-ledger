@@ -7,12 +7,12 @@ import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.context.annotation.Import
 import org.springframework.jdbc.core.simple.JdbcClient
 
-@SpringBootTest
+@SpringBootTest(properties = ["ledger.data-dir=build/no-data-repo"])
 @Import(TestcontainersConfiguration::class)
 class LedgerApiApplicationTest(@Autowired private val jdbc: JdbcClient) {
 
     @Test
-    fun `context loads against postgres 18`() {
+    fun `context loads against postgres 18 even without a data repo`() {
         jdbc.sql("show server_version").query(String::class.java).single() shouldStartWith "18."
     }
 }

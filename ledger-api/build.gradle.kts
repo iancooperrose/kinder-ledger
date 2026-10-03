@@ -15,6 +15,7 @@ dependencies {
     implementation(libs.spring.boot.starter.flyway)
     implementation(libs.jackson.kotlin)
     implementation(libs.kotlin.reflect)
+    implementation(libs.jgit)
     runtimeOnly(libs.flyway.postgresql)
     runtimeOnly(libs.postgresql)
 
@@ -26,4 +27,10 @@ dependencies {
     testImplementation(libs.testcontainers.junit)
     testImplementation(libs.kotest.assertions)
     testRuntimeOnly(libs.junit.launcher)
+}
+
+tasks.test {
+    // Integration tests seed a temp data repo from the frozen seed (D-56).
+    systemProperty("kinderledger.root", rootProject.projectDir.absolutePath)
+    inputs.file(rootProject.file("wip/export/kinder-ledger.csv"))
 }
