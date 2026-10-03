@@ -1,0 +1,933 @@
+date,description,amount,balance,owner,type
+2012-04-08,Beginning Balance,1.00,1.00,Connor Bouchard,Savings
+2012-04-15,Allowance,1.00,2.00,Connor Bouchard,Savings
+2012-04-22,Allowance,1.00,3.00,Connor Bouchard,Savings
+2012-04-29,Allowance,1.00,4.00,Connor Bouchard,Savings
+2012-04-29,Interest (26.82% APR),0.08,4.08,Connor Bouchard,Savings
+2012-05-06,Allowance,1.00,5.08,Connor Bouchard,Savings
+2012-05-13,Allowance,1.00,6.08,Connor Bouchard,Savings
+2012-05-20,Allowance,1.00,7.08,Connor Bouchard,Savings
+2012-05-27,Allowance,1.00,8.08,Connor Bouchard,Savings
+2012-05-27,Interest (26.82% APR),0.16,8.24,Connor Bouchard,Savings
+2012-06-03,Allowance,1.00,9.24,Connor Bouchard,Savings
+2012-06-10,Allowance,1.00,10.24,Connor Bouchard,Savings
+2012-06-17,Allowance,1.00,11.24,Connor Bouchard,Savings
+2012-06-24,Allowance,1.00,12.24,Connor Bouchard,Savings
+2012-06-24,Interest (26.82% APR),0.25,12.49,Connor Bouchard,Savings
+2012-07-01,Allowance,1.00,13.49,Connor Bouchard,Savings
+2012-07-08,Allowance,1.00,14.49,Connor Bouchard,Savings
+2012-07-15,Allowance,1.00,15.49,Connor Bouchard,Savings
+2012-07-22,Allowance,1.00,16.49,Connor Bouchard,Savings
+2012-07-29,Allowance,1.00,17.49,Connor Bouchard,Savings
+2012-07-29,Interest (26.82% APR),0.35,17.84,Connor Bouchard,Savings
+2012-08-05,Allowance,1.00,18.84,Connor Bouchard,Savings
+2012-08-12,Allowance,1.00,19.84,Connor Bouchard,Savings
+2012-08-19,Allowance,1.00,20.84,Connor Bouchard,Savings
+2012-08-26,Allowance,1.00,21.84,Connor Bouchard,Savings
+2012-08-26,Interest (26.82% APR),0.43,22.27,Connor Bouchard,Savings
+2012-09-02,Allowance,1.00,23.27,Connor Bouchard,Savings
+2012-09-09,Allowance,1.00,24.27,Connor Bouchard,Savings
+2012-09-16,Allowance,1.00,25.27,Connor Bouchard,Savings
+2012-09-23,Allowance,1.00,26.27,Connor Bouchard,Savings
+2012-09-30,Allowance,1.00,27.27,Connor Bouchard,Savings
+2012-09-30,Interest (26.82% APR),0.55,27.82,Connor Bouchard,Savings
+2012-10-07,Allowance,1.00,28.82,Connor Bouchard,Savings
+2012-10-14,Allowance,1.00,29.82,Connor Bouchard,Savings
+2012-10-21,Allowance,1.00,30.82,Connor Bouchard,Savings
+2012-10-28,Allowance,1.00,31.82,Connor Bouchard,Savings
+2012-10-28,Interest (26.82% APR),0.63,32.45,Connor Bouchard,Savings
+2012-11-04,Allowance,1.00,33.45,Connor Bouchard,Savings
+2012-11-11,Allowance,1.00,34.45,Connor Bouchard,Savings
+2012-11-18,Allowance,1.00,35.45,Connor Bouchard,Savings
+2012-11-25,Allowance,1.00,36.45,Connor Bouchard,Savings
+2012-11-25,Interest (26.82% APR),0.73,37.18,Connor Bouchard,Savings
+2012-12-02,Allowance,1.00,38.18,Connor Bouchard,Savings
+2012-12-09,Allowance,1.00,39.18,Connor Bouchard,Savings
+2012-12-16,Allowance,1.00,40.18,Connor Bouchard,Savings
+2012-12-23,Allowance,1.00,41.18,Connor Bouchard,Savings
+2012-12-30,Allowance,1.00,42.18,Connor Bouchard,Savings
+2012-12-30,Interest (26.82% APR),0.85,43.03,Connor Bouchard,Savings
+2013-01-06,Allowance,1.00,44.03,Connor Bouchard,Savings
+2013-01-13,Allowance,1.00,45.03,Connor Bouchard,Savings
+2013-01-20,Allowance,1.00,46.03,Connor Bouchard,Savings
+2013-01-27,Allowance,1.00,47.03,Connor Bouchard,Savings
+2013-01-27,Interest (26.82% APR),0.94,47.97,Connor Bouchard,Savings
+2013-02-03,Allowance,1.00,48.97,Connor Bouchard,Savings
+2013-02-10,Allowance,1.00,49.97,Connor Bouchard,Savings
+2013-02-17,Allowance,1.00,50.97,Connor Bouchard,Savings
+2013-02-24,Allowance,1.00,51.97,Connor Bouchard,Savings
+2013-02-24,Interest (26.82% APR),1.04,53.01,Connor Bouchard,Savings
+2013-03-03,Allowance,1.00,54.01,Connor Bouchard,Savings
+2013-03-10,Allowance,1.00,55.01,Connor Bouchard,Savings
+2013-03-17,Allowance,1.00,56.01,Connor Bouchard,Savings
+2013-03-24,Allowance,1.00,57.01,Connor Bouchard,Savings
+2013-03-31,Allowance,1.00,58.01,Connor Bouchard,Savings
+2013-03-31,Interest (26.82% APR),1.16,59.17,Connor Bouchard,Savings
+2013-04-07,Allowance,2.00,61.17,Connor Bouchard,Savings
+2013-04-14,Allowance,2.00,63.17,Connor Bouchard,Savings
+2013-04-21,Allowance,2.00,65.17,Connor Bouchard,Savings
+2013-04-28,Allowance,2.00,67.17,Connor Bouchard,Savings
+2013-04-28,Interest (26.82% APR),1.34,68.51,Connor Bouchard,Savings
+2013-05-05,Allowance,2.00,70.51,Connor Bouchard,Savings
+2013-05-12,Allowance,2.00,72.51,Connor Bouchard,Savings
+2013-05-19,Allowance,2.00,74.51,Connor Bouchard,Savings
+2013-05-26,Allowance,2.00,76.51,Connor Bouchard,Savings
+2013-05-26,Interest (26.82% APR),1.53,78.04,Connor Bouchard,Savings
+2013-06-02,Allowance,2.00,80.04,Connor Bouchard,Savings
+2013-06-09,Allowance,2.00,82.04,Connor Bouchard,Savings
+2013-06-16,Allowance,2.00,84.04,Connor Bouchard,Savings
+2013-06-23,Allowance,2.00,86.04,Connor Bouchard,Savings
+2013-06-30,Allowance,2.00,88.04,Connor Bouchard,Savings
+2013-06-30,Interest (26.82% APR),1.76,89.80,Connor Bouchard,Savings
+2013-07-07,Allowance,2.00,91.80,Connor Bouchard,Savings
+2013-07-14,Allowance,2.00,93.80,Connor Bouchard,Savings
+2013-07-21,Allowance,2.00,95.80,Connor Bouchard,Savings
+2013-07-28,Allowance,2.00,97.80,Connor Bouchard,Savings
+2013-07-28,Interest (26.82% APR),1.96,99.76,Connor Bouchard,Savings
+2013-08-04,Allowance,2.00,101.76,Connor Bouchard,Savings
+2013-08-11,Allowance,2.00,103.76,Connor Bouchard,Savings
+2013-08-18,Allowance,2.00,105.76,Connor Bouchard,Savings
+2013-08-25,Allowance,2.00,107.76,Connor Bouchard,Savings
+2013-08-25,Interest (26.82% APR),2.15,109.91,Connor Bouchard,Savings
+2013-09-01,Allowance,2.00,111.91,Connor Bouchard,Savings
+2013-09-08,Allowance,2.00,113.91,Connor Bouchard,Savings
+2013-09-15,Allowance,2.00,115.91,Connor Bouchard,Savings
+2013-09-22,Allowance,2.00,117.91,Connor Bouchard,Savings
+2013-09-29,Allowance,2.00,119.91,Connor Bouchard,Savings
+2013-09-29,Interest (26.82% APR),2.40,122.31,Connor Bouchard,Savings
+2013-10-06,Allowance,2.00,124.31,Connor Bouchard,Savings
+2013-10-13,Allowance,2.00,126.31,Connor Bouchard,Savings
+2013-10-20,Allowance,2.00,128.31,Connor Bouchard,Savings
+2013-10-27,Allowance,2.00,130.31,Connor Bouchard,Savings
+2013-10-27,Interest (26.82% APR),2.61,132.92,Connor Bouchard,Savings
+2013-11-03,Allowance,2.00,134.92,Connor Bouchard,Savings
+2013-11-10,Allowance,2.00,136.92,Connor Bouchard,Savings
+2013-11-17,Allowance,2.00,138.92,Connor Bouchard,Savings
+2013-11-24,Allowance,2.00,140.92,Connor Bouchard,Savings
+2013-11-24,Interest (26.82% APR),2.82,143.74,Connor Bouchard,Savings
+2013-12-01,Allowance,2.00,145.74,Connor Bouchard,Savings
+2013-12-08,Allowance,2.00,147.74,Connor Bouchard,Savings
+2013-12-15,Allowance,2.00,149.74,Connor Bouchard,Savings
+2013-12-22,Allowance,2.00,151.74,Connor Bouchard,Savings
+2013-12-29,Allowance,2.00,153.74,Connor Bouchard,Savings
+2013-12-29,Interest (26.82% APR),3.07,156.81,Connor Bouchard,Savings
+2014-01-05,Allowance,2.00,158.81,Connor Bouchard,Savings
+2014-01-12,Allowance,2.00,160.81,Connor Bouchard,Savings
+2014-01-19,Allowance,2.00,162.81,Connor Bouchard,Savings
+2014-01-26,Allowance,2.00,164.81,Connor Bouchard,Savings
+2014-01-26,Interest (26.82% APR),3.30,168.11,Connor Bouchard,Savings
+2014-02-02,Allowance,2.00,170.11,Connor Bouchard,Savings
+2014-02-09,Allowance,2.00,172.11,Connor Bouchard,Savings
+2014-02-16,Allowance,2.00,174.11,Connor Bouchard,Savings
+2014-02-23,Allowance,2.00,176.11,Connor Bouchard,Savings
+2014-02-23,Interest (26.82% APR),3.52,179.63,Connor Bouchard,Savings
+2014-03-02,Allowance,2.00,181.63,Connor Bouchard,Savings
+2014-03-09,Allowance,2.00,183.63,Connor Bouchard,Savings
+2014-03-16,Allowance,2.00,185.63,Connor Bouchard,Savings
+2014-03-23,Allowance,2.00,187.63,Connor Bouchard,Savings
+2014-03-30,Allowance,2.00,189.63,Connor Bouchard,Savings
+2014-03-30,Interest (26.82% APR),3.79,193.42,Connor Bouchard,Savings
+2014-04-06,Allowance,3.00,196.42,Connor Bouchard,Savings
+2014-04-13,Allowance,3.00,199.42,Connor Bouchard,Savings
+2014-04-20,Allowance,3.00,202.42,Connor Bouchard,Savings
+2014-04-27,Allowance,3.00,205.42,Connor Bouchard,Savings
+2014-04-27,Interest (26.82% APR),4.11,209.53,Connor Bouchard,Savings
+2014-05-04,Allowance,3.00,212.53,Connor Bouchard,Savings
+2014-05-11,Allowance,3.00,215.53,Connor Bouchard,Savings
+2014-05-18,Allowance,3.00,218.53,Connor Bouchard,Savings
+2014-05-25,Allowance,3.00,221.53,Connor Bouchard,Savings
+2014-05-25,Interest (26.82% APR),4.43,225.96,Connor Bouchard,Savings
+2014-06-01,Allowance,3.00,228.96,Connor Bouchard,Savings
+2014-06-08,Allowance,3.00,231.96,Connor Bouchard,Savings
+2014-06-15,Allowance,3.00,234.96,Connor Bouchard,Savings
+2014-06-22,Allowance,3.00,237.96,Connor Bouchard,Savings
+2014-06-29,Allowance,3.00,240.96,Connor Bouchard,Savings
+2014-06-29,Interest (26.82% APR),4.82,245.78,Connor Bouchard,Savings
+2014-07-06,Allowance,3.00,248.78,Connor Bouchard,Savings
+2014-07-13,Allowance,3.00,251.78,Connor Bouchard,Savings
+2014-07-20,Allowance,3.00,254.78,Connor Bouchard,Savings
+2014-07-27,Allowance,3.00,257.78,Connor Bouchard,Savings
+2014-07-27,Interest (26.82% APR),5.16,262.94,Connor Bouchard,Savings
+2014-08-03,Allowance,3.00,265.94,Connor Bouchard,Savings
+2014-08-10,Allowance,3.00,268.94,Connor Bouchard,Savings
+2014-08-17,Allowance,3.00,271.94,Connor Bouchard,Savings
+2014-08-24,Allowance,3.00,274.94,Connor Bouchard,Savings
+2014-08-31,Allowance,3.00,277.94,Connor Bouchard,Savings
+2014-08-31,Interest (26.82% APR),5.55,283.49,Connor Bouchard,Savings
+2014-09-07,Allowance,3.00,286.49,Connor Bouchard,Savings
+2014-09-14,Allowance,3.00,289.49,Connor Bouchard,Savings
+2014-09-21,Allowance,3.00,292.49,Connor Bouchard,Savings
+2014-09-28,Allowance,3.00,295.49,Connor Bouchard,Savings
+2014-09-28,Interest (26.82% APR),5.91,301.40,Connor Bouchard,Savings
+2014-10-05,Allowance,3.00,304.40,Connor Bouchard,Savings
+2014-10-12,Allowance,3.00,307.40,Connor Bouchard,Savings
+2014-10-19,Allowance,3.00,310.40,Connor Bouchard,Savings
+2014-10-26,Allowance,3.00,313.40,Connor Bouchard,Savings
+2014-10-26,Interest (26.82% APR),6.27,319.67,Connor Bouchard,Savings
+2014-11-02,Allowance,3.00,322.67,Connor Bouchard,Savings
+2014-11-09,Allowance,3.00,325.67,Connor Bouchard,Savings
+2014-11-16,Allowance,3.00,328.67,Connor Bouchard,Savings
+2014-11-23,Allowance,3.00,331.67,Connor Bouchard,Savings
+2014-11-30,Allowance,3.00,334.67,Connor Bouchard,Savings
+2014-11-30,Interest (26.82% APR),6.70,341.37,Connor Bouchard,Savings
+2014-12-07,Allowance,3.00,344.37,Connor Bouchard,Savings
+2014-12-14,Allowance,3.00,347.37,Connor Bouchard,Savings
+2014-12-21,Allowance,3.00,350.37,Connor Bouchard,Savings
+2014-12-28,Allowance,3.00,353.37,Connor Bouchard,Savings
+2014-12-28,Interest (26.82% APR),7.06,360.43,Connor Bouchard,Savings
+2015-01-04,Allowance,3.00,363.43,Connor Bouchard,Savings
+2015-01-11,Allowance,3.00,366.43,Connor Bouchard,Savings
+2015-01-18,Allowance,3.00,369.43,Connor Bouchard,Savings
+2015-01-25,Allowance,3.00,372.43,Connor Bouchard,Savings
+2015-01-25,Interest (26.82% APR),7.45,379.88,Connor Bouchard,Savings
+2015-02-01,Allowance,3.00,382.88,Connor Bouchard,Savings
+2015-02-08,Allowance,3.00,385.88,Connor Bouchard,Savings
+2015-02-15,Allowance,3.00,388.88,Connor Bouchard,Savings
+2015-02-22,Allowance,3.00,391.88,Connor Bouchard,Savings
+2015-02-22,Interest (26.82% APR),7.84,399.72,Connor Bouchard,Savings
+2015-03-01,Allowance,3.00,402.72,Connor Bouchard,Savings
+2015-03-08,Allowance,3.00,405.72,Connor Bouchard,Savings
+2015-03-15,Allowance,3.00,408.72,Connor Bouchard,Savings
+2015-03-22,Allowance,3.00,411.72,Connor Bouchard,Savings
+2015-03-29,Allowance,3.00,414.72,Connor Bouchard,Savings
+2015-03-29,Interest (26.82% APR),8.29,423.01,Connor Bouchard,Savings
+2015-04-05,Allowance,4.00,427.01,Connor Bouchard,Savings
+2015-04-12,Allowance,4.00,431.01,Connor Bouchard,Savings
+2015-04-19,Allowance,4.00,435.01,Connor Bouchard,Savings
+2015-04-26,Allowance,4.00,439.01,Connor Bouchard,Savings
+2015-04-26,Interest (26.82% APR),8.78,447.79,Connor Bouchard,Savings
+2015-05-03,Allowance,4.00,451.79,Connor Bouchard,Savings
+2015-05-10,Allowance,4.00,455.79,Connor Bouchard,Savings
+2015-05-17,Allowance,4.00,459.79,Connor Bouchard,Savings
+2015-05-24,Allowance,4.00,463.79,Connor Bouchard,Savings
+2015-05-31,Allowance,4.00,467.79,Connor Bouchard,Savings
+2015-05-31,Interest (26.82% APR),9.36,477.15,Connor Bouchard,Savings
+2015-06-07,Allowance,4.00,481.15,Connor Bouchard,Savings
+2015-06-14,Allowance,4.00,485.15,Connor Bouchard,Savings
+2015-06-21,Allowance,4.00,489.15,Connor Bouchard,Savings
+2015-06-28,Allowance,4.00,493.15,Connor Bouchard,Savings
+2015-06-28,Interest (26.82% APR),9.86,503.01,Connor Bouchard,Savings
+2015-07-05,Allowance,4.00,507.01,Connor Bouchard,Savings
+2015-07-12,Allowance,4.00,511.01,Connor Bouchard,Savings
+2015-07-19,Allowance,4.00,515.01,Connor Bouchard,Savings
+2015-07-26,Allowance,4.00,519.01,Connor Bouchard,Savings
+2015-07-26,Interest (26.82% APR),10.38,529.39,Connor Bouchard,Savings
+2015-08-02,Allowance,4.00,533.39,Connor Bouchard,Savings
+2015-08-09,Allowance,4.00,537.39,Connor Bouchard,Savings
+2015-08-16,Allowance,4.00,541.39,Connor Bouchard,Savings
+2015-08-23,Allowance,4.00,545.39,Connor Bouchard,Savings
+2015-08-30,Allowance,4.00,549.39,Connor Bouchard,Savings
+2015-08-30,Interest (26.82% APR),10.99,560.38,Connor Bouchard,Savings
+2015-09-06,Allowance,4.00,564.38,Connor Bouchard,Savings
+2015-09-13,Allowance,4.00,568.38,Connor Bouchard,Savings
+2015-09-20,Allowance,4.00,572.38,Connor Bouchard,Savings
+2015-09-27,Allowance,4.00,576.38,Connor Bouchard,Savings
+2015-09-27,Interest (26.82% APR),11.53,587.91,Connor Bouchard,Savings
+2015-10-04,Allowance,4.00,591.91,Connor Bouchard,Savings
+2015-10-11,Allowance,4.00,595.91,Connor Bouchard,Savings
+2015-10-18,Allowance,4.00,599.91,Connor Bouchard,Savings
+2015-10-25,Allowance,4.00,603.91,Connor Bouchard,Savings
+2015-10-25,Interest (26.82% APR),12.08,615.99,Connor Bouchard,Savings
+2015-11-01,Allowance,4.00,619.99,Connor Bouchard,Savings
+2015-11-08,Allowance,4.00,623.99,Connor Bouchard,Savings
+2015-11-15,Allowance,4.00,627.99,Connor Bouchard,Savings
+2015-11-22,Allowance,4.00,631.99,Connor Bouchard,Savings
+2015-11-29,Allowance,4.00,635.99,Connor Bouchard,Savings
+2015-11-29,Interest (26.82% APR),12.72,648.71,Connor Bouchard,Savings
+2015-12-06,Allowance,4.00,652.71,Connor Bouchard,Savings
+2015-12-13,Allowance,4.00,656.71,Connor Bouchard,Savings
+2015-12-20,Allowance,4.00,660.71,Connor Bouchard,Savings
+2015-12-27,Allowance,4.00,664.71,Connor Bouchard,Savings
+2015-12-27,Interest (26.82% APR),13.29,678.00,Connor Bouchard,Savings
+2016-01-03,Allowance,4.00,682.00,Connor Bouchard,Savings
+2016-01-10,Allowance,4.00,686.00,Connor Bouchard,Savings
+2016-01-17,Allowance,4.00,690.00,Connor Bouchard,Savings
+2016-01-24,Allowance,4.00,694.00,Connor Bouchard,Savings
+2016-01-31,Allowance,4.00,698.00,Connor Bouchard,Savings
+2016-01-31,Interest (26.82% APR),13.96,711.96,Connor Bouchard,Savings
+2016-02-07,Allowance,4.00,715.96,Connor Bouchard,Savings
+2016-02-14,Allowance,4.00,719.96,Connor Bouchard,Savings
+2016-02-21,Allowance,4.00,723.96,Connor Bouchard,Savings
+2016-02-28,Allowance,4.00,727.96,Connor Bouchard,Savings
+2016-02-28,Interest (26.82% APR),14.56,742.52,Connor Bouchard,Savings
+2016-03-06,Allowance,4.00,746.52,Connor Bouchard,Savings
+2016-03-13,Allowance,4.00,750.52,Connor Bouchard,Savings
+2016-03-20,Allowance,4.00,754.52,Connor Bouchard,Savings
+2016-03-27,Allowance,4.00,758.52,Connor Bouchard,Savings
+2016-03-27,Interest (26.82% APR),15.17,773.69,Connor Bouchard,Savings
+2016-04-03,Allowance,5.00,778.69,Connor Bouchard,Savings
+2016-04-10,Allowance,5.00,783.69,Connor Bouchard,Savings
+2016-04-17,Allowance,5.00,788.69,Connor Bouchard,Savings
+2016-04-24,Allowance,5.00,793.69,Connor Bouchard,Savings
+2016-04-24,Interest (26.82% APR),15.87,809.56,Connor Bouchard,Savings
+2016-05-01,Allowance,5.00,814.56,Connor Bouchard,Savings
+2016-05-08,Allowance,5.00,819.56,Connor Bouchard,Savings
+2016-05-15,Allowance,5.00,824.56,Connor Bouchard,Savings
+2016-05-22,Allowance,5.00,829.56,Connor Bouchard,Savings
+2016-05-29,Allowance,5.00,834.56,Connor Bouchard,Savings
+2016-05-29,Interest (26.82% APR),16.70,851.26,Connor Bouchard,Savings
+2016-06-05,Allowance,5.00,856.26,Connor Bouchard,Savings
+2016-06-12,Allowance,5.00,861.26,Connor Bouchard,Savings
+2016-06-19,Allowance,5.00,866.26,Connor Bouchard,Savings
+2016-06-26,Allowance,5.00,871.26,Connor Bouchard,Savings
+2016-06-26,Interest (26.82% APR),17.42,888.68,Connor Bouchard,Savings
+2016-07-03,Allowance,5.00,893.68,Connor Bouchard,Savings
+2016-07-10,Allowance,5.00,898.68,Connor Bouchard,Savings
+2016-07-17,Allowance,5.00,903.68,Connor Bouchard,Savings
+2016-07-24,Allowance,5.00,908.68,Connor Bouchard,Savings
+2016-07-31,Allowance,5.00,913.68,Connor Bouchard,Savings
+2016-07-31,Interest (26.82% APR),18.27,931.95,Connor Bouchard,Savings
+2016-08-07,Allowance,5.00,936.95,Connor Bouchard,Savings
+2016-08-14,Allowance,5.00,941.95,Connor Bouchard,Savings
+2016-08-21,Allowance,5.00,946.95,Connor Bouchard,Savings
+2016-08-28,Allowance,5.00,951.95,Connor Bouchard,Savings
+2016-08-28,Interest (26.82% APR),19.04,970.99,Connor Bouchard,Savings
+2016-09-04,Allowance,5.00,975.99,Connor Bouchard,Savings
+2016-09-11,Allowance,5.00,980.99,Connor Bouchard,Savings
+2016-09-18,Allowance,5.00,985.99,Connor Bouchard,Savings
+2016-09-25,Allowance,5.00,990.99,Connor Bouchard,Savings
+2016-09-25,Interest (18.56% APR),19.82,1010.81,Connor Bouchard,Savings
+2016-10-02,Allowance,5.00,1015.81,Connor Bouchard,Savings
+2016-10-09,Allowance,5.00,1020.81,Connor Bouchard,Savings
+2016-10-16,Allowance,5.00,1025.81,Connor Bouchard,Savings
+2016-10-23,Allowance,5.00,1030.81,Connor Bouchard,Savings
+2016-10-30,Allowance,5.00,1035.81,Connor Bouchard,Savings
+2016-10-30,Interest (18.56% APR),15.54,1051.35,Connor Bouchard,Savings
+2016-11-06,Allowance,5.00,1056.35,Connor Bouchard,Savings
+2016-11-13,Allowance,5.00,1061.35,Connor Bouchard,Savings
+2016-11-20,Allowance,5.00,1066.35,Connor Bouchard,Savings
+2016-11-27,Allowance,5.00,1071.35,Connor Bouchard,Savings
+2016-11-27,Interest (18.56% APR),16.07,1087.42,Connor Bouchard,Savings
+2016-12-04,Allowance,5.00,1092.42,Connor Bouchard,Savings
+2016-12-11,Allowance,5.00,1097.42,Connor Bouchard,Savings
+2016-12-18,Allowance,5.00,1102.42,Connor Bouchard,Savings
+2016-12-25,Allowance,5.00,1107.42,Connor Bouchard,Savings
+2016-12-25,Interest (18.56% APR),16.61,1124.03,Connor Bouchard,Savings
+2017-01-01,Allowance,5.00,1129.03,Connor Bouchard,Savings
+2017-01-08,Allowance,5.00,1134.03,Connor Bouchard,Savings
+2017-01-15,Allowance,5.00,1139.03,Connor Bouchard,Savings
+2017-01-22,Allowance,5.00,1144.03,Connor Bouchard,Savings
+2017-01-29,Allowance,5.00,1149.03,Connor Bouchard,Savings
+2017-01-29,Interest (18.56% APR),17.24,1166.27,Connor Bouchard,Savings
+2017-02-05,Allowance,5.00,1171.27,Connor Bouchard,Savings
+2017-02-12,Allowance,5.00,1176.27,Connor Bouchard,Savings
+2017-02-19,Allowance,5.00,1181.27,Connor Bouchard,Savings
+2017-02-26,Allowance,5.00,1186.27,Connor Bouchard,Savings
+2017-02-26,Interest (18.56% APR),17.79,1204.06,Connor Bouchard,Savings
+2017-03-05,Allowance,5.00,1209.06,Connor Bouchard,Savings
+2017-03-12,Allowance,5.00,1214.06,Connor Bouchard,Savings
+2017-03-19,Allowance,5.00,1219.06,Connor Bouchard,Savings
+2017-03-26,Allowance,5.00,1224.06,Connor Bouchard,Savings
+2017-03-26,Interest (18.56% APR),18.36,1242.42,Connor Bouchard,Savings
+2017-04-02,Allowance,3.00,1245.42,Connor Bouchard,Savings
+2017-04-09,Allowance,3.00,1248.42,Connor Bouchard,Savings
+2017-04-16,Allowance,3.00,1251.42,Connor Bouchard,Savings
+2017-04-23,Allowance,3.00,1254.42,Connor Bouchard,Savings
+2017-04-30,Allowance,3.00,1257.42,Connor Bouchard,Savings
+2017-04-30,Interest (18.56% APR),18.86,1276.28,Connor Bouchard,Savings
+2017-05-07,Allowance,3.00,1279.28,Connor Bouchard,Savings
+2017-05-14,Allowance,3.00,1282.28,Connor Bouchard,Savings
+2017-05-21,Allowance,3.00,1285.28,Connor Bouchard,Savings
+2017-05-28,Allowance,3.00,1288.28,Connor Bouchard,Savings
+2017-05-28,Interest (18.56% APR),19.33,1307.61,Connor Bouchard,Savings
+2017-06-04,Allowance,3.00,1310.61,Connor Bouchard,Savings
+2017-06-11,Allowance,3.00,1313.61,Connor Bouchard,Savings
+2017-06-18,Allowance,3.00,1316.61,Connor Bouchard,Savings
+2017-06-25,Allowance,3.00,1319.61,Connor Bouchard,Savings
+2017-06-25,Interest (18.56% APR),19.79,1339.40,Connor Bouchard,Savings
+2017-07-02,Allowance,3.00,1342.40,Connor Bouchard,Savings
+2017-07-09,Allowance,3.00,1345.40,Connor Bouchard,Savings
+2017-07-16,Allowance,3.00,1348.40,Connor Bouchard,Savings
+2017-07-23,Allowance,3.00,1351.40,Connor Bouchard,Savings
+2017-07-30,Allowance,3.00,1354.40,Connor Bouchard,Savings
+2017-07-30,Interest (18.56% APR),20.32,1374.72,Connor Bouchard,Savings
+2017-08-06,Allowance,3.00,1377.72,Connor Bouchard,Savings
+2017-08-13,Allowance,3.00,1380.72,Connor Bouchard,Savings
+2017-08-20,Allowance,3.00,1383.72,Connor Bouchard,Savings
+2017-08-27,Allowance,3.00,1386.72,Connor Bouchard,Savings
+2017-08-27,Interest (18.56% APR),20.80,1407.52,Connor Bouchard,Savings
+2017-09-03,Allowance,3.00,1410.52,Connor Bouchard,Savings
+2017-09-10,Allowance,3.00,1413.52,Connor Bouchard,Savings
+2017-09-17,Allowance,3.00,1416.52,Connor Bouchard,Savings
+2017-09-24,Allowance,3.00,1419.52,Connor Bouchard,Savings
+2017-09-24,Interest (18.56% APR),21.29,1440.81,Connor Bouchard,Savings
+2017-10-01,Allowance,3.00,1443.81,Connor Bouchard,Savings
+2017-10-08,Allowance,3.00,1446.81,Connor Bouchard,Savings
+2017-10-15,Allowance,3.00,1449.81,Connor Bouchard,Savings
+2017-10-22,Allowance,3.00,1452.81,Connor Bouchard,Savings
+2017-10-29,Allowance,3.00,1455.81,Connor Bouchard,Savings
+2017-10-29,Interest (18.56% APR),21.84,1477.65,Connor Bouchard,Savings
+2017-11-05,Allowance,3.00,1480.65,Connor Bouchard,Savings
+2017-11-12,Allowance,3.00,1483.65,Connor Bouchard,Savings
+2017-11-19,Allowance,3.00,1486.65,Connor Bouchard,Savings
+2017-11-26,Allowance,3.00,1489.65,Connor Bouchard,Savings
+2017-11-26,Interest (18.56% APR),22.34,1511.99,Connor Bouchard,Savings
+2017-12-03,Allowance,3.00,1514.99,Connor Bouchard,Savings
+2017-12-10,Allowance,3.00,1517.99,Connor Bouchard,Savings
+2017-12-17,Allowance,3.00,1520.99,Connor Bouchard,Savings
+2017-12-24,Allowance,3.00,1523.99,Connor Bouchard,Savings
+2017-12-31,Allowance,3.00,1526.99,Connor Bouchard,Savings
+2017-12-31,Interest (18.56% APR),22.91,1549.90,Connor Bouchard,Savings
+2018-01-07,Allowance,3.00,1552.90,Connor Bouchard,Savings
+2018-01-14,Allowance,3.00,1555.90,Connor Bouchard,Savings
+2018-01-21,Allowance,3.00,1558.90,Connor Bouchard,Savings
+2018-01-28,Allowance,3.00,1561.90,Connor Bouchard,Savings
+2018-01-28,Interest (18.56% APR),23.43,1585.33,Connor Bouchard,Savings
+2018-02-04,Allowance,3.00,1588.33,Connor Bouchard,Savings
+2018-02-11,Allowance,3.00,1591.33,Connor Bouchard,Savings
+2018-02-18,Allowance,3.00,1594.33,Connor Bouchard,Savings
+2018-02-25,Allowance,3.00,1597.33,Connor Bouchard,Savings
+2018-02-25,Interest (18.56% APR),23.96,1621.29,Connor Bouchard,Savings
+2018-03-04,Allowance,3.00,1624.29,Connor Bouchard,Savings
+2018-03-11,Allowance,3.00,1627.29,Connor Bouchard,Savings
+2018-03-18,Allowance,3.00,1630.29,Connor Bouchard,Savings
+2018-03-25,Allowance,3.00,1633.29,Connor Bouchard,Savings
+2018-03-25,Interest (18.56% APR),24.50,1657.79,Connor Bouchard,Savings
+2018-04-01,Allowance,3.50,1661.29,Connor Bouchard,Savings
+2018-04-08,Allowance,3.50,1664.79,Connor Bouchard,Savings
+2018-04-15,Allowance,3.50,1668.29,Connor Bouchard,Savings
+2018-04-22,Allowance,3.50,1671.79,Connor Bouchard,Savings
+2018-04-29,Allowance,3.50,1675.29,Connor Bouchard,Savings
+2018-04-29,Interest (18.56% APR),25.12,1700.41,Connor Bouchard,Savings
+2018-05-06,Allowance,3.50,1703.91,Connor Bouchard,Savings
+2018-05-13,Allowance,3.50,1707.41,Connor Bouchard,Savings
+2018-05-20,Allowance,3.50,1710.91,Connor Bouchard,Savings
+2018-05-27,Allowance,3.50,1714.41,Connor Bouchard,Savings
+2018-05-27,Interest (18.56% APR),25.72,1740.13,Connor Bouchard,Savings
+2018-06-03,Allowance,3.50,1743.63,Connor Bouchard,Savings
+2018-06-10,Allowance,3.50,1747.13,Connor Bouchard,Savings
+2018-06-13,Loan (Micah),-5.00,1742.13,Connor Bouchard,Savings
+2018-06-17,Allowance,3.50,1745.63,Connor Bouchard,Savings
+2018-06-24,Allowance,3.50,1749.13,Connor Bouchard,Savings
+2018-06-24,Interest (18.56% APR),26.24,1775.37,Connor Bouchard,Savings
+2018-07-01,Allowance,3.50,1778.87,Connor Bouchard,Savings
+2018-07-08,Allowance,3.50,1782.37,Connor Bouchard,Savings
+2018-07-15,Allowance,3.50,1785.87,Connor Bouchard,Savings
+2018-07-22,Allowance,3.50,1789.37,Connor Bouchard,Savings
+2018-07-29,Allowance,3.50,1792.87,Connor Bouchard,Savings
+2018-07-29,Interest (18.56% APR),26.89,1819.76,Connor Bouchard,Savings
+2018-08-05,Allowance,3.50,1823.26,Connor Bouchard,Savings
+2018-08-12,Allowance,3.50,1826.76,Connor Bouchard,Savings
+2018-08-19,Allowance,3.50,1830.26,Connor Bouchard,Savings
+2018-08-26,Allowance,3.50,1833.76,Connor Bouchard,Savings
+2018-08-26,Interest (18.56% APR),27.51,1861.27,Connor Bouchard,Savings
+2018-09-02,Allowance,3.50,1864.77,Connor Bouchard,Savings
+2018-09-09,Allowance,3.50,1868.27,Connor Bouchard,Savings
+2018-09-16,Allowance,3.50,1871.77,Connor Bouchard,Savings
+2018-09-16,Loan (Micah repaid - Ian covered interest),5.47,1877.24,Connor Bouchard,Savings
+2018-09-23,Allowance,3.50,1880.74,Connor Bouchard,Savings
+2018-09-30,Allowance,3.50,1884.24,Connor Bouchard,Savings
+2018-09-30,Interest (18.56% APR),28.26,1912.50,Connor Bouchard,Savings
+2018-10-07,Allowance,3.50,1916.00,Connor Bouchard,Savings
+2018-10-14,Allowance,3.50,1919.50,Connor Bouchard,Savings
+2018-10-21,Allowance,3.50,1923.00,Connor Bouchard,Savings
+2018-10-28,Allowance,3.50,1926.50,Connor Bouchard,Savings
+2018-10-28,Interest (18.56% APR),28.90,1955.40,Connor Bouchard,Savings
+2018-11-04,Allowance,3.50,1958.90,Connor Bouchard,Savings
+2018-11-11,Allowance,3.50,1962.40,Connor Bouchard,Savings
+2018-11-18,Allowance,3.50,1965.90,Connor Bouchard,Savings
+2018-11-25,Allowance,3.50,1969.40,Connor Bouchard,Savings
+2018-11-25,Interest (18.56% APR),29.54,1998.94,Connor Bouchard,Savings
+2018-12-02,Allowance,3.50,2002.44,Connor Bouchard,Savings
+2018-12-09,Allowance,3.50,2005.94,Connor Bouchard,Savings
+2018-12-16,Allowance,5.00,2010.94,Connor Bouchard,Savings
+2018-12-23,Allowance,3.50,2014.44,Connor Bouchard,Savings
+2018-12-30,Allowance,3.50,2017.94,Connor Bouchard,Savings
+2018-12-30,Interest (12.68% APR),20.18,2038.12,Connor Bouchard,Savings
+2019-01-06,Allowance,3.50,2041.62,Connor Bouchard,Savings
+2019-01-13,Allowance,3.50,2045.12,Connor Bouchard,Savings
+2019-01-20,Allowance,3.50,2048.62,Connor Bouchard,Savings
+2019-01-27,Allowance,3.50,2052.12,Connor Bouchard,Savings
+2019-01-27,Interest (12.68% APR),20.52,2072.64,Connor Bouchard,Savings
+2019-02-03,Allowance,3.50,2076.14,Connor Bouchard,Savings
+2019-02-10,Allowance,3.50,2079.64,Connor Bouchard,Savings
+2019-02-17,Allowance,3.50,2083.14,Connor Bouchard,Savings
+2019-02-24,Allowance,3.50,2086.64,Connor Bouchard,Savings
+2019-02-24,Interest (12.68% APR),20.87,2107.51,Connor Bouchard,Savings
+2019-03-03,Allowance,3.50,2111.01,Connor Bouchard,Savings
+2019-03-10,Allowance,3.50,2114.51,Connor Bouchard,Savings
+2019-03-17,Allowance,3.50,2118.01,Connor Bouchard,Savings
+2019-03-24,Allowance,3.50,2121.51,Connor Bouchard,Savings
+2019-03-31,Allowance,4.00,2125.51,Connor Bouchard,Savings
+2019-03-31,Interest (12.68% APR),21.25,2146.76,Connor Bouchard,Savings
+2019-04-07,Allowance,4.00,2150.76,Connor Bouchard,Savings
+2019-04-14,Allowance,4.00,2154.76,Connor Bouchard,Savings
+2019-04-21,Allowance,4.00,2158.76,Connor Bouchard,Savings
+2019-04-28,Allowance,4.00,2162.76,Connor Bouchard,Savings
+2019-04-28,Interest (12.68% APR),21.63,2184.39,Connor Bouchard,Savings
+2019-05-05,Allowance,4.00,2188.39,Connor Bouchard,Savings
+2019-05-12,Allowance,4.00,2192.39,Connor Bouchard,Savings
+2019-05-19,Allowance,4.00,2196.39,Connor Bouchard,Savings
+2019-05-26,Allowance,4.00,2200.39,Connor Bouchard,Savings
+2019-05-26,Interest (12.68% APR),22.00,2222.39,Connor Bouchard,Savings
+2019-06-02,Allowance,4.00,2226.39,Connor Bouchard,Savings
+2019-06-09,Allowance,4.00,2230.39,Connor Bouchard,Savings
+2019-06-16,Allowance,4.00,2234.39,Connor Bouchard,Savings
+2019-06-23,Allowance,4.00,2238.39,Connor Bouchard,Savings
+2019-06-30,Allowance,4.00,2242.39,Connor Bouchard,Savings
+2019-06-30,Interest (12.68% APR),22.43,2264.82,Connor Bouchard,Savings
+2019-07-07,Allowance,4.00,2268.82,Connor Bouchard,Savings
+2019-07-14,Allowance,4.00,2272.82,Connor Bouchard,Savings
+2019-07-21,Allowance,4.00,2276.82,Connor Bouchard,Savings
+2019-07-28,Allowance,4.00,2280.82,Connor Bouchard,Savings
+2019-07-28,Interest (12.68% APR),22.81,2303.63,Connor Bouchard,Savings
+2019-08-04,Allowance,4.00,2307.63,Connor Bouchard,Savings
+2019-08-11,Allowance,4.00,2311.63,Connor Bouchard,Savings
+2019-08-18,Allowance,4.00,2315.63,Connor Bouchard,Savings
+2019-08-25,Allowance,4.00,2319.63,Connor Bouchard,Savings
+2019-08-25,Interest (12.68% APR),23.19,2342.82,Connor Bouchard,Savings
+2019-09-01,Allowance,4.00,2346.82,Connor Bouchard,Savings
+2019-09-08,Allowance,4.00,2350.82,Connor Bouchard,Savings
+2019-09-15,Allowance,4.00,2354.82,Connor Bouchard,Savings
+2019-09-22,Allowance,4.00,2358.82,Connor Bouchard,Savings
+2019-09-29,Allowance,4.00,2362.82,Connor Bouchard,Savings
+2019-09-29,Interest (12.68% APR),23.63,2386.45,Connor Bouchard,Savings
+2019-10-06,Allowance,4.00,2390.45,Connor Bouchard,Savings
+2019-10-13,Allowance,4.00,2394.45,Connor Bouchard,Savings
+2019-10-20,Allowance,4.00,2398.45,Connor Bouchard,Savings
+2019-10-27,Allowance,4.00,2402.45,Connor Bouchard,Savings
+2019-10-27,Interest (12.68% APR),24.02,2426.47,Connor Bouchard,Savings
+2019-11-03,Allowance,4.00,2430.47,Connor Bouchard,Savings
+2019-11-10,Allowance,4.00,2434.47,Connor Bouchard,Savings
+2019-11-17,Allowance,4.00,2438.47,Connor Bouchard,Savings
+2019-11-24,Allowance,4.00,2442.47,Connor Bouchard,Savings
+2019-11-24,Interest (12.68% APR),24.43,2466.90,Connor Bouchard,Savings
+2019-12-01,Allowance,4.00,2470.90,Connor Bouchard,Savings
+2019-12-08,Allowance,4.00,2474.90,Connor Bouchard,Savings
+2019-12-15,Allowance,4.00,2478.90,Connor Bouchard,Savings
+2019-12-22,Allowance,4.00,2482.90,Connor Bouchard,Savings
+2019-12-29,Allowance,4.00,2486.90,Connor Bouchard,Savings
+2019-12-29,Interest (12.68% APR),24.87,2511.77,Connor Bouchard,Savings
+2020-01-05,Allowance,4.00,2515.77,Connor Bouchard,Savings
+2020-01-12,Allowance,4.00,2519.77,Connor Bouchard,Savings
+2020-01-19,Allowance,4.00,2523.77,Connor Bouchard,Savings
+2020-01-26,Allowance,4.00,2527.77,Connor Bouchard,Savings
+2020-01-26,Interest (12.68% APR),25.28,2553.05,Connor Bouchard,Savings
+2020-02-02,Allowance,4.00,2557.05,Connor Bouchard,Savings
+2020-02-09,Allowance,4.00,2561.05,Connor Bouchard,Savings
+2020-02-16,Allowance,4.00,2565.05,Connor Bouchard,Savings
+2020-02-23,Allowance,4.00,2569.05,Connor Bouchard,Savings
+2020-02-23,Interest (12.68% APR),25.69,2594.74,Connor Bouchard,Savings
+2020-03-01,Allowance,4.00,2598.74,Connor Bouchard,Savings
+2020-03-08,Allowance,4.00,2602.74,Connor Bouchard,Savings
+2020-03-15,Allowance,4.00,2606.74,Connor Bouchard,Savings
+2020-03-22,Allowance,4.00,2610.74,Connor Bouchard,Savings
+2020-03-29,Allowance,4.00,2614.74,Connor Bouchard,Savings
+2020-03-29,Interest (12.68% APR),26.14,2640.88,Connor Bouchard,Savings
+2020-04-05,Allowance,4.50,2645.38,Connor Bouchard,Savings
+2020-04-12,Allowance,4.50,2649.88,Connor Bouchard,Savings
+2020-04-19,Allowance,4.50,2654.38,Connor Bouchard,Savings
+2020-04-26,Allowance,4.50,2658.88,Connor Bouchard,Savings
+2020-04-26,Interest (12.68% APR),26.59,2685.47,Connor Bouchard,Savings
+2020-05-03,Allowance,4.50,2689.97,Connor Bouchard,Savings
+2020-05-10,Allowance,4.50,2694.47,Connor Bouchard,Savings
+2020-05-17,Allowance,4.50,2698.97,Connor Bouchard,Savings
+2020-05-24,Allowance,4.50,2703.47,Connor Bouchard,Savings
+2020-05-31,Allowance,4.50,2707.97,Connor Bouchard,Savings
+2020-05-31,Interest (12.68% APR),27.08,2735.05,Connor Bouchard,Savings
+2020-06-07,Allowance,4.50,2739.55,Connor Bouchard,Savings
+2020-06-14,Allowance,4.50,2744.05,Connor Bouchard,Savings
+2020-06-21,Allowance,4.50,2748.55,Connor Bouchard,Savings
+2020-06-28,Allowance,4.50,2753.05,Connor Bouchard,Savings
+2020-06-28,Interest (12.68% APR),27.53,2780.58,Connor Bouchard,Savings
+2020-07-05,Allowance,4.50,2785.08,Connor Bouchard,Savings
+2020-07-12,Allowance,4.50,2789.58,Connor Bouchard,Savings
+2020-07-19,Allowance,4.50,2794.08,Connor Bouchard,Savings
+2020-07-26,Allowance,4.50,2798.58,Connor Bouchard,Savings
+2020-07-26,Interest (12.68% APR),27.99,2826.57,Connor Bouchard,Savings
+2020-08-02,Allowance,4.50,2831.07,Connor Bouchard,Savings
+2020-08-09,Allowance,4.50,2835.57,Connor Bouchard,Savings
+2020-08-16,Allowance,4.50,2840.07,Connor Bouchard,Savings
+2020-08-23,Allowance,4.50,2844.57,Connor Bouchard,Savings
+2020-08-30,Allowance,4.50,2849.07,Connor Bouchard,Savings
+2020-08-30,Interest (12.68% APR),28.49,2877.56,Connor Bouchard,Savings
+2020-09-06,Allowance,4.50,2882.06,Connor Bouchard,Savings
+2020-09-13,Allowance,4.50,2886.56,Connor Bouchard,Savings
+2020-09-20,Allowance,4.50,2891.06,Connor Bouchard,Savings
+2020-09-27,Allowance,4.50,2895.56,Connor Bouchard,Savings
+2020-09-27,Interest (12.68% APR),28.95,2924.51,Connor Bouchard,Savings
+2020-10-04,Allowance,4.50,2929.01,Connor Bouchard,Savings
+2020-10-11,Allowance,4.50,2933.51,Connor Bouchard,Savings
+2020-10-18,Allowance,4.50,2938.01,Connor Bouchard,Savings
+2020-10-25,Allowance,4.50,2942.51,Connor Bouchard,Savings
+2020-10-25,Interest (12.68% APR),29.43,2971.94,Connor Bouchard,Savings
+2020-11-01,Allowance,4.50,2976.44,Connor Bouchard,Savings
+2020-11-08,Allowance,4.50,2980.94,Connor Bouchard,Savings
+2020-11-15,Allowance,4.50,2985.44,Connor Bouchard,Savings
+2020-11-22,Allowance,4.50,2989.94,Connor Bouchard,Savings
+2020-11-24,Allowance,4.50,2994.44,Connor Bouchard,Savings
+2020-11-29,Allowance,4.50,2998.94,Connor Bouchard,Savings
+2020-11-29,Interest (6.17% APR),29.99,3028.93,Connor Bouchard,Savings
+2020-12-06,Allowance,4.50,3033.43,Connor Bouchard,Savings
+2020-12-13,Allowance,4.50,3037.93,Connor Bouchard,Savings
+2020-12-20,Allowance,4.50,3042.43,Connor Bouchard,Savings
+2020-12-27,Allowance,4.50,3046.93,Connor Bouchard,Savings
+2020-12-27,Interest (6.17% APR),15.23,3062.16,Connor Bouchard,Savings
+2021-01-03,Allowance,4.50,3066.66,Connor Bouchard,Savings
+2021-01-10,Allowance,4.50,3071.16,Connor Bouchard,Savings
+2021-01-17,Allowance,4.50,3075.66,Connor Bouchard,Savings
+2021-01-24,Allowance,4.50,3080.16,Connor Bouchard,Savings
+2021-01-31,Allowance,4.50,3084.66,Connor Bouchard,Savings
+2021-01-31,Interest (6.17% APR),15.43,3100.09,Connor Bouchard,Savings
+2021-02-07,Allowance,4.50,3104.59,Connor Bouchard,Savings
+2021-02-14,Allowance,4.50,3109.09,Connor Bouchard,Savings
+2021-02-21,Allowance,4.50,3113.59,Connor Bouchard,Savings
+2021-03-05,Allowance,4.50,3118.09,Connor Bouchard,Savings
+2021-03-05,Interest (6.17% APR),15.59,3133.68,Connor Bouchard,Savings
+2021-03-07,Allowance,4.50,3138.18,Connor Bouchard,Savings
+2021-03-14,Allowance,4.50,3142.68,Connor Bouchard,Savings
+2021-03-21,Allowance,4.50,3147.18,Connor Bouchard,Savings
+2021-03-28,Allowance,4.50,3151.68,Connor Bouchard,Savings
+2021-03-28,Interest (6.17% APR),15.76,3167.44,Connor Bouchard,Savings
+2021-04-04,Allowance,5.00,3172.44,Connor Bouchard,Savings
+2021-04-11,Allowance,5.00,3177.44,Connor Bouchard,Savings
+2021-04-18,Allowance,5.00,3182.44,Connor Bouchard,Savings
+2021-04-25,Allowance,5.00,3187.44,Connor Bouchard,Savings
+2021-04-25,Interest (6.17% APR),15.94,3203.38,Connor Bouchard,Savings
+2021-05-07,Allowance,5.00,3208.38,Connor Bouchard,Savings
+2021-05-14,Allowance,5.00,3213.38,Connor Bouchard,Savings
+2021-05-21,Allowance,5.00,3218.38,Connor Bouchard,Savings
+2021-05-28,Allowance,5.00,3223.38,Connor Bouchard,Savings
+2021-05-28,Interest (6.17% APR),16.11,3239.49,Connor Bouchard,Savings
+2021-06-04,Allowance,5.00,3244.49,Connor Bouchard,Savings
+2021-06-11,Allowance,5.00,3249.49,Connor Bouchard,Savings
+2021-06-18,Allowance,5.00,3254.49,Connor Bouchard,Savings
+2021-06-25,Allowance,5.00,3259.49,Connor Bouchard,Savings
+2021-06-25,Interest (6.17% APR),16.30,3275.79,Connor Bouchard,Savings
+2021-07-04,Allowance,5.00,3280.79,Connor Bouchard,Savings
+2021-07-11,Allowance,5.00,3285.79,Connor Bouchard,Savings
+2021-07-26,Allowance,5.00,3290.79,Connor Bouchard,Savings
+2021-08-02,Allowance,5.00,3295.79,Connor Bouchard,Savings
+2021-08-02,Interest (6.17% APR),16.48,3312.27,Connor Bouchard,Savings
+2021-08-01,Allowance,5.00,3317.27,Connor Bouchard,Savings
+2021-08-08,Allowance,5.00,3322.27,Connor Bouchard,Savings
+2021-08-15,Allowance,5.00,3327.27,Connor Bouchard,Savings
+2021-08-22,Allowance,5.00,3332.27,Connor Bouchard,Savings
+2021-08-29,Allowance,5.00,3337.27,Connor Bouchard,Savings
+2021-08-29,Interest (6.17% APR),16.69,3353.96,Connor Bouchard,Savings
+2021-09-05,Allowance,5.00,3358.96,Connor Bouchard,Savings
+2021-09-12,Allowance,5.00,3363.96,Connor Bouchard,Savings
+2021-09-19,Allowance,5.00,3368.96,Connor Bouchard,Savings
+2021-09-26,Allowance,5.00,3373.96,Connor Bouchard,Savings
+2021-09-26,Interest (6.17% APR),16.87,3390.83,Connor Bouchard,Savings
+2021-10-03,Allowance,5.00,3395.83,Connor Bouchard,Savings
+2021-10-17,Allowance,5.00,3400.83,Connor Bouchard,Savings
+2021-10-24,Allowance,5.00,3405.83,Connor Bouchard,Savings
+2021-10-31,Allowance,5.00,3410.83,Connor Bouchard,Savings
+2021-10-31,Interest (6.17% APR),17.05,3427.88,Connor Bouchard,Savings
+2021-11-07,Allowance,5.00,3432.88,Connor Bouchard,Savings
+2021-11-14,Allowance,5.00,3437.88,Connor Bouchard,Savings
+2021-11-21,Allowance,5.00,3442.88,Connor Bouchard,Savings
+2021-11-28,Allowance,5.00,3447.88,Connor Bouchard,Savings
+2021-11-28,Interest (6.17% APR),17.24,3465.12,Connor Bouchard,Savings
+2021-12-05,Allowance,5.00,3470.12,Connor Bouchard,Savings
+2021-12-12,Allowance,5.00,3475.12,Connor Bouchard,Savings
+2021-12-19,Allowance,5.00,3480.12,Connor Bouchard,Savings
+2021-12-26,Allowance,5.00,3485.12,Connor Bouchard,Savings
+2021-12-26,Interest (6.17% APR),17.42,3502.54,Connor Bouchard,Savings
+2022-01-02,Allowance,5.00,3507.54,Connor Bouchard,Savings
+2022-01-09,Allowance,5.00,3512.54,Connor Bouchard,Savings
+2022-01-16,Allowance,5.00,3517.54,Connor Bouchard,Savings
+2022-01-23,Allowance,5.00,3522.54,Connor Bouchard,Savings
+2022-01-30,Allowance,5.00,3527.54,Connor Bouchard,Savings
+2022-01-30,Interest (6.17% APR),17.64,3545.18,Connor Bouchard,Savings
+2022-02-06,Allowance,5.00,3550.18,Connor Bouchard,Savings
+2022-02-13,Allowance,5.00,3555.18,Connor Bouchard,Savings
+2022-02-20,Allowance,5.00,3560.18,Connor Bouchard,Savings
+2022-02-27,Allowance,5.00,3565.18,Connor Bouchard,Savings
+2022-02-27,Interest (6.17% APR),17.83,3583.01,Connor Bouchard,Savings
+2022-03-06,Allowance,5.00,3588.01,Connor Bouchard,Savings
+2022-03-13,Allowance,5.00,3593.01,Connor Bouchard,Savings
+2022-03-20,Allowance,5.00,3598.01,Connor Bouchard,Savings
+2022-03-27,Allowance,5.00,3603.01,Connor Bouchard,Savings
+2022-03-27,Interest (6.17% APR),18.01,3621.02,Connor Bouchard,Savings
+2022-04-03,Allowance,11.00,3632.02,Connor Bouchard,Savings
+2022-04-10,Allowance,11.00,3643.02,Connor Bouchard,Savings
+2022-04-17,Allowance,11.00,3654.02,Connor Bouchard,Savings
+2022-04-24,Allowance,11.00,3665.02,Connor Bouchard,Savings
+2022-04-24,Interest (6.17% APR),18.33,3683.35,Connor Bouchard,Savings
+2022-05-01,Allowance,11.00,3694.35,Connor Bouchard,Savings
+2022-05-08,Allowance,11.00,3705.35,Connor Bouchard,Savings
+2022-05-15,Allowance,11.00,3716.35,Connor Bouchard,Savings
+2022-05-22,Allowance,11.00,3727.35,Connor Bouchard,Savings
+2022-05-29,Allowance,11.00,3738.35,Connor Bouchard,Savings
+2022-05-29,Interest (6.17% APR),18.69,3757.04,Connor Bouchard,Savings
+2022-06-05,Allowance,11.00,3768.04,Connor Bouchard,Savings
+2022-06-12,Allowance,11.00,3779.04,Connor Bouchard,Savings
+2022-06-19,Allowance,11.00,3790.04,Connor Bouchard,Savings
+2022-06-26,Allowance,11.00,3801.04,Connor Bouchard,Savings
+2022-06-26,Interest (6.17% APR),19.01,3820.05,Connor Bouchard,Savings
+2022-07-03,Allowance,11.00,3831.05,Connor Bouchard,Savings
+2022-07-10,Allowance,11.00,3842.05,Connor Bouchard,Savings
+2022-07-17,Allowance,11.00,3853.05,Connor Bouchard,Savings
+2022-07-24,Allowance,11.00,3864.05,Connor Bouchard,Savings
+2022-07-31,Allowance,11.00,3875.05,Connor Bouchard,Savings
+2022-07-31,Interest (6.17% APR),19.37,3894.42,Connor Bouchard,Savings
+2022-08-07,Allowance,11.00,3905.42,Connor Bouchard,Savings
+2022-08-14,Allowance,11.00,3916.42,Connor Bouchard,Savings
+2022-08-21,Allowance,11.00,3927.42,Connor Bouchard,Savings
+2022-08-28,Allowance,11.00,3938.42,Connor Bouchard,Savings
+2022-08-28,Interest (6.17% APR),19.69,3958.11,Connor Bouchard,Savings
+2022-09-04,Allowance,11.00,3969.11,Connor Bouchard,Savings
+2022-09-11,Allowance,11.00,3980.11,Connor Bouchard,Savings
+2022-09-18,Allowance,11.00,3991.11,Connor Bouchard,Savings
+2022-09-25,Allowance,11.00,4002.11,Connor Bouchard,Savings
+2022-09-25,Interest (6.17% APR),20.01,4022.12,Connor Bouchard,Savings
+2022-10-02,Allowance,11.00,4033.12,Connor Bouchard,Savings
+2022-10-09,Allowance,11.00,4044.12,Connor Bouchard,Savings
+2022-10-16,Allowance,11.00,4055.12,Connor Bouchard,Savings
+2022-10-23,Allowance,11.00,4066.12,Connor Bouchard,Savings
+2022-10-30,Allowance,11.00,4077.12,Connor Bouchard,Savings
+2022-10-30,Interest (6.17% APR),20.39,4097.51,Connor Bouchard,Savings
+2022-11-06,Allowance,11.00,4108.51,Connor Bouchard,Savings
+2022-11-13,Allowance,11.00,4119.51,Connor Bouchard,Savings
+2022-11-20,Allowance,11.00,4130.51,Connor Bouchard,Savings
+2022-11-27,Allowance,11.00,4141.51,Connor Bouchard,Savings
+2022-11-27,Interest (6.17% APR),20.71,4162.22,Connor Bouchard,Savings
+2022-12-04,Allowance,11.00,4173.22,Connor Bouchard,Savings
+2022-12-11,Allowance,11.00,4184.22,Connor Bouchard,Savings
+2022-12-18,Allowance,11.00,4195.22,Connor Bouchard,Savings
+2022-12-25,Allowance,11.00,4206.22,Connor Bouchard,Savings
+2022-12-25,Interest (6.17% APR),21.03,4227.25,Connor Bouchard,Savings
+2023-01-01,Allowance,11.00,4238.25,Connor Bouchard,Savings
+2023-01-08,Allowance,11.00,4249.25,Connor Bouchard,Savings
+2023-01-15,Allowance,11.00,4260.25,Connor Bouchard,Savings
+2023-01-22,Allowance,11.00,4271.25,Connor Bouchard,Savings
+2023-01-29,Allowance,11.00,4282.25,Connor Bouchard,Savings
+2023-01-29,Interest (6.17% APR),21.41,4303.66,Connor Bouchard,Savings
+2023-02-05,Allowance,11.00,4314.66,Connor Bouchard,Savings
+2023-02-12,Allowance,11.00,4325.66,Connor Bouchard,Savings
+2023-02-19,Allowance,11.00,4336.66,Connor Bouchard,Savings
+2023-02-26,Allowance,11.00,4347.66,Connor Bouchard,Savings
+2023-02-26,Interest (6.17% APR),21.74,4369.40,Connor Bouchard,Savings
+2023-03-05,Allowance,11.00,4380.40,Connor Bouchard,Savings
+2023-03-12,Allowance,11.00,4391.40,Connor Bouchard,Savings
+2023-03-19,Allowance,11.00,4402.40,Connor Bouchard,Savings
+2023-03-26,Allowance,11.00,4413.40,Connor Bouchard,Savings
+2023-03-26,Interest (6.17% APR),22.06,4435.46,Connor Bouchard,Savings
+2023-04-02,Allowance,12.00,4447.46,Connor Bouchard,Savings
+2023-04-09,Allowance,12.00,4459.46,Connor Bouchard,Savings
+2023-04-16,Allowance,12.00,4471.46,Connor Bouchard,Savings
+2023-04-23,Allowance,12.00,4483.46,Connor Bouchard,Savings
+2023-04-30,Allowance,12.00,4495.46,Connor Bouchard,Savings
+2023-04-30,Interest (6.17% APR),22.48,4517.94,Connor Bouchard,Savings
+2023-05-07,Allowance,12.00,4529.94,Connor Bouchard,Savings
+2023-05-14,Allowance,12.00,4541.94,Connor Bouchard,Savings
+2023-05-21,Allowance,12.00,4553.94,Connor Bouchard,Savings
+2023-05-28,Allowance,12.00,4565.94,Connor Bouchard,Savings
+2023-05-28,Interest (6.17% APR),22.83,4588.77,Connor Bouchard,Savings
+2023-06-04,Allowance,12.00,4600.77,Connor Bouchard,Savings
+2023-06-11,Allowance,12.00,4612.77,Connor Bouchard,Savings
+2023-06-18,Allowance,12.00,4624.77,Connor Bouchard,Savings
+2023-06-25,Allowance,12.00,4636.77,Connor Bouchard,Savings
+2023-06-25,Interest (6.17% APR),23.18,4659.95,Connor Bouchard,Savings
+2023-07-02,Allowance,12.00,4671.95,Connor Bouchard,Savings
+2023-07-09,Allowance,12.00,4683.95,Connor Bouchard,Savings
+2023-07-16,Allowance,12.00,4695.95,Connor Bouchard,Savings
+2023-07-23,Allowance,12.00,4707.95,Connor Bouchard,Savings
+2023-07-30,Allowance,12.00,4719.95,Connor Bouchard,Savings
+2023-07-30,Interest (6.17% APR),23.60,4743.55,Connor Bouchard,Savings
+2023-08-06,Allowance,12.00,4755.55,Connor Bouchard,Savings
+2023-08-13,Allowance,12.00,4767.55,Connor Bouchard,Savings
+2023-08-20,Allowance,12.00,4779.55,Connor Bouchard,Savings
+2023-08-27,Allowance,12.00,4791.55,Connor Bouchard,Savings
+2023-08-27,Interest (6.17% APR),23.96,4815.51,Connor Bouchard,Savings
+2023-09-03,Allowance,12.00,4827.51,Connor Bouchard,Savings
+2023-09-10,Allowance,12.00,4839.51,Connor Bouchard,Savings
+2023-09-17,Allowance,12.00,4851.51,Connor Bouchard,Savings
+2023-09-24,Allowance,12.00,4863.51,Connor Bouchard,Savings
+2023-09-24,Interest (6.17% APR),24.32,4887.83,Connor Bouchard,Savings
+2023-10-01,Allowance,12.00,4899.83,Connor Bouchard,Savings
+2023-10-08,Allowance,12.00,4911.83,Connor Bouchard,Savings
+2023-10-15,Allowance,12.00,4923.83,Connor Bouchard,Savings
+2023-10-22,Allowance,12.00,4935.83,Connor Bouchard,Savings
+2023-10-29,Allowance,12.00,4947.83,Connor Bouchard,Savings
+2023-10-29,Interest (6.17% APR),24.74,4972.57,Connor Bouchard,Savings
+2023-11-05,Allowance,12.00,4984.57,Connor Bouchard,Savings
+2023-11-12,Allowance,12.00,4996.57,Connor Bouchard,Savings
+2023-11-19,Allowance,12.00,5008.57,Connor Bouchard,Savings
+2023-11-26,Allowance,12.00,5020.57,Connor Bouchard,Savings
+2023-11-26,Interest (3.04% APR),12.55,5033.12,Connor Bouchard,Savings
+2023-12-03,Allowance,12.00,5045.12,Connor Bouchard,Savings
+2023-12-10,Allowance,12.00,5057.12,Connor Bouchard,Savings
+2023-12-17,Allowance,12.00,5069.12,Connor Bouchard,Savings
+2023-12-24,Allowance,12.00,5081.12,Connor Bouchard,Savings
+2023-12-31,Allowance,12.00,5093.12,Connor Bouchard,Savings
+2023-12-31,Interest (3.04% APR),12.73,5105.85,Connor Bouchard,Savings
+2024-01-07,Allowance,12.00,5117.85,Connor Bouchard,Savings
+2024-01-14,Allowance,12.00,5129.85,Connor Bouchard,Savings
+2024-01-21,Allowance,12.00,5141.85,Connor Bouchard,Savings
+2024-01-28,Allowance,12.00,5153.85,Connor Bouchard,Savings
+2024-01-28,Interest (3.04% APR),12.89,5166.74,Connor Bouchard,Savings
+2024-02-04,Allowance,12.00,5178.74,Connor Bouchard,Savings
+2024-02-11,Allowance,12.00,5190.74,Connor Bouchard,Savings
+2024-02-18,Allowance,12.00,5202.74,Connor Bouchard,Savings
+2024-02-25,Allowance,12.00,5214.74,Connor Bouchard,Savings
+2024-02-25,Interest (3.04% APR),13.03,5227.77,Connor Bouchard,Savings
+2024-03-03,Allowance,12.00,5239.77,Connor Bouchard,Savings
+2024-03-10,Allowance,12.00,5251.77,Connor Bouchard,Savings
+2024-03-17,Allowance,12.00,5263.77,Connor Bouchard,Savings
+2024-03-24,Allowance,12.00,5275.77,Connor Bouchard,Savings
+2024-03-31,Allowance,13.00,5288.77,Connor Bouchard,Savings
+2024-03-31,Interest (3.04% APR),13.23,5302.00,Connor Bouchard,Savings
+2024-04-07,Allowance,13.00,5315.00,Connor Bouchard,Savings
+2024-04-14,Allowance,13.00,5328.00,Connor Bouchard,Savings
+2024-04-21,Allowance,13.00,5341.00,Connor Bouchard,Savings
+2024-04-28,Allowance,13.00,5354.00,Connor Bouchard,Savings
+2024-04-28,Interest (3.04% APR),13.38,5367.38,Connor Bouchard,Savings
+2024-05-05,Allowance,13.00,5380.38,Connor Bouchard,Savings
+2024-05-12,Allowance,13.00,5393.38,Connor Bouchard,Savings
+2024-05-19,Allowance,13.00,5406.38,Connor Bouchard,Savings
+2024-05-26,Allowance,13.00,5419.38,Connor Bouchard,Savings
+2024-05-26,Interest (3.04% APR),13.55,5432.93,Connor Bouchard,Savings
+2024-05-26,Audit (reconciliation after data loss),-557.59,4875.34,Connor Bouchard,Savings
+2024-06-02,Allowance,13.00,4888.34,Connor Bouchard,Savings
+2024-06-09,Allowance,13.00,4901.34,Connor Bouchard,Savings
+2024-06-16,Allowance,13.00,4914.34,Connor Bouchard,Savings
+2024-06-23,Allowance,13.00,4927.34,Connor Bouchard,Savings
+2024-06-30,Allowance,13.00,4940.34,Connor Bouchard,Savings
+2024-06-30,Interest (6.17% APR),24.70,4965.04,Connor Bouchard,Savings
+2024-07-07,Allowance,13.00,4978.04,Connor Bouchard,Savings
+2024-07-14,Allowance,13.00,4991.04,Connor Bouchard,Savings
+2024-07-21,Allowance,13.00,5004.04,Connor Bouchard,Savings
+2024-07-28,Allowance,13.00,5017.04,Connor Bouchard,Savings
+2024-07-28,Interest (3.04% APR),12.54,5029.58,Connor Bouchard,Savings
+2024-08-04,Allowance,13.00,5042.58,Connor Bouchard,Savings
+2024-08-11,Allowance,13.00,5055.58,Connor Bouchard,Savings
+2024-08-18,Allowance,13.00,5068.58,Connor Bouchard,Savings
+2024-08-25,Allowance,13.00,5081.58,Connor Bouchard,Savings
+2024-08-25,Interest (3.04% APR),12.71,5094.29,Connor Bouchard,Savings
+2024-09-01,Allowance,13.00,5107.29,Connor Bouchard,Savings
+2024-09-08,Allowance,13.00,5120.29,Connor Bouchard,Savings
+2024-09-15,Allowance,13.00,5133.29,Connor Bouchard,Savings
+2024-09-22,Allowance,13.00,5146.29,Connor Bouchard,Savings
+2024-09-29,Allowance,13.00,5159.29,Connor Bouchard,Savings
+2024-09-29,Interest (3.04% APR),12.90,5172.19,Connor Bouchard,Savings
+2024-10-06,Allowance,13.00,5185.19,Connor Bouchard,Savings
+2024-10-13,Allowance,13.00,5198.19,Connor Bouchard,Savings
+2024-10-20,Allowance,13.00,5211.19,Connor Bouchard,Savings
+2024-10-27,Allowance,13.00,5224.19,Connor Bouchard,Savings
+2024-10-27,Interest (3.04% APR),13.06,5237.25,Connor Bouchard,Savings
+2024-11-03,Allowance,13.00,5250.25,Connor Bouchard,Savings
+2024-11-10,Allowance,13.00,5263.25,Connor Bouchard,Savings
+2024-11-17,Allowance,13.00,5276.25,Connor Bouchard,Savings
+2024-11-24,Allowance,13.00,5289.25,Connor Bouchard,Savings
+2024-11-24,Interest (3.04% APR),13.22,5302.47,Connor Bouchard,Savings
+2024-12-01,Allowance,13.00,5315.47,Connor Bouchard,Savings
+2024-12-08,Allowance,13.00,5328.47,Connor Bouchard,Savings
+2024-12-15,Allowance,13.00,5341.47,Connor Bouchard,Savings
+2024-12-22,Allowance,13.00,5354.47,Connor Bouchard,Savings
+2024-12-29,Allowance,13.00,5367.47,Connor Bouchard,Savings
+2024-12-29,Interest (3.04% APR),13.42,5380.89,Connor Bouchard,Savings
+2025-01-05,Allowance,13.00,5393.89,Connor Bouchard,Savings
+2025-01-12,Allowance,13.00,5406.89,Connor Bouchard,Savings
+2025-01-19,Allowance,13.00,5419.89,Connor Bouchard,Savings
+2025-01-26,Allowance,13.00,5432.89,Connor Bouchard,Savings
+2025-01-26,Interest (3.04% APR),13.58,5446.47,Connor Bouchard,Savings
+2025-02-02,Allowance,13.00,5459.47,Connor Bouchard,Savings
+2025-02-09,Allowance,13.00,5472.47,Connor Bouchard,Savings
+2025-02-16,Allowance,13.00,5485.47,Connor Bouchard,Savings
+2025-02-23,Allowance,13.00,5498.47,Connor Bouchard,Savings
+2025-02-23,Interest (3.04% APR),13.75,5512.22,Connor Bouchard,Savings
+2025-03-02,Allowance,13.00,5525.22,Connor Bouchard,Savings
+2025-03-09,Allowance,13.00,5538.22,Connor Bouchard,Savings
+2025-03-16,Allowance,13.00,5551.22,Connor Bouchard,Savings
+2025-03-23,Allowance,13.00,5564.22,Connor Bouchard,Savings
+2025-03-30,Allowance,13.00,5577.22,Connor Bouchard,Savings
+2025-03-30,Interest (3.04% APR),13.94,5591.16,Connor Bouchard,Savings
+2025-04-06,Allowance,14.00,5605.16,Connor Bouchard,Savings
+2025-04-13,Allowance,14.00,5619.16,Connor Bouchard,Savings
+2025-04-20,Allowance,14.00,5633.16,Connor Bouchard,Savings
+2025-04-27,Allowance,14.00,5647.16,Connor Bouchard,Savings
+2025-04-27,Interest (3.04% APR),14.12,5661.28,Connor Bouchard,Savings
+2025-05-04,Allowance,14.00,5675.28,Connor Bouchard,Savings
+2025-05-11,Allowance,14.00,5689.28,Connor Bouchard,Savings
+2025-05-18,Allowance,14.00,5703.28,Connor Bouchard,Savings
+2025-05-25,Allowance,14.00,5717.28,Connor Bouchard,Savings
+2025-05-25,Interest (3.04% APR),14.29,5731.57,Connor Bouchard,Savings
+2025-06-01,Allowance,14.00,5745.57,Connor Bouchard,Savings
+2025-06-08,Allowance,14.00,5759.57,Connor Bouchard,Savings
+2025-06-15,Allowance,14.00,5773.57,Connor Bouchard,Savings
+2025-06-22,Allowance,14.00,5787.57,Connor Bouchard,Savings
+2025-06-29,Allowance,14.00,5801.57,Connor Bouchard,Savings
+2025-06-29,Interest (3.04% APR),14.51,5816.08,Connor Bouchard,Savings
+2025-07-06,Allowance,14.00,5830.08,Connor Bouchard,Savings
+2025-07-13,Allowance,14.00,5844.08,Connor Bouchard,Savings
+2025-07-20,Allowance,14.00,5858.08,Connor Bouchard,Savings
+2025-07-27,Allowance,14.00,5872.08,Connor Bouchard,Savings
+2025-07-27,Interest (3.04% APR),14.68,5886.76,Connor Bouchard,Savings
+2025-08-03,Allowance,14.00,5900.76,Connor Bouchard,Savings
+2025-08-10,Allowance,14.00,5914.76,Connor Bouchard,Savings
+2025-08-17,Allowance,14.00,5928.76,Connor Bouchard,Savings
+2025-08-24,Allowance,14.00,5942.76,Connor Bouchard,Savings
+2025-08-31,Allowance,14.00,5956.76,Connor Bouchard,Savings
+2025-08-31,Interest (3.04% APR),14.89,5971.65,Connor Bouchard,Savings
+2025-09-07,Allowance,14.00,5985.65,Connor Bouchard,Savings
+2025-09-14,Allowance,14.00,5999.65,Connor Bouchard,Savings
+2025-09-21,Allowance,14.00,6013.65,Connor Bouchard,Savings
+2025-09-28,Allowance,14.00,6027.65,Connor Bouchard,Savings
+2025-09-28,Interest (3.04% APR),15.07,6042.72,Connor Bouchard,Savings
+2025-10-05,Allowance,14.00,6056.72,Connor Bouchard,Savings
+2025-10-12,Allowance,14.00,6070.72,Connor Bouchard,Savings
+2025-10-19,Allowance,14.00,6084.72,Connor Bouchard,Savings
+2025-10-26,Allowance,14.00,6098.72,Connor Bouchard,Savings
+2025-10-26,Interest (3.04% APR),15.24,6113.96,Connor Bouchard,Savings
+2025-11-02,Allowance,14.00,6127.96,Connor Bouchard,Savings
+2025-11-09,Allowance,14.00,6141.96,Connor Bouchard,Savings
+2025-11-16,Allowance,14.00,6155.96,Connor Bouchard,Savings
+2025-11-23,Allowance,14.00,6169.96,Connor Bouchard,Savings
+2025-11-30,Allowance,14.00,6183.96,Connor Bouchard,Savings
+2025-11-30,Interest (3.04% APR),15.46,6199.42,Connor Bouchard,Savings
+2025-12-07,Allowance,14.00,6213.42,Connor Bouchard,Savings
+2025-12-14,Allowance,14.00,6227.42,Connor Bouchard,Savings
+2025-12-21,Allowance,14.00,6241.42,Connor Bouchard,Savings
+2025-12-28,Allowance,14.00,6255.42,Connor Bouchard,Savings
+2025-12-28,Interest (3.04% APR),15.64,6271.06,Connor Bouchard,Savings
+2026-01-04,Allowance,14.00,6285.06,Connor Bouchard,Savings
+2026-01-11,Allowance,14.00,6299.06,Connor Bouchard,Savings
+2026-01-18,Allowance,14.00,6313.06,Connor Bouchard,Savings
+2026-01-25,Allowance,14.00,6327.06,Connor Bouchard,Savings
+2026-01-25,Interest (3.04% APR),15.82,6342.88,Connor Bouchard,Savings
+2026-02-01,Allowance,14.00,6356.88,Connor Bouchard,Savings
+2026-02-08,Allowance,14.00,6370.88,Connor Bouchard,Savings
+2026-02-15,Allowance,14.00,6384.88,Connor Bouchard,Savings
+2026-02-22,Allowance,14.00,6398.88,Connor Bouchard,Savings
+2026-02-22,Interest (3.04% APR),16.00,6414.88,Connor Bouchard,Savings
+2026-03-01,Allowance,14.00,6428.88,Connor Bouchard,Savings
+2026-03-08,Allowance,14.00,6442.88,Connor Bouchard,Savings
+2026-03-15,Allowance,14.00,6456.88,Connor Bouchard,Savings
+2026-03-22,Allowance,14.00,6470.88,Connor Bouchard,Savings
+2026-03-29,Allowance,14.00,6484.88,Connor Bouchard,Savings
+2026-03-29,Interest (3.04% APR),16.21,6501.09,Connor Bouchard,Savings
+2026-04-05,Allowance,15.00,6516.09,Connor Bouchard,Savings
+2026-04-12,Allowance,15.00,6531.09,Connor Bouchard,Savings
+2026-04-19,Allowance,15.00,6546.09,Connor Bouchard,Savings
+2026-04-26,Allowance,15.00,6561.09,Connor Bouchard,Savings
+2026-04-26,Interest (3.04% APR),16.40,6577.49,Connor Bouchard,Savings
+2026-05-03,Allowance,15.00,6592.49,Connor Bouchard,Savings
+2026-05-10,Allowance,15.00,6607.49,Connor Bouchard,Savings
+2026-05-17,Allowance,15.00,6622.49,Connor Bouchard,Savings
+2026-05-24,Allowance,15.00,6637.49,Connor Bouchard,Savings
+2026-05-31,Allowance,15.00,6652.49,Connor Bouchard,Savings
+2026-05-31,Interest (3.04% APR),16.63,6669.12,Connor Bouchard,Savings
+2026-06-07,Allowance,15.00,6684.12,Connor Bouchard,Savings
+2026-06-14,Allowance,15.00,6699.12,Connor Bouchard,Savings
+2026-06-21,Allowance,15.00,6714.12,Connor Bouchard,Savings
+2026-06-28,Allowance,15.00,6729.12,Connor Bouchard,Savings
+2026-06-28,Interest (3.04% APR),16.83,6745.95,Connor Bouchard,Savings
+2026-07-05,Allowance,15.00,6760.95,Connor Bouchard,Savings
+2026-07-12,Allowance,15.00,6775.95,Connor Bouchard,Savings
+2026-07-19,Allowance,15.00,6790.95,Connor Bouchard,Savings
+2026-07-26,Allowance,15.00,6805.95,Connor Bouchard,Savings
+2026-07-26,Interest (3.04% APR),17.01,6822.96,Connor Bouchard,Savings
+2026-08-02,Allowance,15.00,6837.96,Connor Bouchard,Savings
+2026-08-09,Allowance,15.00,6852.96,Connor Bouchard,Savings
+2026-08-16,Allowance,15.00,6867.96,Connor Bouchard,Savings
+2026-08-23,Allowance,15.00,6882.96,Connor Bouchard,Savings
+2026-08-30,Allowance,15.00,6897.96,Connor Bouchard,Savings
+2026-08-30,Interest (3.04% APR),17.25,6915.21,Connor Bouchard,Savings
+2026-09-06,Allowance,15.00,6930.21,Connor Bouchard,Savings
+2026-09-13,Allowance,15.00,6945.21,Connor Bouchard,Savings
+2026-09-20,Allowance,15.00,6960.21,Connor Bouchard,Savings
+2026-09-27,Allowance,15.00,6975.21,Connor Bouchard,Savings
+2026-09-27,Interest (3.04% APR),17.43,6992.64,Connor Bouchard,Savings

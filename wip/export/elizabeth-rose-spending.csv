@@ -1,0 +1,330 @@
+date,description,amount,balance,owner,type
+2018-09-15,Gift (Bouchard),50.00,50.00,Elizabeth Rose,Spending
+2019-05-04,Gift (Bouchard Easter),5.00,55.00,Elizabeth Rose,Spending
+2019-11-16,Elsa Gloves,-35.00,20.00,Elizabeth Rose,Spending
+2019-11-28,Gift (Bouchard Thanksgiving),5.00,25.00,Elizabeth Rose,Spending
+2020-02-15,Gift (Bouchard Saint Patricks Day),5.00,30.00,Elizabeth Rose,Spending
+2020-07-24,Contribution,10.00,40.00,Elizabeth Rose,Spending
+2020-08-12,Toy,-8.49,31.51,Elizabeth Rose,Spending
+2020-10-03,Toy,-3.75,27.76,Elizabeth Rose,Spending
+2020-10-04,Task (Unknown),2.00,29.76,Elizabeth Rose,Spending
+2020-10-04,Bonus (Unknown),5.00,34.76,Elizabeth Rose,Spending
+2020-10-04,Goal (Walk 7 miles),7.00,41.76,Elizabeth Rose,Spending
+2020-10-11,Barbie Doll,-15.81,25.95,Elizabeth Rose,Spending
+2020-11-15,Goal (Walk 9 miles),9.00,34.95,Elizabeth Rose,Spending
+2020-11-29,Goal (Walk 5 miles),5.00,39.95,Elizabeth Rose,Spending
+2020-11-29,Gift (Bouchard Thanksgiving),5.00,44.95,Elizabeth Rose,Spending
+2020-12-27,Goal (Walk 6 miles),6.00,50.95,Elizabeth Rose,Spending
+2021-01-31,Gift (Bouchard Valentines),5.00,55.95,Elizabeth Rose,Spending
+2021-02-07,Audit (reconciliation),10.05,66.00,Elizabeth Rose,Spending
+2021-02-07,Gift (Grandfather Coop Christmas),50.00,116.00,Elizabeth Rose,Spending
+2021-02-07,Expense (Happy Napper),-44.33,71.67,Elizabeth Rose,Spending
+2021-02-28,Expense (Goodwill),-5.32,66.35,Elizabeth Rose,Spending
+2021-03-14,Bonus (Report Card),5.00,71.35,Elizabeth Rose,Spending
+2021-03-21,Gift (Bouchard St. Patrick's day),5.00,76.35,Elizabeth Rose,Spending
+2021-03-28,Gift (Bouchard Easter),5.00,81.35,Elizabeth Rose,Spending
+2021-04-01,Expense (Connor Gift),-29.02,52.33,Elizabeth Rose,Spending
+2021-04-22,Expense (Ducks in the Window),-11.24,41.09,Elizabeth Rose,Spending
+2021-06-12,Expense (Nanana Surprise),-31.86,9.23,Elizabeth Rose,Spending
+2021-06-17,Expense (GW),-3.95,5.28,Elizabeth Rose,Spending
+2021-09-05,Allowance,3.00,8.28,Elizabeth Rose,Spending
+2021-09-12,Allowance,3.00,11.28,Elizabeth Rose,Spending
+2021-09-19,Allowance,3.00,14.28,Elizabeth Rose,Spending
+2021-09-26,Allowance,3.00,17.28,Elizabeth Rose,Spending
+2021-10-03,Allowance,3.00,20.28,Elizabeth Rose,Spending
+2021-10-03,Sedaka,-1.19,19.09,Elizabeth Rose,Spending
+2021-10-10,Allowance,3.00,22.09,Elizabeth Rose,Spending
+2021-10-17,Allowance,3.00,25.09,Elizabeth Rose,Spending
+2021-10-24,Allowance,3.00,28.09,Elizabeth Rose,Spending
+2021-10-31,Allowance,3.00,31.09,Elizabeth Rose,Spending
+2021-11-07,Allowance,3.00,34.09,Elizabeth Rose,Spending
+2021-11-11,Allowance,-3.00,31.09,Elizabeth Rose,Spending
+2021-11-14,Allowance,3.00,34.09,Elizabeth Rose,Spending
+2021-11-21,Allowance,3.00,37.09,Elizabeth Rose,Spending
+2021-11-28,Allowance,3.00,40.09,Elizabeth Rose,Spending
+2021-12-05,Allowance,3.00,43.09,Elizabeth Rose,Spending
+2021-12-12,Allowance,3.00,46.09,Elizabeth Rose,Spending
+2021-12-19,Allowance,3.00,49.09,Elizabeth Rose,Spending
+2021-12-26,Allowance,3.00,52.09,Elizabeth Rose,Spending
+2022-01-02,Allowance,3.00,55.09,Elizabeth Rose,Spending
+2022-01-09,Allowance,3.00,58.09,Elizabeth Rose,Spending
+2022-01-16,Allowance,3.00,61.09,Elizabeth Rose,Spending
+2022-01-23,Allowance,3.00,64.09,Elizabeth Rose,Spending
+2022-01-30,Allowance,3.00,67.09,Elizabeth Rose,Spending
+2022-02-06,Allowance,3.00,70.09,Elizabeth Rose,Spending
+2022-02-13,Allowance,3.00,73.09,Elizabeth Rose,Spending
+2022-02-20,Allowance,3.00,76.09,Elizabeth Rose,Spending
+2022-02-27,Allowance,3.00,79.09,Elizabeth Rose,Spending
+2022-03-06,Allowance,3.00,82.09,Elizabeth Rose,Spending
+2022-03-13,Allowance,3.00,85.09,Elizabeth Rose,Spending
+2022-03-20,Allowance,3.00,88.09,Elizabeth Rose,Spending
+2022-03-27,Allowance,3.00,91.09,Elizabeth Rose,Spending
+2022-04-03,Allowance,3.00,94.09,Elizabeth Rose,Spending
+2022-04-10,Allowance,3.00,97.09,Elizabeth Rose,Spending
+2022-04-17,Allowance,3.00,100.09,Elizabeth Rose,Spending
+2022-04-24,Allowance,3.00,103.09,Elizabeth Rose,Spending
+2022-05-01,Allowance,3.00,106.09,Elizabeth Rose,Spending
+2022-05-08,Allowance,3.00,109.09,Elizabeth Rose,Spending
+2022-05-15,Allowance,3.00,112.09,Elizabeth Rose,Spending
+2022-05-22,Allowance,3.00,115.09,Elizabeth Rose,Spending
+2022-05-29,Allowance,3.00,118.09,Elizabeth Rose,Spending
+2022-06-05,Allowance,3.00,121.09,Elizabeth Rose,Spending
+2022-06-12,Allowance,3.00,124.09,Elizabeth Rose,Spending
+2022-06-19,Allowance,3.00,127.09,Elizabeth Rose,Spending
+2022-06-26,Allowance,3.00,130.09,Elizabeth Rose,Spending
+2022-07-03,Allowance,3.00,133.09,Elizabeth Rose,Spending
+2022-07-10,Allowance,3.00,136.09,Elizabeth Rose,Spending
+2022-07-17,Allowance,3.00,139.09,Elizabeth Rose,Spending
+2022-07-24,Allowance,3.00,142.09,Elizabeth Rose,Spending
+2022-07-31,Allowance,3.00,145.09,Elizabeth Rose,Spending
+2022-08-07,Allowance,3.00,148.09,Elizabeth Rose,Spending
+2022-08-14,Allowance,3.00,151.09,Elizabeth Rose,Spending
+2022-08-21,Allowance,3.00,154.09,Elizabeth Rose,Spending
+2022-08-28,Allowance,3.00,157.09,Elizabeth Rose,Spending
+2022-09-04,Allowance,3.50,160.59,Elizabeth Rose,Spending
+2022-09-11,Allowance,3.50,164.09,Elizabeth Rose,Spending
+2022-09-18,Allowance,3.50,167.59,Elizabeth Rose,Spending
+2022-09-25,Allowance,3.50,171.09,Elizabeth Rose,Spending
+2022-10-02,Allowance,3.50,174.59,Elizabeth Rose,Spending
+2022-10-09,Allowance,3.50,178.09,Elizabeth Rose,Spending
+2022-10-16,Allowance,3.50,181.59,Elizabeth Rose,Spending
+2022-10-23,Allowance,3.50,185.09,Elizabeth Rose,Spending
+2022-10-30,Allowance,3.50,188.59,Elizabeth Rose,Spending
+2022-11-06,Allowance,3.50,192.09,Elizabeth Rose,Spending
+2022-11-13,Allowance,3.50,195.59,Elizabeth Rose,Spending
+2022-11-20,Allowance,3.50,199.09,Elizabeth Rose,Spending
+2022-11-27,Allowance,3.50,202.59,Elizabeth Rose,Spending
+2022-12-04,Allowance,3.50,206.09,Elizabeth Rose,Spending
+2022-12-11,Allowance,3.50,209.59,Elizabeth Rose,Spending
+2022-12-18,Allowance,3.50,213.09,Elizabeth Rose,Spending
+2022-12-25,Allowance,3.50,216.59,Elizabeth Rose,Spending
+2023-01-01,Allowance,3.50,220.09,Elizabeth Rose,Spending
+2023-01-08,Allowance,3.50,223.59,Elizabeth Rose,Spending
+2023-01-15,Allowance,3.50,227.09,Elizabeth Rose,Spending
+2023-01-22,Allowance,3.50,230.59,Elizabeth Rose,Spending
+2023-01-29,Allowance,3.50,234.09,Elizabeth Rose,Spending
+2023-02-05,Allowance,3.50,237.59,Elizabeth Rose,Spending
+2023-02-12,Allowance,3.50,241.09,Elizabeth Rose,Spending
+2023-02-19,Allowance,3.50,244.59,Elizabeth Rose,Spending
+2023-02-26,Allowance,3.50,248.09,Elizabeth Rose,Spending
+2023-03-05,Allowance,3.50,251.59,Elizabeth Rose,Spending
+2023-03-12,Allowance,3.50,255.09,Elizabeth Rose,Spending
+2023-03-19,Allowance,3.50,258.59,Elizabeth Rose,Spending
+2023-03-26,Allowance,3.50,262.09,Elizabeth Rose,Spending
+2023-04-02,Allowance,3.50,265.59,Elizabeth Rose,Spending
+2023-04-09,Allowance,3.50,269.09,Elizabeth Rose,Spending
+2023-04-16,Allowance,3.50,272.59,Elizabeth Rose,Spending
+2023-04-23,Allowance,3.50,276.09,Elizabeth Rose,Spending
+2023-04-30,Allowance,3.50,279.59,Elizabeth Rose,Spending
+2023-05-07,Allowance,3.50,283.09,Elizabeth Rose,Spending
+2023-05-14,Allowance,3.50,286.59,Elizabeth Rose,Spending
+2023-05-21,Allowance,3.50,290.09,Elizabeth Rose,Spending
+2023-05-28,Allowance,3.50,293.59,Elizabeth Rose,Spending
+2023-06-04,Allowance,3.50,297.09,Elizabeth Rose,Spending
+2023-06-11,Allowance,3.50,300.59,Elizabeth Rose,Spending
+2023-06-18,Allowance,3.50,304.09,Elizabeth Rose,Spending
+2023-06-25,Allowance,3.50,307.59,Elizabeth Rose,Spending
+2023-07-02,Allowance,3.50,311.09,Elizabeth Rose,Spending
+2023-07-09,Allowance,3.50,314.59,Elizabeth Rose,Spending
+2023-07-16,Allowance,3.50,318.09,Elizabeth Rose,Spending
+2023-07-23,Allowance,3.50,321.59,Elizabeth Rose,Spending
+2023-07-30,Allowance,3.50,325.09,Elizabeth Rose,Spending
+2023-08-06,Allowance,3.50,328.59,Elizabeth Rose,Spending
+2023-08-13,Allowance,3.50,332.09,Elizabeth Rose,Spending
+2023-08-20,Allowance,3.50,335.59,Elizabeth Rose,Spending
+2023-08-27,Allowance,3.50,339.09,Elizabeth Rose,Spending
+2023-09-03,Allowance,4.00,343.09,Elizabeth Rose,Spending
+2023-09-10,Allowance,4.00,347.09,Elizabeth Rose,Spending
+2023-09-17,Allowance,4.00,351.09,Elizabeth Rose,Spending
+2023-09-24,Allowance,4.00,355.09,Elizabeth Rose,Spending
+2023-10-01,Allowance,4.00,359.09,Elizabeth Rose,Spending
+2023-10-08,Allowance,4.00,363.09,Elizabeth Rose,Spending
+2023-10-15,Allowance,4.00,367.09,Elizabeth Rose,Spending
+2023-10-22,Allowance,4.00,371.09,Elizabeth Rose,Spending
+2023-10-29,Allowance,4.00,375.09,Elizabeth Rose,Spending
+2023-11-05,Allowance,4.00,379.09,Elizabeth Rose,Spending
+2023-11-12,Allowance,4.00,383.09,Elizabeth Rose,Spending
+2023-11-19,Allowance,4.00,387.09,Elizabeth Rose,Spending
+2023-11-26,Allowance,4.00,391.09,Elizabeth Rose,Spending
+2023-12-03,Allowance,4.00,395.09,Elizabeth Rose,Spending
+2023-12-10,Allowance,4.00,399.09,Elizabeth Rose,Spending
+2023-12-17,Allowance,4.00,403.09,Elizabeth Rose,Spending
+2023-12-24,Allowance,4.00,407.09,Elizabeth Rose,Spending
+2023-12-31,Allowance,4.00,411.09,Elizabeth Rose,Spending
+2024-01-07,Allowance,4.00,415.09,Elizabeth Rose,Spending
+2024-01-14,Allowance,4.00,419.09,Elizabeth Rose,Spending
+2024-01-21,Allowance,4.00,423.09,Elizabeth Rose,Spending
+2024-01-28,Allowance,4.00,427.09,Elizabeth Rose,Spending
+2024-02-04,Allowance,4.00,431.09,Elizabeth Rose,Spending
+2024-02-11,Allowance,4.00,435.09,Elizabeth Rose,Spending
+2024-02-18,Allowance,4.00,439.09,Elizabeth Rose,Spending
+2024-02-25,Allowance,4.00,443.09,Elizabeth Rose,Spending
+2024-03-03,Allowance,4.00,447.09,Elizabeth Rose,Spending
+2024-03-10,Allowance,4.00,451.09,Elizabeth Rose,Spending
+2024-03-17,Allowance,4.00,455.09,Elizabeth Rose,Spending
+2024-03-24,Allowance,4.00,459.09,Elizabeth Rose,Spending
+2024-03-31,Allowance,4.00,463.09,Elizabeth Rose,Spending
+2024-04-07,Allowance,4.00,467.09,Elizabeth Rose,Spending
+2024-04-14,Allowance,4.00,471.09,Elizabeth Rose,Spending
+2024-04-21,Allowance,4.00,475.09,Elizabeth Rose,Spending
+2024-04-28,Allowance,4.00,479.09,Elizabeth Rose,Spending
+2024-05-05,Allowance,4.00,483.09,Elizabeth Rose,Spending
+2024-05-12,Allowance,4.00,487.09,Elizabeth Rose,Spending
+2024-05-19,Allowance,4.00,491.09,Elizabeth Rose,Spending
+2024-05-26,Allowance,4.00,495.09,Elizabeth Rose,Spending
+2024-05-26,Audit (reconciliation after data loss),-408.89,86.20,Elizabeth Rose,Spending
+2024-06-02,Allowance,4.00,90.20,Elizabeth Rose,Spending
+2024-06-09,Allowance,4.00,94.20,Elizabeth Rose,Spending
+2024-06-16,Allowance,4.00,98.20,Elizabeth Rose,Spending
+2024-06-23,Allowance,4.00,102.20,Elizabeth Rose,Spending
+2024-06-30,Allowance,4.00,106.20,Elizabeth Rose,Spending
+2024-07-07,Allowance,4.00,110.20,Elizabeth Rose,Spending
+2024-07-14,Allowance,4.00,114.20,Elizabeth Rose,Spending
+2024-07-21,Allowance,4.00,118.20,Elizabeth Rose,Spending
+2024-07-28,Allowance,4.00,122.20,Elizabeth Rose,Spending
+2024-08-04,Allowance,4.00,126.20,Elizabeth Rose,Spending
+2024-08-11,Allowance,4.00,130.20,Elizabeth Rose,Spending
+2024-08-18,Allowance,4.00,134.20,Elizabeth Rose,Spending
+2024-08-18,Expense (Mini Brands),-9.99,124.21,Elizabeth Rose,Spending
+2024-08-25,Allowance,4.00,128.21,Elizabeth Rose,Spending
+2024-09-01,Allowance,4.50,132.71,Elizabeth Rose,Spending
+2024-09-08,Allowance,4.50,137.21,Elizabeth Rose,Spending
+2024-09-15,Allowance,4.50,141.71,Elizabeth Rose,Spending
+2024-09-22,Allowance,4.50,146.21,Elizabeth Rose,Spending
+2024-09-29,Allowance,4.50,150.71,Elizabeth Rose,Spending
+2024-10-06,Allowance,4.50,155.21,Elizabeth Rose,Spending
+2024-10-13,Allowance,4.50,159.71,Elizabeth Rose,Spending
+2024-10-20,Allowance,4.50,164.21,Elizabeth Rose,Spending
+2024-10-25,Expense (Cash),-5.00,159.21,Elizabeth Rose,Spending
+2024-10-26,Expense (Broadway Merch),-45.00,114.21,Elizabeth Rose,Spending
+2024-10-27,Allowance,4.50,118.71,Elizabeth Rose,Spending
+2024-11-03,Allowance,4.50,123.21,Elizabeth Rose,Spending
+2024-11-05,Expense (Marker Set),-8.28,114.93,Elizabeth Rose,Spending
+2024-11-10,Allowance,4.50,119.43,Elizabeth Rose,Spending
+2024-11-17,Allowance,4.50,123.93,Elizabeth Rose,Spending
+2024-11-24,Allowance,4.50,128.43,Elizabeth Rose,Spending
+2024-12-01,Allowance,4.50,132.93,Elizabeth Rose,Spending
+2024-12-08,Allowance,4.50,137.43,Elizabeth Rose,Spending
+2024-12-13,Expense (Cash),-10.00,127.43,Elizabeth Rose,Spending
+2024-12-15,Allowance,4.50,131.93,Elizabeth Rose,Spending
+2024-12-22,Allowance,4.50,136.43,Elizabeth Rose,Spending
+2024-12-29,Allowance,4.50,140.93,Elizabeth Rose,Spending
+2025-01-05,Allowance,4.50,145.43,Elizabeth Rose,Spending
+2025-01-12,Allowance,4.50,149.93,Elizabeth Rose,Spending
+2025-01-18,Expense (Cash),-10.00,139.93,Elizabeth Rose,Spending
+2025-01-19,Allowance,4.50,144.43,Elizabeth Rose,Spending
+2025-01-26,Allowance,4.50,148.93,Elizabeth Rose,Spending
+2025-02-02,Allowance,4.50,153.43,Elizabeth Rose,Spending
+2025-02-09,Allowance,4.50,157.93,Elizabeth Rose,Spending
+2025-02-12,Expense (Bubble Yum),-1.49,156.44,Elizabeth Rose,Spending
+2025-02-16,Allowance,4.50,160.94,Elizabeth Rose,Spending
+2025-02-23,Allowance,4.50,165.44,Elizabeth Rose,Spending
+2025-03-02,Expense (Rings),-63.80,101.64,Elizabeth Rose,Spending
+2025-03-02,Expense (Candy and Nails),-10.54,91.10,Elizabeth Rose,Spending
+2025-03-02,Expense (Candy Hand Sanitizer),-6.27,84.83,Elizabeth Rose,Spending
+2025-03-02,Allowance,4.50,89.33,Elizabeth Rose,Spending
+2025-03-09,Allowance,4.50,93.83,Elizabeth Rose,Spending
+2025-03-16,Allowance,4.50,98.33,Elizabeth Rose,Spending
+2025-03-20,Expense (Cash),-15.00,83.33,Elizabeth Rose,Spending
+2025-03-23,Allowance,4.50,87.83,Elizabeth Rose,Spending
+2025-03-30,Expense (Nail Supplies),-26.53,61.30,Elizabeth Rose,Spending
+2025-03-30,Allowance,4.50,65.80,Elizabeth Rose,Spending
+2025-04-03,Expense (Cash),-20.00,45.80,Elizabeth Rose,Spending
+2025-04-06,Allowance,4.50,50.30,Elizabeth Rose,Spending
+2025-04-13,Allowance,4.50,54.80,Elizabeth Rose,Spending
+2025-04-20,Allowance,4.50,59.30,Elizabeth Rose,Spending
+2025-04-27,Allowance,4.50,63.80,Elizabeth Rose,Spending
+2025-05-02,Expense (Cash),-10.00,53.80,Elizabeth Rose,Spending
+2025-05-04,Expense (Laptop Case),-24.20,29.60,Elizabeth Rose,Spending
+2025-05-04,Allowance,4.50,34.10,Elizabeth Rose,Spending
+2025-05-11,Allowance,4.50,38.60,Elizabeth Rose,Spending
+2025-05-14,Expense (Stickers),-16.79,21.81,Elizabeth Rose,Spending
+2025-05-18,Allowance,4.50,26.31,Elizabeth Rose,Spending
+2025-05-25,Allowance,4.50,30.81,Elizabeth Rose,Spending
+2025-06-01,Allowance,4.50,35.31,Elizabeth Rose,Spending
+2025-06-04,Expense (Gift for Friends),-34.95,0.36,Elizabeth Rose,Spending
+2025-06-08,Allowance,4.50,4.86,Elizabeth Rose,Spending
+2025-06-15,Allowance,4.50,9.36,Elizabeth Rose,Spending
+2025-06-22,Allowance,4.50,13.86,Elizabeth Rose,Spending
+2025-06-29,Allowance,4.50,18.36,Elizabeth Rose,Spending
+2025-06-30,Expense (Squishy),-12.74,5.62,Elizabeth Rose,Spending
+2025-07-06,Allowance,4.50,10.12,Elizabeth Rose,Spending
+2025-07-13,Allowance,4.50,14.62,Elizabeth Rose,Spending
+2025-07-13,Expense (cosmedics),-32.98,-18.36,Elizabeth Rose,Spending
+2025-07-13,Extra (Mamatu Love),18.36,0.00,Elizabeth Rose,Spending
+2025-07-20,Allowance,4.50,4.50,Elizabeth Rose,Spending
+2025-07-27,Allowance,4.50,9.00,Elizabeth Rose,Spending
+2025-08-03,Allowance,4.50,13.50,Elizabeth Rose,Spending
+2025-08-10,Allowance,4.50,18.00,Elizabeth Rose,Spending
+2025-08-17,Allowance,4.50,22.50,Elizabeth Rose,Spending
+2025-08-24,Allowance,4.50,27.00,Elizabeth Rose,Spending
+2025-08-31,Allowance,4.50,31.50,Elizabeth Rose,Spending
+2025-09-07,Allowance,5.00,36.50,Elizabeth Rose,Spending
+2025-09-13,Expense (target),-23.40,13.10,Elizabeth Rose,Spending
+2025-09-14,Allowance,5.00,18.10,Elizabeth Rose,Spending
+2025-09-21,Allowance,5.00,23.10,Elizabeth Rose,Spending
+2025-09-28,Allowance,5.00,28.10,Elizabeth Rose,Spending
+2025-10-05,Allowance,5.00,33.10,Elizabeth Rose,Spending
+2025-10-12,Allowance,5.00,38.10,Elizabeth Rose,Spending
+2025-10-19,Allowance,5.00,43.10,Elizabeth Rose,Spending
+2025-10-26,Allowance,5.00,48.10,Elizabeth Rose,Spending
+2025-10-26,Expense (ultra skincare),-36.00,12.10,Elizabeth Rose,Spending
+2025-10-27,Expense (bonnet),-11.89,0.21,Elizabeth Rose,Spending
+2025-11-02,Allowance,5.00,5.21,Elizabeth Rose,Spending
+2025-10-24,Gift (cover expenses),30.00,35.21,Elizabeth Rose,Spending
+2025-11-04,Expense (jeans chains),-20.00,15.21,Elizabeth Rose,Spending
+2025-11-06,Expense (nails stuff),-14.98,0.23,Elizabeth Rose,Spending
+2025-11-09,Allowance,5.00,5.23,Elizabeth Rose,Spending
+2025-11-16,Allowance,5.00,10.23,Elizabeth Rose,Spending
+2025-11-23,Allowance,5.00,15.23,Elizabeth Rose,Spending
+2025-11-30,Allowance,5.00,20.23,Elizabeth Rose,Spending
+2025-12-07,Allowance,5.00,25.23,Elizabeth Rose,Spending
+2025-12-14,Allowance,5.00,30.23,Elizabeth Rose,Spending
+2025-12-21,Allowance,5.00,35.23,Elizabeth Rose,Spending
+2025-12-28,Allowance,5.00,40.23,Elizabeth Rose,Spending
+2026-01-04,Allowance,5.00,45.23,Elizabeth Rose,Spending
+2026-01-11,Allowance,5.00,50.23,Elizabeth Rose,Spending
+2026-01-18,Allowance,5.00,55.23,Elizabeth Rose,Spending
+2026-01-25,Allowance,5.00,60.23,Elizabeth Rose,Spending
+2026-01-28,Expense (baba time),-39.80,20.43,Elizabeth Rose,Spending
+2026-02-01,Allowance,5.00,25.43,Elizabeth Rose,Spending
+2026-02-08,Allowance,5.00,30.43,Elizabeth Rose,Spending
+2026-02-15,Allowance,5.00,35.43,Elizabeth Rose,Spending
+2026-02-22,Allowance,5.00,40.43,Elizabeth Rose,Spending
+2026-03-01,Allowance,5.00,45.43,Elizabeth Rose,Spending
+2026-03-08,Allowance,5.00,50.43,Elizabeth Rose,Spending
+2026-03-15,Allowance,5.00,55.43,Elizabeth Rose,Spending
+2026-03-16,Expense (Shopping),-9.00,46.43,Elizabeth Rose,Spending
+2026-03-22,Allowance,5.00,51.43,Elizabeth Rose,Spending
+2026-03-29,Allowance,5.00,56.43,Elizabeth Rose,Spending
+2026-04-05,Allowance,5.00,61.43,Elizabeth Rose,Spending
+2026-04-05,Expense (Game upgrade),-12.72,48.71,Elizabeth Rose,Spending
+2026-04-12,Allowance,5.00,53.71,Elizabeth Rose,Spending
+2026-04-19,Allowance,5.00,58.71,Elizabeth Rose,Spending
+2026-04-26,Allowance,5.00,63.71,Elizabeth Rose,Spending
+2026-05-03,Allowance,5.00,68.71,Elizabeth Rose,Spending
+2026-05-10,Allowance,5.00,73.71,Elizabeth Rose,Spending
+2026-05-16,Expense (Game upgrade),-11.66,62.05,Elizabeth Rose,Spending
+2026-05-17,Allowance,5.00,67.05,Elizabeth Rose,Spending
+2026-05-24,Allowance,5.00,72.05,Elizabeth Rose,Spending
+2026-05-31,Allowance,5.00,77.05,Elizabeth Rose,Spending
+2026-06-07,Allowance,5.00,82.05,Elizabeth Rose,Spending
+2026-06-14,Allowance,5.00,87.05,Elizabeth Rose,Spending
+2026-06-21,Allowance,5.00,92.05,Elizabeth Rose,Spending
+2026-06-28,Allowance,5.00,97.05,Elizabeth Rose,Spending
+2026-07-05,Allowance,5.00,102.05,Elizabeth Rose,Spending
+2026-07-12,Allowance,5.00,107.05,Elizabeth Rose,Spending
+2026-07-19,Allowance,5.00,112.05,Elizabeth Rose,Spending
+2026-07-20,Expense (Nail Stuff),-7.39,104.66,Elizabeth Rose,Spending
+2026-07-25,Expense (CVS),-26.15,78.51,Elizabeth Rose,Spending
+2026-07-26,Allowance,5.00,83.51,Elizabeth Rose,Spending
+2026-07-27,Expense (Cash),-15.00,68.51,Elizabeth Rose,Spending
+2026-08-02,Allowance,5.00,73.51,Elizabeth Rose,Spending
+2026-08-09,Allowance,5.00,78.51,Elizabeth Rose,Spending
+2026-08-16,Allowance,5.00,83.51,Elizabeth Rose,Spending
+2026-08-23,Allowance,5.00,88.51,Elizabeth Rose,Spending
+2026-08-30,Allowance,5.50,94.01,Elizabeth Rose,Spending
+2026-09-06,Allowance,5.50,99.51,Elizabeth Rose,Spending
+2026-09-13,Allowance,5.50,105.01,Elizabeth Rose,Spending
+2026-09-20,Allowance,5.50,110.51,Elizabeth Rose,Spending
+2026-09-27,Allowance,5.50,116.01,Elizabeth Rose,Spending

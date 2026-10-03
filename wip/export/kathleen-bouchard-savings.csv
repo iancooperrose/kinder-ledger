@@ -1,0 +1,779 @@
+date,description,amount,balance,owner,type
+2014-10-12,Beginning Balance,1.00,1.00,Kathleen Bouchard,Savings
+2014-10-19,Allowance,1.00,2.00,Kathleen Bouchard,Savings
+2014-10-26,Allowance,1.00,3.00,Kathleen Bouchard,Savings
+2014-10-26,Interest (26.82% APR),0.06,3.06,Kathleen Bouchard,Savings
+2014-11-02,Allowance,1.00,4.06,Kathleen Bouchard,Savings
+2014-11-09,Allowance,1.00,5.06,Kathleen Bouchard,Savings
+2014-11-16,Allowance,1.00,6.06,Kathleen Bouchard,Savings
+2014-11-23,Allowance,1.00,7.06,Kathleen Bouchard,Savings
+2014-11-30,Allowance,1.00,8.06,Kathleen Bouchard,Savings
+2014-11-30,HouseBank Interest (Bad Batch Loan),0.16,8.22,Kathleen Bouchard,Savings
+2014-12-07,Allowance,1.00,9.22,Kathleen Bouchard,Savings
+2014-12-14,Allowance,1.00,10.22,Kathleen Bouchard,Savings
+2014-12-21,Allowance,1.00,11.22,Kathleen Bouchard,Savings
+2014-12-28,Allowance,1.00,12.22,Kathleen Bouchard,Savings
+2014-12-28,Interest (26.82% APR),0.25,12.47,Kathleen Bouchard,Savings
+2015-01-04,Allowance,1.00,13.47,Kathleen Bouchard,Savings
+2015-01-11,Allowance,1.00,14.47,Kathleen Bouchard,Savings
+2015-01-18,Allowance,1.00,15.47,Kathleen Bouchard,Savings
+2015-01-25,Allowance,1.00,16.47,Kathleen Bouchard,Savings
+2015-01-25,Interest (26.82% APR),0.32,16.79,Kathleen Bouchard,Savings
+2015-02-01,Allowance,1.00,17.79,Kathleen Bouchard,Savings
+2015-02-08,Allowance,1.00,18.79,Kathleen Bouchard,Savings
+2015-02-15,Allowance,1.00,19.79,Kathleen Bouchard,Savings
+2015-02-22,Allowance,1.00,20.79,Kathleen Bouchard,Savings
+2015-02-22,Interest (26.82% APR),0.42,21.21,Kathleen Bouchard,Savings
+2015-03-01,Allowance,1.00,22.21,Kathleen Bouchard,Savings
+2015-03-08,Allowance,1.00,23.21,Kathleen Bouchard,Savings
+2015-03-15,Allowance,1.00,24.21,Kathleen Bouchard,Savings
+2015-03-22,Allowance,1.00,25.21,Kathleen Bouchard,Savings
+2015-03-29,Allowance,1.00,26.21,Kathleen Bouchard,Savings
+2015-03-29,Interest (26.82% APR),0.53,26.74,Kathleen Bouchard,Savings
+2015-04-05,Allowance,1.00,27.74,Kathleen Bouchard,Savings
+2015-04-12,Allowance,1.00,28.74,Kathleen Bouchard,Savings
+2015-04-19,Allowance,1.00,29.74,Kathleen Bouchard,Savings
+2015-04-26,Allowance,1.00,30.74,Kathleen Bouchard,Savings
+2015-04-26,Interest (26.82% APR),0.61,31.35,Kathleen Bouchard,Savings
+2015-05-03,Allowance,1.00,32.35,Kathleen Bouchard,Savings
+2015-05-10,Allowance,1.00,33.35,Kathleen Bouchard,Savings
+2015-05-17,Allowance,1.00,34.35,Kathleen Bouchard,Savings
+2015-05-24,Allowance,1.00,35.35,Kathleen Bouchard,Savings
+2015-05-31,Allowance,1.00,36.35,Kathleen Bouchard,Savings
+2015-05-31,Interest (26.82% APR),0.73,37.08,Kathleen Bouchard,Savings
+2015-06-07,Allowance,1.00,38.08,Kathleen Bouchard,Savings
+2015-06-14,Allowance,1.00,39.08,Kathleen Bouchard,Savings
+2015-06-21,Allowance,1.00,40.08,Kathleen Bouchard,Savings
+2015-06-28,Allowance,1.00,41.08,Kathleen Bouchard,Savings
+2015-06-28,Interest (26.82% APR),0.82,41.90,Kathleen Bouchard,Savings
+2015-07-05,Allowance,1.00,42.90,Kathleen Bouchard,Savings
+2015-07-12,Allowance,1.00,43.90,Kathleen Bouchard,Savings
+2015-07-19,Allowance,1.00,44.90,Kathleen Bouchard,Savings
+2015-07-26,Allowance,1.00,45.90,Kathleen Bouchard,Savings
+2015-07-26,Interest (26.82% APR),0.92,46.82,Kathleen Bouchard,Savings
+2015-08-02,Allowance,1.00,47.82,Kathleen Bouchard,Savings
+2015-08-09,Allowance,1.00,48.82,Kathleen Bouchard,Savings
+2015-08-16,Allowance,1.00,49.82,Kathleen Bouchard,Savings
+2015-08-23,Allowance,1.00,50.82,Kathleen Bouchard,Savings
+2015-08-30,Allowance,1.00,51.82,Kathleen Bouchard,Savings
+2015-08-30,Interest (26.82% APR),1.03,52.85,Kathleen Bouchard,Savings
+2015-09-06,Allowance,1.00,53.85,Kathleen Bouchard,Savings
+2015-09-13,Allowance,1.00,54.85,Kathleen Bouchard,Savings
+2015-09-20,Allowance,1.00,55.85,Kathleen Bouchard,Savings
+2015-09-27,Allowance,1.00,56.85,Kathleen Bouchard,Savings
+2015-09-27,Interest (26.82% APR),1.14,57.99,Kathleen Bouchard,Savings
+2015-10-04,Allowance,1.00,58.99,Kathleen Bouchard,Savings
+2015-10-11,Allowance,2.00,60.99,Kathleen Bouchard,Savings
+2015-10-18,Allowance,2.00,62.99,Kathleen Bouchard,Savings
+2015-10-25,Allowance,2.00,64.99,Kathleen Bouchard,Savings
+2015-10-25,Interest (26.82% APR),1.30,66.29,Kathleen Bouchard,Savings
+2015-11-01,Allowance,2.00,68.29,Kathleen Bouchard,Savings
+2015-11-08,Allowance,2.00,70.29,Kathleen Bouchard,Savings
+2015-11-15,Allowance,2.00,72.29,Kathleen Bouchard,Savings
+2015-11-22,Allowance,2.00,74.29,Kathleen Bouchard,Savings
+2015-11-29,Allowance,2.00,76.29,Kathleen Bouchard,Savings
+2015-11-29,Interest (26.82% APR),1.53,77.82,Kathleen Bouchard,Savings
+2015-12-06,Allowance,2.00,79.82,Kathleen Bouchard,Savings
+2015-12-13,Allowance,2.00,81.82,Kathleen Bouchard,Savings
+2015-12-20,Allowance,2.00,83.82,Kathleen Bouchard,Savings
+2015-12-27,Allowance,2.00,85.82,Kathleen Bouchard,Savings
+2015-12-27,Interest (26.82% APR),1.71,87.53,Kathleen Bouchard,Savings
+2016-01-03,Allowance,2.00,89.53,Kathleen Bouchard,Savings
+2016-01-10,Allowance,2.00,91.53,Kathleen Bouchard,Savings
+2016-01-17,Allowance,2.00,93.53,Kathleen Bouchard,Savings
+2016-01-24,Allowance,2.00,95.53,Kathleen Bouchard,Savings
+2016-01-31,Allowance,2.00,97.53,Kathleen Bouchard,Savings
+2016-01-31,Interest (26.82% APR),1.95,99.48,Kathleen Bouchard,Savings
+2016-02-07,Allowance,2.00,101.48,Kathleen Bouchard,Savings
+2016-02-14,Allowance,2.00,103.48,Kathleen Bouchard,Savings
+2016-02-21,Allowance,2.00,105.48,Kathleen Bouchard,Savings
+2016-02-28,Allowance,2.00,107.48,Kathleen Bouchard,Savings
+2016-02-28,Interest (26.82% APR),2.15,109.63,Kathleen Bouchard,Savings
+2016-03-06,Allowance,2.00,111.63,Kathleen Bouchard,Savings
+2016-03-13,Allowance,2.00,113.63,Kathleen Bouchard,Savings
+2016-03-20,Allowance,2.00,115.63,Kathleen Bouchard,Savings
+2016-03-27,Allowance,2.00,117.63,Kathleen Bouchard,Savings
+2016-03-27,Interest (26.82% APR),2.35,119.98,Kathleen Bouchard,Savings
+2016-04-03,Allowance,2.00,121.98,Kathleen Bouchard,Savings
+2016-04-10,Allowance,2.00,123.98,Kathleen Bouchard,Savings
+2016-04-17,Allowance,2.00,125.98,Kathleen Bouchard,Savings
+2016-04-24,Allowance,2.00,127.98,Kathleen Bouchard,Savings
+2016-04-24,Interest (26.82% APR),2.56,130.54,Kathleen Bouchard,Savings
+2016-05-01,Allowance,2.00,132.54,Kathleen Bouchard,Savings
+2016-05-08,Allowance,2.00,134.54,Kathleen Bouchard,Savings
+2016-05-15,Allowance,2.00,136.54,Kathleen Bouchard,Savings
+2016-05-22,Allowance,2.00,138.54,Kathleen Bouchard,Savings
+2016-05-29,Allowance,2.00,140.54,Kathleen Bouchard,Savings
+2016-05-29,Interest (26.82% APR),2.81,143.35,Kathleen Bouchard,Savings
+2016-06-05,Allowance,2.00,145.35,Kathleen Bouchard,Savings
+2016-06-12,Allowance,2.00,147.35,Kathleen Bouchard,Savings
+2016-06-19,Allowance,2.00,149.35,Kathleen Bouchard,Savings
+2016-06-26,Allowance,2.00,151.35,Kathleen Bouchard,Savings
+2016-06-26,Interest (26.82% APR),3.03,154.38,Kathleen Bouchard,Savings
+2016-07-03,Allowance,2.00,156.38,Kathleen Bouchard,Savings
+2016-07-10,Allowance,2.00,158.38,Kathleen Bouchard,Savings
+2016-07-17,Allowance,2.00,160.38,Kathleen Bouchard,Savings
+2016-07-24,Allowance,2.00,162.38,Kathleen Bouchard,Savings
+2016-07-31,Allowance,2.00,164.38,Kathleen Bouchard,Savings
+2016-07-31,Interest (26.82% APR),3.29,167.67,Kathleen Bouchard,Savings
+2016-08-07,Allowance,2.00,169.67,Kathleen Bouchard,Savings
+2016-08-14,Allowance,2.00,171.67,Kathleen Bouchard,Savings
+2016-08-21,Allowance,2.00,173.67,Kathleen Bouchard,Savings
+2016-08-28,Allowance,2.00,175.67,Kathleen Bouchard,Savings
+2016-08-28,Interest (26.82% APR),3.51,179.18,Kathleen Bouchard,Savings
+2016-09-04,Allowance,2.00,181.18,Kathleen Bouchard,Savings
+2016-09-11,Allowance,2.00,183.18,Kathleen Bouchard,Savings
+2016-09-18,Allowance,2.00,185.18,Kathleen Bouchard,Savings
+2016-09-25,Allowance,2.00,187.18,Kathleen Bouchard,Savings
+2016-09-25,Interest (26.82% APR),3.75,190.93,Kathleen Bouchard,Savings
+2016-10-02,Allowance,2.00,192.93,Kathleen Bouchard,Savings
+2016-10-09,Allowance,3.00,195.93,Kathleen Bouchard,Savings
+2016-10-16,Allowance,3.00,198.93,Kathleen Bouchard,Savings
+2016-10-23,Allowance,3.00,201.93,Kathleen Bouchard,Savings
+2016-10-30,Allowance,3.00,204.93,Kathleen Bouchard,Savings
+2016-10-30,Interest (26.82% APR),4.10,209.03,Kathleen Bouchard,Savings
+2016-11-06,Allowance,3.00,212.03,Kathleen Bouchard,Savings
+2016-11-13,Allowance,3.00,215.03,Kathleen Bouchard,Savings
+2016-11-20,Allowance,3.00,218.03,Kathleen Bouchard,Savings
+2016-11-27,Allowance,3.00,221.03,Kathleen Bouchard,Savings
+2016-11-27,Interest (26.82% APR),4.42,225.45,Kathleen Bouchard,Savings
+2016-12-04,Allowance,3.00,228.45,Kathleen Bouchard,Savings
+2016-12-11,Allowance,3.00,231.45,Kathleen Bouchard,Savings
+2016-12-18,Allowance,3.00,234.45,Kathleen Bouchard,Savings
+2016-12-25,Allowance,3.00,237.45,Kathleen Bouchard,Savings
+2016-12-25,Interest (26.82% APR),4.74,242.19,Kathleen Bouchard,Savings
+2017-01-01,Allowance,3.00,245.19,Kathleen Bouchard,Savings
+2017-01-08,Allowance,3.00,248.19,Kathleen Bouchard,Savings
+2017-01-15,Allowance,3.00,251.19,Kathleen Bouchard,Savings
+2017-01-22,Allowance,3.00,254.19,Kathleen Bouchard,Savings
+2017-01-29,Allowance,3.00,257.19,Kathleen Bouchard,Savings
+2017-01-29,Interest (26.82% APR),5.15,262.34,Kathleen Bouchard,Savings
+2017-02-05,Allowance,3.00,265.34,Kathleen Bouchard,Savings
+2017-02-12,Allowance,3.00,268.34,Kathleen Bouchard,Savings
+2017-02-19,Allowance,3.00,271.34,Kathleen Bouchard,Savings
+2017-02-26,Allowance,3.00,274.34,Kathleen Bouchard,Savings
+2017-02-26,Interest (26.82% APR),5.49,279.83,Kathleen Bouchard,Savings
+2017-03-05,Allowance,3.00,282.83,Kathleen Bouchard,Savings
+2017-03-12,Allowance,3.00,285.83,Kathleen Bouchard,Savings
+2017-03-19,Allowance,3.00,288.83,Kathleen Bouchard,Savings
+2017-03-26,Allowance,3.00,291.83,Kathleen Bouchard,Savings
+2017-03-26,Interest (26.82% APR),5.83,297.66,Kathleen Bouchard,Savings
+2017-04-02,Allowance,3.00,300.66,Kathleen Bouchard,Savings
+2017-04-09,Allowance,3.00,303.66,Kathleen Bouchard,Savings
+2017-04-16,Allowance,3.00,306.66,Kathleen Bouchard,Savings
+2017-04-23,Allowance,3.00,309.66,Kathleen Bouchard,Savings
+2017-04-30,Allowance,3.00,312.66,Kathleen Bouchard,Savings
+2017-04-30,Interest (26.82% APR),6.26,318.92,Kathleen Bouchard,Savings
+2017-05-07,Allowance,3.00,321.92,Kathleen Bouchard,Savings
+2017-05-14,Allowance,3.00,324.92,Kathleen Bouchard,Savings
+2017-05-21,Allowance,3.00,327.92,Kathleen Bouchard,Savings
+2017-05-28,Allowance,3.00,330.92,Kathleen Bouchard,Savings
+2017-05-28,Interest (26.82% APR),6.61,337.53,Kathleen Bouchard,Savings
+2017-06-04,Allowance,3.00,340.53,Kathleen Bouchard,Savings
+2017-06-11,Allowance,3.00,343.53,Kathleen Bouchard,Savings
+2017-06-18,Allowance,3.00,346.53,Kathleen Bouchard,Savings
+2017-06-25,Allowance,3.00,349.53,Kathleen Bouchard,Savings
+2017-06-25,Interest (26.82% APR),6.99,356.52,Kathleen Bouchard,Savings
+2017-07-02,Allowance,3.00,359.52,Kathleen Bouchard,Savings
+2017-07-09,Allowance,3.00,362.52,Kathleen Bouchard,Savings
+2017-07-16,Allowance,3.00,365.52,Kathleen Bouchard,Savings
+2017-07-23,Allowance,3.00,368.52,Kathleen Bouchard,Savings
+2017-07-30,Allowance,3.00,371.52,Kathleen Bouchard,Savings
+2017-07-30,Interest (26.82% APR),7.43,378.95,Kathleen Bouchard,Savings
+2017-08-06,Allowance,3.00,381.95,Kathleen Bouchard,Savings
+2017-08-13,Allowance,3.00,384.95,Kathleen Bouchard,Savings
+2017-08-20,Allowance,3.00,387.95,Kathleen Bouchard,Savings
+2017-08-27,Allowance,3.00,390.95,Kathleen Bouchard,Savings
+2017-08-27,Interest (26.82% APR),7.82,398.77,Kathleen Bouchard,Savings
+2017-09-03,Allowance,3.00,401.77,Kathleen Bouchard,Savings
+2017-09-10,Allowance,3.00,404.77,Kathleen Bouchard,Savings
+2017-09-17,Allowance,3.00,407.77,Kathleen Bouchard,Savings
+2017-09-24,Allowance,3.00,410.77,Kathleen Bouchard,Savings
+2017-09-24,Interest (26.82% APR),8.22,418.99,Kathleen Bouchard,Savings
+2017-10-01,Allowance,3.00,421.99,Kathleen Bouchard,Savings
+2017-10-08,Allowance,4.00,425.99,Kathleen Bouchard,Savings
+2017-10-15,Allowance,4.00,429.99,Kathleen Bouchard,Savings
+2017-10-22,Allowance,4.00,433.99,Kathleen Bouchard,Savings
+2017-10-29,Allowance,4.00,437.99,Kathleen Bouchard,Savings
+2017-10-29,Interest (26.82% APR),8.76,446.75,Kathleen Bouchard,Savings
+2017-11-05,Allowance,4.00,450.75,Kathleen Bouchard,Savings
+2017-11-12,Allowance,4.00,454.75,Kathleen Bouchard,Savings
+2017-11-19,Allowance,4.00,458.75,Kathleen Bouchard,Savings
+2017-11-26,Allowance,4.00,462.75,Kathleen Bouchard,Savings
+2017-11-26,Interest (26.82% APR),9.25,472.00,Kathleen Bouchard,Savings
+2017-12-03,Allowance,4.00,476.00,Kathleen Bouchard,Savings
+2017-12-10,Allowance,4.00,480.00,Kathleen Bouchard,Savings
+2017-12-17,Allowance,4.00,484.00,Kathleen Bouchard,Savings
+2017-12-24,Allowance,4.00,488.00,Kathleen Bouchard,Savings
+2017-12-31,Allowance,4.00,492.00,Kathleen Bouchard,Savings
+2017-12-31,Interest (26.82% APR),9.84,501.84,Kathleen Bouchard,Savings
+2018-01-07,Allowance,4.00,505.84,Kathleen Bouchard,Savings
+2018-01-14,Allowance,4.00,509.84,Kathleen Bouchard,Savings
+2018-01-21,Allowance,4.00,513.84,Kathleen Bouchard,Savings
+2018-01-28,Allowance,4.00,517.84,Kathleen Bouchard,Savings
+2018-01-28,Interest (26.82% APR),10.36,528.20,Kathleen Bouchard,Savings
+2018-02-04,Allowance,4.00,532.20,Kathleen Bouchard,Savings
+2018-02-11,Allowance,4.00,536.20,Kathleen Bouchard,Savings
+2018-02-18,Allowance,4.00,540.20,Kathleen Bouchard,Savings
+2018-02-25,Allowance,4.00,544.20,Kathleen Bouchard,Savings
+2018-02-25,Interest (26.82% APR),10.88,555.08,Kathleen Bouchard,Savings
+2018-03-04,Allowance,4.00,559.08,Kathleen Bouchard,Savings
+2018-03-11,Allowance,4.00,563.08,Kathleen Bouchard,Savings
+2018-03-18,Allowance,4.00,567.08,Kathleen Bouchard,Savings
+2018-03-25,Allowance,4.00,571.08,Kathleen Bouchard,Savings
+2018-03-25,Interest (26.82% APR),11.43,582.51,Kathleen Bouchard,Savings
+2018-04-01,Allowance,4.00,586.51,Kathleen Bouchard,Savings
+2018-04-08,Allowance,4.00,590.51,Kathleen Bouchard,Savings
+2018-04-15,Allowance,4.00,594.51,Kathleen Bouchard,Savings
+2018-04-22,Allowance,4.00,598.51,Kathleen Bouchard,Savings
+2018-04-29,Allowance,4.00,602.51,Kathleen Bouchard,Savings
+2018-04-29,Interest (26.82% APR),12.05,614.56,Kathleen Bouchard,Savings
+2018-05-06,Allowance,4.00,618.56,Kathleen Bouchard,Savings
+2018-05-13,Allowance,4.00,622.56,Kathleen Bouchard,Savings
+2018-05-20,Allowance,4.00,626.56,Kathleen Bouchard,Savings
+2018-05-27,Allowance,4.00,630.56,Kathleen Bouchard,Savings
+2018-05-27,Interest (26.82% APR),12.61,643.17,Kathleen Bouchard,Savings
+2018-06-03,Allowance,4.00,647.17,Kathleen Bouchard,Savings
+2018-06-10,Allowance,4.00,651.17,Kathleen Bouchard,Savings
+2018-06-17,Allowance,4.00,655.17,Kathleen Bouchard,Savings
+2018-06-24,Allowance,4.00,659.17,Kathleen Bouchard,Savings
+2018-06-24,Interest (26.82% APR),13.18,672.35,Kathleen Bouchard,Savings
+2018-07-01,Allowance,4.00,676.35,Kathleen Bouchard,Savings
+2018-07-08,Allowance,4.00,680.35,Kathleen Bouchard,Savings
+2018-07-15,Allowance,4.00,684.35,Kathleen Bouchard,Savings
+2018-07-22,Allowance,4.00,688.35,Kathleen Bouchard,Savings
+2018-07-29,Allowance,4.00,692.35,Kathleen Bouchard,Savings
+2018-07-29,Interest (26.82% APR),13.85,706.20,Kathleen Bouchard,Savings
+2018-08-05,Allowance,4.00,710.20,Kathleen Bouchard,Savings
+2018-08-12,Allowance,4.00,714.20,Kathleen Bouchard,Savings
+2018-08-19,Allowance,4.00,718.20,Kathleen Bouchard,Savings
+2018-08-26,Allowance,4.00,722.20,Kathleen Bouchard,Savings
+2018-08-26,Interest (26.82% APR),14.44,736.64,Kathleen Bouchard,Savings
+2018-08-28,Allowance,4.00,740.64,Kathleen Bouchard,Savings
+2018-09-02,Gift (Grandma Chores),4.02,744.66,Kathleen Bouchard,Savings
+2018-09-09,Allowance,4.00,748.66,Kathleen Bouchard,Savings
+2018-09-16,Allowance,4.00,752.66,Kathleen Bouchard,Savings
+2018-09-23,Allowance,4.00,756.66,Kathleen Bouchard,Savings
+2018-09-30,Allowance,4.00,760.66,Kathleen Bouchard,Savings
+2018-09-30,Interest (26.82% APR),15.22,775.88,Kathleen Bouchard,Savings
+2018-10-07,Allowance,4.00,779.88,Kathleen Bouchard,Savings
+2018-10-14,Allowance,5.00,784.88,Kathleen Bouchard,Savings
+2018-10-21,Allowance,5.00,789.88,Kathleen Bouchard,Savings
+2018-10-28,Allowance,5.00,794.88,Kathleen Bouchard,Savings
+2018-10-28,Interest (26.82% APR),15.89,810.77,Kathleen Bouchard,Savings
+2018-11-04,Allowance,5.00,815.77,Kathleen Bouchard,Savings
+2018-11-11,Allowance,5.00,820.77,Kathleen Bouchard,Savings
+2018-11-18,Allowance,5.00,825.77,Kathleen Bouchard,Savings
+2018-11-25,Allowance,5.00,830.77,Kathleen Bouchard,Savings
+2018-11-25,Interest (26.82% APR),16.62,847.39,Kathleen Bouchard,Savings
+2018-12-02,Allowance,5.00,852.39,Kathleen Bouchard,Savings
+2018-12-09,Allowance,5.00,857.39,Kathleen Bouchard,Savings
+2018-12-16,Allowance,5.00,862.39,Kathleen Bouchard,Savings
+2018-12-23,Allowance,5.00,867.39,Kathleen Bouchard,Savings
+2018-12-30,Allowance,5.00,872.39,Kathleen Bouchard,Savings
+2018-12-30,Interest (26.82% APR),17.45,889.84,Kathleen Bouchard,Savings
+2019-01-06,Allowance,5.00,894.84,Kathleen Bouchard,Savings
+2019-01-13,Allowance,5.00,899.84,Kathleen Bouchard,Savings
+2019-01-20,Allowance,5.00,904.84,Kathleen Bouchard,Savings
+2019-01-27,Allowance,5.00,909.84,Kathleen Bouchard,Savings
+2019-01-27,Interest (26.82% APR),18.19,928.03,Kathleen Bouchard,Savings
+2019-02-03,Allowance,5.00,933.03,Kathleen Bouchard,Savings
+2019-02-10,Allowance,5.00,938.03,Kathleen Bouchard,Savings
+2019-02-17,Allowance,5.00,943.03,Kathleen Bouchard,Savings
+2019-02-24,Allowance,5.00,948.03,Kathleen Bouchard,Savings
+2019-02-24,Interest (26.82% APR),18.96,966.99,Kathleen Bouchard,Savings
+2019-03-03,Allowance,5.00,971.99,Kathleen Bouchard,Savings
+2019-03-10,Allowance,5.00,976.99,Kathleen Bouchard,Savings
+2019-03-17,Allowance,5.00,981.99,Kathleen Bouchard,Savings
+2019-03-19,Gift (Grandma Chores),19.94,1001.93,Kathleen Bouchard,Savings
+2019-03-24,Allowance,5.00,1006.93,Kathleen Bouchard,Savings
+2019-03-31,Allowance,5.00,1011.93,Kathleen Bouchard,Savings
+2019-03-31,Interest (18.56% APR),15.18,1027.11,Kathleen Bouchard,Savings
+2019-04-07,Allowance,5.00,1032.11,Kathleen Bouchard,Savings
+2019-04-14,Allowance,5.00,1037.11,Kathleen Bouchard,Savings
+2019-04-21,Allowance,5.00,1042.11,Kathleen Bouchard,Savings
+2019-04-28,Allowance,5.00,1047.11,Kathleen Bouchard,Savings
+2019-04-28,Interest (18.56% APR),15.71,1062.82,Kathleen Bouchard,Savings
+2019-05-05,Allowance,5.00,1067.82,Kathleen Bouchard,Savings
+2019-05-12,Allowance,5.00,1072.82,Kathleen Bouchard,Savings
+2019-05-19,Allowance,5.00,1077.82,Kathleen Bouchard,Savings
+2019-05-26,Allowance,5.00,1082.82,Kathleen Bouchard,Savings
+2019-05-26,Interest (18.56% APR),16.24,1099.06,Kathleen Bouchard,Savings
+2019-06-02,Allowance,5.00,1104.06,Kathleen Bouchard,Savings
+2019-06-09,Allowance,5.00,1109.06,Kathleen Bouchard,Savings
+2019-06-16,Allowance,5.00,1114.06,Kathleen Bouchard,Savings
+2019-06-23,Allowance,5.00,1119.06,Kathleen Bouchard,Savings
+2019-06-30,Allowance,5.00,1124.06,Kathleen Bouchard,Savings
+2019-06-30,Interest (18.56% APR),16.86,1140.92,Kathleen Bouchard,Savings
+2019-07-07,Allowance,5.00,1145.92,Kathleen Bouchard,Savings
+2019-07-14,Allowance,5.00,1150.92,Kathleen Bouchard,Savings
+2019-07-21,Allowance,5.00,1155.92,Kathleen Bouchard,Savings
+2019-07-28,Allowance,5.00,1160.92,Kathleen Bouchard,Savings
+2019-07-28,Interest (18.56% APR),17.42,1178.34,Kathleen Bouchard,Savings
+2019-08-04,Allowance,5.00,1183.34,Kathleen Bouchard,Savings
+2019-08-11,Allowance,5.00,1188.34,Kathleen Bouchard,Savings
+2019-08-18,Allowance,5.00,1193.34,Kathleen Bouchard,Savings
+2019-08-25,Allowance,5.00,1198.34,Kathleen Bouchard,Savings
+2019-08-25,Interest (18.56% APR),17.97,1216.31,Kathleen Bouchard,Savings
+2019-09-01,Allowance,5.00,1221.31,Kathleen Bouchard,Savings
+2019-09-08,Allowance,5.00,1226.31,Kathleen Bouchard,Savings
+2019-09-15,Allowance,5.00,1231.31,Kathleen Bouchard,Savings
+2019-09-22,Allowance,5.00,1236.31,Kathleen Bouchard,Savings
+2019-09-29,Allowance,5.00,1241.31,Kathleen Bouchard,Savings
+2019-09-29,Interest (18.56% APR),18.62,1259.93,Kathleen Bouchard,Savings
+2019-10-06,Allowance,5.00,1264.93,Kathleen Bouchard,Savings
+2019-10-13,Allowance,3.00,1267.93,Kathleen Bouchard,Savings
+2019-10-20,Allowance,3.00,1270.93,Kathleen Bouchard,Savings
+2019-10-27,Allowance,3.00,1273.93,Kathleen Bouchard,Savings
+2019-10-27,Interest (18.56% APR),19.11,1293.04,Kathleen Bouchard,Savings
+2019-11-03,Allowance,3.00,1296.04,Kathleen Bouchard,Savings
+2019-11-10,Allowance,3.00,1299.04,Kathleen Bouchard,Savings
+2019-11-17,Allowance,3.00,1302.04,Kathleen Bouchard,Savings
+2019-11-24,Allowance,3.00,1305.04,Kathleen Bouchard,Savings
+2019-11-24,Interest (18.56% APR),19.58,1324.62,Kathleen Bouchard,Savings
+2019-12-01,Allowance,3.00,1327.62,Kathleen Bouchard,Savings
+2019-12-08,Allowance,3.00,1330.62,Kathleen Bouchard,Savings
+2019-12-15,Allowance,3.00,1333.62,Kathleen Bouchard,Savings
+2019-12-22,Allowance,3.00,1336.62,Kathleen Bouchard,Savings
+2019-12-29,Allowance,3.00,1339.62,Kathleen Bouchard,Savings
+2019-12-29,Interest (18.56% APR),20.09,1359.71,Kathleen Bouchard,Savings
+2020-01-05,Allowance,3.00,1362.71,Kathleen Bouchard,Savings
+2020-01-12,Allowance,3.00,1365.71,Kathleen Bouchard,Savings
+2020-01-19,Allowance,3.00,1368.71,Kathleen Bouchard,Savings
+2020-01-26,Allowance,3.00,1371.71,Kathleen Bouchard,Savings
+2020-01-26,Interest (18.56% APR),20.58,1392.29,Kathleen Bouchard,Savings
+2020-02-02,Allowance,3.00,1395.29,Kathleen Bouchard,Savings
+2020-02-09,Allowance,3.00,1398.29,Kathleen Bouchard,Savings
+2020-02-16,Allowance,3.00,1401.29,Kathleen Bouchard,Savings
+2020-02-23,Allowance,3.00,1404.29,Kathleen Bouchard,Savings
+2020-02-23,Interest (18.56% APR),21.06,1425.35,Kathleen Bouchard,Savings
+2020-03-01,Allowance,3.00,1428.35,Kathleen Bouchard,Savings
+2020-03-08,Allowance,3.00,1431.35,Kathleen Bouchard,Savings
+2020-03-15,Allowance,3.00,1434.35,Kathleen Bouchard,Savings
+2020-03-22,Allowance,3.00,1437.35,Kathleen Bouchard,Savings
+2020-03-29,Allowance,3.00,1440.35,Kathleen Bouchard,Savings
+2020-03-29,Interest (18.56% APR),21.61,1461.96,Kathleen Bouchard,Savings
+2020-04-05,Allowance,3.00,1464.96,Kathleen Bouchard,Savings
+2020-04-11,Extra (Tooth Fairy),5.00,1469.96,Kathleen Bouchard,Savings
+2020-04-12,Allowance,3.00,1472.96,Kathleen Bouchard,Savings
+2020-04-19,Allowance,3.00,1475.96,Kathleen Bouchard,Savings
+2020-04-26,Allowance,3.00,1478.96,Kathleen Bouchard,Savings
+2020-04-26,Interest (18.56% APR),22.18,1501.14,Kathleen Bouchard,Savings
+2020-05-03,Allowance,3.00,1504.14,Kathleen Bouchard,Savings
+2020-05-10,Allowance,3.00,1507.14,Kathleen Bouchard,Savings
+2020-05-17,Allowance,3.00,1510.14,Kathleen Bouchard,Savings
+2020-05-24,Allowance,3.00,1513.14,Kathleen Bouchard,Savings
+2020-05-31,Allowance,3.00,1516.14,Kathleen Bouchard,Savings
+2020-05-31,Interest (18.56% APR),22.74,1538.88,Kathleen Bouchard,Savings
+2020-05-31,Gift (Bouchard Easter),2.50,1541.38,Kathleen Bouchard,Savings
+2020-06-07,Allowance,3.00,1544.38,Kathleen Bouchard,Savings
+2020-06-14,Allowance,3.00,1547.38,Kathleen Bouchard,Savings
+2020-06-14,Goal (Walked 6 miles),1.00,1548.38,Kathleen Bouchard,Savings
+2020-06-21,Allowance,3.00,1551.38,Kathleen Bouchard,Savings
+2020-06-21,Bonus (Perfect Attendence),20.00,1571.38,Kathleen Bouchard,Savings
+2020-06-28,Allowance,3.00,1574.38,Kathleen Bouchard,Savings
+2020-06-28,Interest (18.56% APR),23.62,1598.00,Kathleen Bouchard,Savings
+2020-07-05,Allowance,3.00,1601.00,Kathleen Bouchard,Savings
+2020-07-12,Allowance,3.00,1604.00,Kathleen Bouchard,Savings
+2020-07-19,Allowance,3.00,1607.00,Kathleen Bouchard,Savings
+2020-07-26,Allowance,3.00,1610.00,Kathleen Bouchard,Savings
+2020-07-26,Interest (18.56% APR),24.15,1634.15,Kathleen Bouchard,Savings
+2020-08-02,Allowance,3.00,1637.15,Kathleen Bouchard,Savings
+2020-08-09,Allowance,3.00,1640.15,Kathleen Bouchard,Savings
+2020-08-16,Allowance,3.00,1643.15,Kathleen Bouchard,Savings
+2020-08-23,Allowance,3.00,1646.15,Kathleen Bouchard,Savings
+2020-08-30,Allowance,3.00,1649.15,Kathleen Bouchard,Savings
+2020-08-30,Interest (18.56% APR),24.73,1673.88,Kathleen Bouchard,Savings
+2020-09-06,Allowance,3.00,1676.88,Kathleen Bouchard,Savings
+2020-09-13,Allowance,3.00,1679.88,Kathleen Bouchard,Savings
+2020-09-20,Allowance,3.00,1682.88,Kathleen Bouchard,Savings
+2020-09-27,Allowance,3.00,1685.88,Kathleen Bouchard,Savings
+2020-09-27,Interest (18.56% APR),25.29,1711.17,Kathleen Bouchard,Savings
+2020-10-04,Allowance,3.00,1714.17,Kathleen Bouchard,Savings
+2020-10-11,Allowance,3.50,1717.67,Kathleen Bouchard,Savings
+2020-10-18,Allowance,3.50,1721.17,Kathleen Bouchard,Savings
+2020-10-25,Allowance,3.50,1724.67,Kathleen Bouchard,Savings
+2020-10-25,Interest (18.56% APR),25.87,1750.54,Kathleen Bouchard,Savings
+2020-11-01,Allowance,3.50,1754.04,Kathleen Bouchard,Savings
+2020-11-08,Allowance,3.50,1757.54,Kathleen Bouchard,Savings
+2020-11-15,Allowance,3.50,1761.04,Kathleen Bouchard,Savings
+2020-11-22,Allowance,3.50,1764.54,Kathleen Bouchard,Savings
+2020-11-29,Allowance,3.50,1768.04,Kathleen Bouchard,Savings
+2020-11-29,Interest (18.56% APR),26.52,1794.56,Kathleen Bouchard,Savings
+2020-12-06,Allowance,3.50,1798.06,Kathleen Bouchard,Savings
+2020-12-13,Allowance,3.50,1801.56,Kathleen Bouchard,Savings
+2020-12-20,Allowance,3.50,1805.06,Kathleen Bouchard,Savings
+2020-12-27,Allowance,3.50,1808.56,Kathleen Bouchard,Savings
+2020-12-27,Interest (18.56% APR),27.13,1835.69,Kathleen Bouchard,Savings
+2021-01-03,Allowance,3.50,1839.19,Kathleen Bouchard,Savings
+2021-01-10,Allowance,3.50,1842.69,Kathleen Bouchard,Savings
+2021-01-17,Allowance,3.50,1846.19,Kathleen Bouchard,Savings
+2021-01-24,Allowance,3.50,1849.69,Kathleen Bouchard,Savings
+2021-01-31,Allowance,3.50,1853.19,Kathleen Bouchard,Savings
+2021-01-31,Interest (18.56% APR),27.80,1880.99,Kathleen Bouchard,Savings
+2021-02-07,Audit (reconciliation),26.53,1907.52,Kathleen Bouchard,Savings
+2021-02-07,Allowance,3.50,1911.02,Kathleen Bouchard,Savings
+2021-02-07,Gift (Grandma Chores),1.00,1912.02,Kathleen Bouchard,Savings
+2021-02-14,Allowance,3.50,1915.52,Kathleen Bouchard,Savings
+2021-02-21,Allowance,3.50,1919.02,Kathleen Bouchard,Savings
+2021-03-05,Allowance,3.50,1922.52,Kathleen Bouchard,Savings
+2021-03-05,Interest (18.56% APR),28.84,1951.36,Kathleen Bouchard,Savings
+2021-03-07,Allowance,3.50,1954.86,Kathleen Bouchard,Savings
+2021-03-14,Allowance,3.50,1958.36,Kathleen Bouchard,Savings
+2021-03-21,Allowance,3.50,1961.86,Kathleen Bouchard,Savings
+2021-03-28,Allowance,3.50,1965.36,Kathleen Bouchard,Savings
+2021-03-28,Interest (18.56% APR),29.48,1994.84,Kathleen Bouchard,Savings
+2021-04-04,Allowance,3.50,1998.34,Kathleen Bouchard,Savings
+2021-04-11,Allowance,3.50,2001.84,Kathleen Bouchard,Savings
+2021-04-18,Allowance,3.50,2005.34,Kathleen Bouchard,Savings
+2021-04-25,Allowance,3.50,2008.84,Kathleen Bouchard,Savings
+2021-04-25,Interest (12.68% APR),20.09,2028.93,Kathleen Bouchard,Savings
+2021-05-07,Allowance,3.50,2032.43,Kathleen Bouchard,Savings
+2021-05-14,Allowance,3.50,2035.93,Kathleen Bouchard,Savings
+2021-05-21,Allowance,3.50,2039.43,Kathleen Bouchard,Savings
+2021-05-28,Allowance,3.50,2042.93,Kathleen Bouchard,Savings
+2021-05-28,Interest (12.68% APR),20.43,2063.36,Kathleen Bouchard,Savings
+2021-06-04,Allowance,3.50,2066.86,Kathleen Bouchard,Savings
+2021-06-11,Allowance,3.50,2070.36,Kathleen Bouchard,Savings
+2021-06-18,Allowance,3.50,2073.86,Kathleen Bouchard,Savings
+2021-06-20,Allowance,3.50,2077.36,Kathleen Bouchard,Savings
+2021-06-27,Allowance,3.50,2080.86,Kathleen Bouchard,Savings
+2021-06-27,Interest (12.68% APR),20.80,2101.66,Kathleen Bouchard,Savings
+2021-07-04,Allowance,3.50,2105.16,Kathleen Bouchard,Savings
+2021-07-11,Allowance,3.50,2108.66,Kathleen Bouchard,Savings
+2021-07-25,Allowance,3.50,2112.16,Kathleen Bouchard,Savings
+2021-07-25,Interest (12.68% APR),21.13,2133.29,Kathleen Bouchard,Savings
+2021-08-01,Allowance,3.50,2136.79,Kathleen Bouchard,Savings
+2021-08-08,Allowance,3.50,2140.29,Kathleen Bouchard,Savings
+2021-08-15,Allowance,3.50,2143.79,Kathleen Bouchard,Savings
+2021-08-22,Allowance,3.50,2147.29,Kathleen Bouchard,Savings
+2021-08-29,Allowance,3.50,2150.79,Kathleen Bouchard,Savings
+2021-08-29,Interest (12.68% APR),21.50,2172.29,Kathleen Bouchard,Savings
+2021-09-05,Allowance,3.50,2175.79,Kathleen Bouchard,Savings
+2021-09-12,Allowance,3.50,2179.29,Kathleen Bouchard,Savings
+2021-09-19,Allowance,3.50,2182.79,Kathleen Bouchard,Savings
+2021-09-26,Allowance,3.50,2186.29,Kathleen Bouchard,Savings
+2021-09-26,Interest (12.68% APR),21.87,2208.16,Kathleen Bouchard,Savings
+2021-10-03,Allowance,3.50,2211.66,Kathleen Bouchard,Savings
+2021-10-10,Allowance,4.00,2215.66,Kathleen Bouchard,Savings
+2021-10-17,Allowance,4.00,2219.66,Kathleen Bouchard,Savings
+2021-10-24,Allowance,4.00,2223.66,Kathleen Bouchard,Savings
+2021-10-31,Allowance,4.00,2227.66,Kathleen Bouchard,Savings
+2021-10-31,Interest (12.68% APR),22.27,2249.93,Kathleen Bouchard,Savings
+2021-11-07,Allowance,4.00,2253.93,Kathleen Bouchard,Savings
+2021-11-14,Allowance,4.00,2257.93,Kathleen Bouchard,Savings
+2021-11-21,Allowance,4.00,2261.93,Kathleen Bouchard,Savings
+2021-11-28,Allowance,4.00,2265.93,Kathleen Bouchard,Savings
+2021-11-28,Interest (12.68% APR),22.66,2288.59,Kathleen Bouchard,Savings
+2021-12-05,Allowance,4.00,2292.59,Kathleen Bouchard,Savings
+2021-12-12,Allowance,4.00,2296.59,Kathleen Bouchard,Savings
+2021-12-19,Allowance,4.00,2300.59,Kathleen Bouchard,Savings
+2021-12-26,Allowance,4.00,2304.59,Kathleen Bouchard,Savings
+2021-12-26,Interest (12.68% APR),23.05,2327.64,Kathleen Bouchard,Savings
+2022-01-02,Allowance,4.00,2331.64,Kathleen Bouchard,Savings
+2022-01-09,Allowance,4.00,2335.64,Kathleen Bouchard,Savings
+2022-01-16,Allowance,4.00,2339.64,Kathleen Bouchard,Savings
+2022-01-23,Allowance,4.00,2343.64,Kathleen Bouchard,Savings
+2022-01-30,Allowance,4.00,2347.64,Kathleen Bouchard,Savings
+2022-01-30,Interest (12.68% APR),23.48,2371.12,Kathleen Bouchard,Savings
+2022-02-06,Allowance,4.00,2375.12,Kathleen Bouchard,Savings
+2022-02-13,Allowance,4.00,2379.12,Kathleen Bouchard,Savings
+2022-02-20,Allowance,4.00,2383.12,Kathleen Bouchard,Savings
+2022-02-27,Allowance,4.00,2387.12,Kathleen Bouchard,Savings
+2022-02-27,Interest (12.68% APR),23.87,2410.99,Kathleen Bouchard,Savings
+2022-03-06,Allowance,4.00,2414.99,Kathleen Bouchard,Savings
+2022-03-13,Allowance,4.00,2418.99,Kathleen Bouchard,Savings
+2022-03-20,Allowance,4.00,2422.99,Kathleen Bouchard,Savings
+2022-03-27,Allowance,4.00,2426.99,Kathleen Bouchard,Savings
+2022-03-27,Interest (12.68% APR),24.27,2451.26,Kathleen Bouchard,Savings
+2022-04-03,Allowance,4.00,2455.26,Kathleen Bouchard,Savings
+2022-04-10,Allowance,4.00,2459.26,Kathleen Bouchard,Savings
+2022-04-17,Allowance,4.00,2463.26,Kathleen Bouchard,Savings
+2022-04-24,Allowance,4.00,2467.26,Kathleen Bouchard,Savings
+2022-04-24,Interest (12.68% APR),24.67,2491.93,Kathleen Bouchard,Savings
+2022-04-24,Interest (12.68% APR),24.92,2516.85,Kathleen Bouchard,Savings
+2022-05-01,Allowance,4.00,2520.85,Kathleen Bouchard,Savings
+2022-05-08,Allowance,4.00,2524.85,Kathleen Bouchard,Savings
+2022-05-15,Allowance,4.00,2528.85,Kathleen Bouchard,Savings
+2022-05-22,Allowance,4.00,2532.85,Kathleen Bouchard,Savings
+2022-05-29,Allowance,4.00,2536.85,Kathleen Bouchard,Savings
+2022-05-29,Interest (12.68% APR),25.37,2562.22,Kathleen Bouchard,Savings
+2022-06-05,Allowance,4.00,2566.22,Kathleen Bouchard,Savings
+2022-06-12,Allowance,4.00,2570.22,Kathleen Bouchard,Savings
+2022-06-19,Allowance,4.00,2574.22,Kathleen Bouchard,Savings
+2022-06-26,Allowance,4.00,2578.22,Kathleen Bouchard,Savings
+2022-06-26,Interest (12.68% APR),25.78,2604.00,Kathleen Bouchard,Savings
+2022-07-03,Allowance,4.00,2608.00,Kathleen Bouchard,Savings
+2022-07-10,Allowance,4.00,2612.00,Kathleen Bouchard,Savings
+2022-07-17,Allowance,4.00,2616.00,Kathleen Bouchard,Savings
+2022-07-24,Allowance,4.00,2620.00,Kathleen Bouchard,Savings
+2022-07-31,Allowance,4.00,2624.00,Kathleen Bouchard,Savings
+2022-07-31,Interest (12.68% APR),26.24,2650.24,Kathleen Bouchard,Savings
+2022-08-07,Allowance,4.00,2654.24,Kathleen Bouchard,Savings
+2022-08-14,Allowance,4.00,2658.24,Kathleen Bouchard,Savings
+2022-08-21,Allowance,4.00,2662.24,Kathleen Bouchard,Savings
+2022-08-28,Allowance,4.00,2666.24,Kathleen Bouchard,Savings
+2022-08-28,Interest (12.68% APR),26.66,2692.90,Kathleen Bouchard,Savings
+2022-09-04,Allowance,4.00,2696.90,Kathleen Bouchard,Savings
+2022-09-11,Allowance,4.00,2700.90,Kathleen Bouchard,Savings
+2022-09-18,Allowance,4.00,2704.90,Kathleen Bouchard,Savings
+2022-09-25,Allowance,4.00,2708.90,Kathleen Bouchard,Savings
+2022-09-25,Interest (12.68% APR),27.09,2735.99,Kathleen Bouchard,Savings
+2022-10-02,Allowance,4.00,2739.99,Kathleen Bouchard,Savings
+2022-10-09,Allowance,4.50,2744.49,Kathleen Bouchard,Savings
+2022-10-16,Allowance,4.50,2748.99,Kathleen Bouchard,Savings
+2022-10-23,Allowance,4.50,2753.49,Kathleen Bouchard,Savings
+2022-10-30,Allowance,4.50,2757.99,Kathleen Bouchard,Savings
+2022-10-30,Interest (12.68% APR),27.58,2785.57,Kathleen Bouchard,Savings
+2022-11-06,Allowance,4.50,2790.07,Kathleen Bouchard,Savings
+2022-11-13,Allowance,4.50,2794.57,Kathleen Bouchard,Savings
+2022-11-20,Allowance,4.50,2799.07,Kathleen Bouchard,Savings
+2022-11-27,Allowance,4.50,2803.57,Kathleen Bouchard,Savings
+2022-11-27,Interest (12.68% APR),28.04,2831.61,Kathleen Bouchard,Savings
+2022-12-04,Allowance,4.50,2836.11,Kathleen Bouchard,Savings
+2022-12-11,Allowance,4.50,2840.61,Kathleen Bouchard,Savings
+2022-12-18,Allowance,4.50,2845.11,Kathleen Bouchard,Savings
+2022-12-25,Allowance,4.50,2849.61,Kathleen Bouchard,Savings
+2022-12-25,Interest (12.68% APR),28.49,2878.10,Kathleen Bouchard,Savings
+2023-01-01,Allowance,4.50,2882.60,Kathleen Bouchard,Savings
+2023-01-08,Allowance,4.50,2887.10,Kathleen Bouchard,Savings
+2023-01-15,Allowance,4.50,2891.60,Kathleen Bouchard,Savings
+2023-01-22,Allowance,4.50,2896.10,Kathleen Bouchard,Savings
+2023-01-29,Allowance,4.50,2900.60,Kathleen Bouchard,Savings
+2023-01-29,Interest (12.68% APR),29.01,2929.61,Kathleen Bouchard,Savings
+2023-02-05,Allowance,4.50,2934.11,Kathleen Bouchard,Savings
+2023-02-12,Allowance,4.50,2938.61,Kathleen Bouchard,Savings
+2023-02-19,Allowance,4.50,2943.11,Kathleen Bouchard,Savings
+2023-02-26,Allowance,4.50,2947.61,Kathleen Bouchard,Savings
+2023-02-26,Interest (12.68% APR),29.47,2977.08,Kathleen Bouchard,Savings
+2023-03-05,Allowance,4.50,2981.58,Kathleen Bouchard,Savings
+2023-03-12,Allowance,4.50,2986.08,Kathleen Bouchard,Savings
+2023-03-19,Allowance,4.50,2990.58,Kathleen Bouchard,Savings
+2023-03-26,Allowance,4.50,2995.08,Kathleen Bouchard,Savings
+2023-03-26,Interest (6.17% APR),29.95,3025.03,Kathleen Bouchard,Savings
+2023-04-02,Allowance,4.50,3029.53,Kathleen Bouchard,Savings
+2023-04-09,Allowance,4.50,3034.03,Kathleen Bouchard,Savings
+2023-04-16,Allowance,4.50,3038.53,Kathleen Bouchard,Savings
+2023-04-23,Allowance,4.50,3043.03,Kathleen Bouchard,Savings
+2023-04-30,Allowance,4.50,3047.53,Kathleen Bouchard,Savings
+2023-04-30,Interest (6.17% APR),15.24,3062.77,Kathleen Bouchard,Savings
+2023-05-07,Allowance,4.50,3067.27,Kathleen Bouchard,Savings
+2023-05-14,Allowance,4.50,3071.77,Kathleen Bouchard,Savings
+2023-05-21,Allowance,4.50,3076.27,Kathleen Bouchard,Savings
+2023-05-28,Allowance,4.50,3080.77,Kathleen Bouchard,Savings
+2023-05-28,Interest (6.17% APR),15.41,3096.18,Kathleen Bouchard,Savings
+2023-06-04,Allowance,4.50,3100.68,Kathleen Bouchard,Savings
+2023-06-11,Allowance,4.50,3105.18,Kathleen Bouchard,Savings
+2023-06-18,Allowance,4.50,3109.68,Kathleen Bouchard,Savings
+2023-06-25,Allowance,4.50,3114.18,Kathleen Bouchard,Savings
+2023-06-25,Interest (6.17% APR),15.57,3129.75,Kathleen Bouchard,Savings
+2023-07-02,Allowance,4.50,3134.25,Kathleen Bouchard,Savings
+2023-07-09,Allowance,4.50,3138.75,Kathleen Bouchard,Savings
+2023-07-16,Allowance,4.50,3143.25,Kathleen Bouchard,Savings
+2023-07-23,Allowance,4.50,3147.75,Kathleen Bouchard,Savings
+2023-07-30,Allowance,4.50,3152.25,Kathleen Bouchard,Savings
+2023-07-30,Interest (6.17% APR),15.76,3168.01,Kathleen Bouchard,Savings
+2023-08-06,Allowance,4.50,3172.51,Kathleen Bouchard,Savings
+2023-08-13,Allowance,4.50,3177.01,Kathleen Bouchard,Savings
+2023-08-20,Allowance,4.50,3181.51,Kathleen Bouchard,Savings
+2023-08-27,Allowance,4.50,3186.01,Kathleen Bouchard,Savings
+2023-08-27,Interest (6.17% APR),15.93,3201.94,Kathleen Bouchard,Savings
+2023-09-03,Allowance,4.50,3206.44,Kathleen Bouchard,Savings
+2023-09-10,Allowance,4.50,3210.94,Kathleen Bouchard,Savings
+2023-09-17,Allowance,4.50,3215.44,Kathleen Bouchard,Savings
+2023-09-24,Allowance,4.50,3219.94,Kathleen Bouchard,Savings
+2023-09-24,Interest (6.17% APR),16.10,3236.04,Kathleen Bouchard,Savings
+2023-10-01,Allowance,4.50,3240.54,Kathleen Bouchard,Savings
+2023-10-08,Allowance,5.00,3245.54,Kathleen Bouchard,Savings
+2023-10-15,Allowance,5.00,3250.54,Kathleen Bouchard,Savings
+2023-10-22,Allowance,5.00,3255.54,Kathleen Bouchard,Savings
+2023-10-29,Allowance,5.00,3260.54,Kathleen Bouchard,Savings
+2023-10-29,Interest (6.17% APR),16.30,3276.84,Kathleen Bouchard,Savings
+2023-11-05,Allowance,5.00,3281.84,Kathleen Bouchard,Savings
+2023-11-12,Allowance,5.00,3286.84,Kathleen Bouchard,Savings
+2023-11-19,Allowance,5.00,3291.84,Kathleen Bouchard,Savings
+2023-11-26,Allowance,5.00,3296.84,Kathleen Bouchard,Savings
+2023-11-26,Interest (6.17% APR),16.48,3313.32,Kathleen Bouchard,Savings
+2023-12-03,Allowance,5.00,3318.32,Kathleen Bouchard,Savings
+2023-12-10,Allowance,5.00,3323.32,Kathleen Bouchard,Savings
+2023-12-17,Allowance,5.00,3328.32,Kathleen Bouchard,Savings
+2023-12-24,Allowance,5.00,3333.32,Kathleen Bouchard,Savings
+2023-12-31,Allowance,5.00,3338.32,Kathleen Bouchard,Savings
+2023-12-31,Interest (6.17% APR),16.70,3355.02,Kathleen Bouchard,Savings
+2024-01-07,Allowance,5.00,3360.02,Kathleen Bouchard,Savings
+2024-01-14,Allowance,5.00,3365.02,Kathleen Bouchard,Savings
+2024-01-21,Allowance,5.00,3370.02,Kathleen Bouchard,Savings
+2024-01-28,Allowance,5.00,3375.02,Kathleen Bouchard,Savings
+2024-01-28,Interest (6.17% APR),16.87,3391.89,Kathleen Bouchard,Savings
+2024-02-04,Allowance,5.00,3396.89,Kathleen Bouchard,Savings
+2024-02-11,Allowance,5.00,3401.89,Kathleen Bouchard,Savings
+2024-02-18,Allowance,5.00,3406.89,Kathleen Bouchard,Savings
+2024-02-25,Allowance,5.00,3411.89,Kathleen Bouchard,Savings
+2024-02-25,Interest (6.17% APR),17.06,3428.95,Kathleen Bouchard,Savings
+2024-03-03,Allowance,5.00,3433.95,Kathleen Bouchard,Savings
+2024-03-10,Allowance,5.00,3438.95,Kathleen Bouchard,Savings
+2024-03-17,Allowance,5.00,3443.95,Kathleen Bouchard,Savings
+2024-03-24,Allowance,5.00,3448.95,Kathleen Bouchard,Savings
+2024-03-31,Allowance,5.00,3453.95,Kathleen Bouchard,Savings
+2024-03-31,Interest (6.17% APR),17.27,3471.22,Kathleen Bouchard,Savings
+2024-04-07,Allowance,5.00,3476.22,Kathleen Bouchard,Savings
+2024-04-14,Allowance,5.00,3481.22,Kathleen Bouchard,Savings
+2024-04-21,Allowance,5.00,3486.22,Kathleen Bouchard,Savings
+2024-04-28,Allowance,5.00,3491.22,Kathleen Bouchard,Savings
+2024-04-28,Interest (6.17% APR),17.46,3508.68,Kathleen Bouchard,Savings
+2024-05-05,Allowance,5.00,3513.68,Kathleen Bouchard,Savings
+2024-05-12,Allowance,5.00,3518.68,Kathleen Bouchard,Savings
+2024-05-19,Allowance,5.00,3523.68,Kathleen Bouchard,Savings
+2024-05-26,Allowance,5.00,3528.68,Kathleen Bouchard,Savings
+2024-05-26,Interest (6.17% APR),17.64,3546.32,Kathleen Bouchard,Savings
+2024-05-26,Audit (reconciliation after data loss),-29.17,3517.15,Kathleen Bouchard,Savings
+2024-06-02,Allowance,5.00,3522.15,Kathleen Bouchard,Savings
+2024-06-09,Allowance,5.00,3527.15,Kathleen Bouchard,Savings
+2024-06-16,Allowance,5.00,3532.15,Kathleen Bouchard,Savings
+2024-06-23,Allowance,5.00,3537.15,Kathleen Bouchard,Savings
+2024-06-30,Allowance,5.00,3542.15,Kathleen Bouchard,Savings
+2024-06-30,Interest (6.17% APR),17.71,3559.86,Kathleen Bouchard,Savings
+2024-07-07,Allowance,5.00,3564.86,Kathleen Bouchard,Savings
+2024-07-14,Allowance,5.00,3569.86,Kathleen Bouchard,Savings
+2024-07-21,Allowance,5.00,3574.86,Kathleen Bouchard,Savings
+2024-07-28,Allowance,5.00,3579.86,Kathleen Bouchard,Savings
+2024-07-28,Interest (6.17% APR),17.90,3597.76,Kathleen Bouchard,Savings
+2024-08-04,Allowance,5.00,3602.76,Kathleen Bouchard,Savings
+2024-08-11,Allowance,5.00,3607.76,Kathleen Bouchard,Savings
+2024-08-18,Allowance,5.00,3612.76,Kathleen Bouchard,Savings
+2024-08-25,Allowance,5.00,3617.76,Kathleen Bouchard,Savings
+2024-08-25,Interest (6.17% APR),18.09,3635.85,Kathleen Bouchard,Savings
+2024-09-01,Allowance,5.00,3640.85,Kathleen Bouchard,Savings
+2024-09-08,Allowance,5.00,3645.85,Kathleen Bouchard,Savings
+2024-09-15,Allowance,5.00,3650.85,Kathleen Bouchard,Savings
+2024-09-22,Allowance,5.00,3655.85,Kathleen Bouchard,Savings
+2024-09-29,Allowance,5.00,3660.85,Kathleen Bouchard,Savings
+2024-09-29,Interest (6.17% APR),18.30,3679.15,Kathleen Bouchard,Savings
+2024-10-06,Allowance,5.50,3684.65,Kathleen Bouchard,Savings
+2024-10-13,Allowance,5.50,3690.15,Kathleen Bouchard,Savings
+2024-10-26,Allowance,5.50,3695.65,Kathleen Bouchard,Savings
+2024-10-27,Allowance,5.50,3701.15,Kathleen Bouchard,Savings
+2024-10-27,Interest (6.17% APR),18.51,3719.66,Kathleen Bouchard,Savings
+2024-11-03,Allowance,5.50,3725.16,Kathleen Bouchard,Savings
+2024-11-10,Allowance,5.50,3730.66,Kathleen Bouchard,Savings
+2024-11-17,Allowance,5.50,3736.16,Kathleen Bouchard,Savings
+2024-11-24,Allowance,5.50,3741.66,Kathleen Bouchard,Savings
+2024-11-24,Interest (6.17% APR),18.71,3760.37,Kathleen Bouchard,Savings
+2024-12-01,Allowance,5.50,3765.87,Kathleen Bouchard,Savings
+2024-12-08,Allowance,5.50,3771.37,Kathleen Bouchard,Savings
+2024-12-15,Allowance,5.50,3776.87,Kathleen Bouchard,Savings
+2024-12-22,Allowance,5.50,3782.37,Kathleen Bouchard,Savings
+2024-12-29,Allowance,5.50,3787.87,Kathleen Bouchard,Savings
+2024-12-29,Interest (6.17% APR),18.94,3806.81,Kathleen Bouchard,Savings
+2025-01-05,Allowance,5.50,3812.31,Kathleen Bouchard,Savings
+2025-01-12,Allowance,5.50,3817.81,Kathleen Bouchard,Savings
+2025-01-19,Allowance,5.50,3823.31,Kathleen Bouchard,Savings
+2025-01-26,Allowance,5.50,3828.81,Kathleen Bouchard,Savings
+2025-01-26,Interest (6.17% APR),19.14,3847.95,Kathleen Bouchard,Savings
+2025-02-02,Allowance,5.50,3853.45,Kathleen Bouchard,Savings
+2025-02-09,Allowance,5.50,3858.95,Kathleen Bouchard,Savings
+2025-02-16,Allowance,5.50,3864.45,Kathleen Bouchard,Savings
+2025-02-23,Allowance,5.50,3869.95,Kathleen Bouchard,Savings
+2025-02-23,Interest (6.17% APR),19.35,3889.30,Kathleen Bouchard,Savings
+2025-03-02,Allowance,5.50,3894.80,Kathleen Bouchard,Savings
+2025-03-09,Allowance,5.50,3900.30,Kathleen Bouchard,Savings
+2025-03-16,Allowance,5.50,3905.80,Kathleen Bouchard,Savings
+2025-03-23,Allowance,5.50,3911.30,Kathleen Bouchard,Savings
+2025-03-30,Allowance,5.50,3916.80,Kathleen Bouchard,Savings
+2025-03-30,Interest (6.17% APR),19.58,3936.38,Kathleen Bouchard,Savings
+2025-04-06,Allowance,5.50,3941.88,Kathleen Bouchard,Savings
+2025-04-13,Allowance,5.50,3947.38,Kathleen Bouchard,Savings
+2025-04-20,Allowance,5.50,3952.88,Kathleen Bouchard,Savings
+2025-04-27,Allowance,5.50,3958.38,Kathleen Bouchard,Savings
+2025-04-27,Interest (6.17% APR),19.80,3978.18,Kathleen Bouchard,Savings
+2025-05-04,Allowance,5.50,3983.68,Kathleen Bouchard,Savings
+2025-05-11,Allowance,5.50,3989.18,Kathleen Bouchard,Savings
+2025-05-18,Allowance,5.50,3994.68,Kathleen Bouchard,Savings
+2025-05-25,Allowance,5.50,4000.18,Kathleen Bouchard,Savings
+2025-05-25,Interest (6.17% APR),20.00,4020.18,Kathleen Bouchard,Savings
+2025-06-01,Allowance,5.50,4025.68,Kathleen Bouchard,Savings
+2025-06-08,Allowance,5.50,4031.18,Kathleen Bouchard,Savings
+2025-06-15,Allowance,5.50,4036.68,Kathleen Bouchard,Savings
+2025-06-22,Allowance,5.50,4042.18,Kathleen Bouchard,Savings
+2025-06-29,Allowance,5.50,4047.68,Kathleen Bouchard,Savings
+2025-06-29,Interest (6.17% APR),20.24,4067.92,Kathleen Bouchard,Savings
+2025-07-06,Allowance,5.50,4073.42,Kathleen Bouchard,Savings
+2025-07-13,Allowance,5.50,4078.92,Kathleen Bouchard,Savings
+2025-07-20,Allowance,5.50,4084.42,Kathleen Bouchard,Savings
+2025-07-27,Allowance,5.50,4089.92,Kathleen Bouchard,Savings
+2025-07-27,Interest (6.17% APR),20.45,4110.37,Kathleen Bouchard,Savings
+2025-08-03,Allowance,5.50,4115.87,Kathleen Bouchard,Savings
+2025-08-10,Allowance,5.50,4121.37,Kathleen Bouchard,Savings
+2025-08-17,Allowance,5.50,4126.87,Kathleen Bouchard,Savings
+2025-08-24,Allowance,5.50,4132.37,Kathleen Bouchard,Savings
+2025-08-31,Allowance,5.50,4137.87,Kathleen Bouchard,Savings
+2025-08-31,Interest (6.17% APR),20.68,4158.55,Kathleen Bouchard,Savings
+2025-09-07,Allowance,5.50,4164.05,Kathleen Bouchard,Savings
+2025-09-14,Allowance,5.50,4169.55,Kathleen Bouchard,Savings
+2025-09-21,Allowance,5.50,4175.05,Kathleen Bouchard,Savings
+2025-09-28,Allowance,5.50,4180.55,Kathleen Bouchard,Savings
+2025-09-28,Interest (6.17% APR),20.91,4201.46,Kathleen Bouchard,Savings
+2025-10-05,Allowance,5.50,4206.96,Kathleen Bouchard,Savings
+2025-10-12,Allowance,6.00,4212.96,Kathleen Bouchard,Savings
+2025-10-19,Allowance,6.00,4218.96,Kathleen Bouchard,Savings
+2025-10-26,Allowance,6.00,4224.96,Kathleen Bouchard,Savings
+2025-10-26,Interest (6.17% APR),21.12,4246.08,Kathleen Bouchard,Savings
+2025-11-02,Allowance,6.00,4252.08,Kathleen Bouchard,Savings
+2025-11-09,Allowance,6.00,4258.08,Kathleen Bouchard,Savings
+2025-11-16,Allowance,6.00,4264.08,Kathleen Bouchard,Savings
+2025-11-23,Allowance,6.00,4270.08,Kathleen Bouchard,Savings
+2025-11-30,Allowance,6.00,4276.08,Kathleen Bouchard,Savings
+2025-11-30,Interest (6.17% APR),21.38,4297.46,Kathleen Bouchard,Savings
+2025-12-07,Allowance,6.00,4303.46,Kathleen Bouchard,Savings
+2025-12-14,Allowance,6.00,4309.46,Kathleen Bouchard,Savings
+2025-12-21,Allowance,6.00,4315.46,Kathleen Bouchard,Savings
+2025-12-28,Allowance,6.00,4321.46,Kathleen Bouchard,Savings
+2025-12-28,Interest (6.17% APR),21.61,4343.07,Kathleen Bouchard,Savings
+2026-01-04,Allowance,6.00,4349.07,Kathleen Bouchard,Savings
+2026-01-11,Allowance,6.00,4355.07,Kathleen Bouchard,Savings
+2026-01-18,Allowance,6.00,4361.07,Kathleen Bouchard,Savings
+2026-01-25,Allowance,6.00,4367.07,Kathleen Bouchard,Savings
+2026-01-25,Interest (6.17% APR),21.83,4388.90,Kathleen Bouchard,Savings
+2026-02-01,Allowance,6.00,4394.90,Kathleen Bouchard,Savings
+2026-02-08,Allowance,6.00,4400.90,Kathleen Bouchard,Savings
+2026-02-15,Allowance,6.00,4406.90,Kathleen Bouchard,Savings
+2026-02-22,Allowance,6.00,4412.90,Kathleen Bouchard,Savings
+2026-02-22,Interest (6.17% APR),22.07,4434.97,Kathleen Bouchard,Savings
+2026-03-01,Allowance,6.00,4440.97,Kathleen Bouchard,Savings
+2026-03-08,Allowance,6.00,4446.97,Kathleen Bouchard,Savings
+2026-03-15,Allowance,6.00,4452.97,Kathleen Bouchard,Savings
+2026-03-22,Allowance,6.00,4458.97,Kathleen Bouchard,Savings
+2026-03-29,Allowance,6.00,4464.97,Kathleen Bouchard,Savings
+2026-03-29,Interest (6.17% APR),22.32,4487.29,Kathleen Bouchard,Savings
+2026-04-05,Allowance,6.00,4493.29,Kathleen Bouchard,Savings
+2026-04-12,Allowance,6.00,4499.29,Kathleen Bouchard,Savings
+2026-04-19,Allowance,6.00,4505.29,Kathleen Bouchard,Savings
+2026-04-26,Allowance,6.00,4511.29,Kathleen Bouchard,Savings
+2026-04-26,Interest (6.17% APR),22.56,4533.85,Kathleen Bouchard,Savings
+2026-05-03,Allowance,6.00,4539.85,Kathleen Bouchard,Savings
+2026-05-10,Allowance,6.00,4545.85,Kathleen Bouchard,Savings
+2026-05-17,Allowance,6.00,4551.85,Kathleen Bouchard,Savings
+2026-05-24,Allowance,6.00,4557.85,Kathleen Bouchard,Savings
+2026-05-31,Allowance,6.00,4563.85,Kathleen Bouchard,Savings
+2026-05-31,Interest (6.17% APR),22.82,4586.67,Kathleen Bouchard,Savings
+2026-06-07,Allowance,6.00,4592.67,Kathleen Bouchard,Savings
+2026-06-14,Allowance,6.00,4598.67,Kathleen Bouchard,Savings
+2026-06-21,Allowance,6.00,4604.67,Kathleen Bouchard,Savings
+2026-06-28,Allowance,6.00,4610.67,Kathleen Bouchard,Savings
+2026-06-28,Interest (6.17% APR),23.05,4633.72,Kathleen Bouchard,Savings
+2026-07-05,Allowance,6.00,4639.72,Kathleen Bouchard,Savings
+2026-07-12,Allowance,6.00,4645.72,Kathleen Bouchard,Savings
+2026-07-19,Allowance,6.00,4651.72,Kathleen Bouchard,Savings
+2026-07-26,Allowance,6.00,4657.72,Kathleen Bouchard,Savings
+2026-07-26,Interest (6.17% APR),23.29,4681.01,Kathleen Bouchard,Savings
+2026-08-02,Allowance,6.00,4687.01,Kathleen Bouchard,Savings
+2026-08-09,Allowance,6.00,4693.01,Kathleen Bouchard,Savings
+2026-08-16,Allowance,6.00,4699.01,Kathleen Bouchard,Savings
+2026-08-23,Allowance,6.00,4705.01,Kathleen Bouchard,Savings
+2026-08-30,Allowance,6.00,4711.01,Kathleen Bouchard,Savings
+2026-08-30,Interest (6.17% APR),23.56,4734.57,Kathleen Bouchard,Savings
+2026-09-06,Allowance,6.00,4740.57,Kathleen Bouchard,Savings
+2026-09-13,Allowance,6.00,4746.57,Kathleen Bouchard,Savings
+2026-09-20,Allowance,6.00,4752.57,Kathleen Bouchard,Savings
+2026-09-27,Allowance,6.00,4758.57,Kathleen Bouchard,Savings
+2026-09-27,Interest (6.17% APR),23.79,4782.36,Kathleen Bouchard,Savings

@@ -1,0 +1,36 @@
+# Kinder Ledger 1.0 — local PostgreSQL for Docker Desktop.
+#
+#   cp .env.example .env      # then set POSTGRES_PASSWORD
+#   docker compose up -d
+#   docker compose ps         # wait for "healthy"
+#
+# The database is a working copy only. On startup the API reloads the ledger
+# from house-rose-general-ledger.csv, the source of truth (D-27, D-28).
+# `docker compose down -v` deletes the volume; the ledger is rebuilt from the CSV
+# on the next start, but anything not stored in the CSV is lost (R-21).
+
+name: kinder-ledger
+
+services:
+  db:
+    image: postgres:18
+    container_name: kinder-ledger-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kinder_ledger}
+      POSTGRES_USER: ${POSTGRES_USER:-kinder_ledger}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      # Localhost only; the API is the only client (D-29).
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      # postgres:18+ keeps data under /var/lib/postgresql/<major>/docker.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

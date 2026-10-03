@@ -1,0 +1,30 @@
+date,description,amount,balance,owner,type
+2021-04-02,Gift (Driscoll),100.00,100.00,Connor Bouchard,Gift
+2021-04-04,Gift (Bouchard),11.00,111.00,Connor Bouchard,Gift
+2021-04-17,Expense (Legos),-109.51,1.49,Connor Bouchard,Gift
+2021-04-25,Transfer to Spending,-1.49,0.00,Connor Bouchard,Gift
+2021-10-10,Gift (Bouchard),10.69,10.69,Connor Bouchard,Gift
+2021-11-07,Allowance,-8.49,2.20,Connor Bouchard,Gift
+2021-11-11,Allowance,-1.00,1.20,Connor Bouchard,Gift
+2021-11-21,Allowance,-1.20,0.00,Connor Bouchard,Gift
+2024-05-26,Audit (reconciliation after data loss),97.51,97.51,Connor Bouchard,Gift
+2024-06-02,Expense (Action Figures),-63.73,33.78,Connor Bouchard,Gift
+2024-06-19,Expense (Transformer),-33.78,0.00,Connor Bouchard,Gift
+2024-11-30,Gift (Bouchard),10.00,10.00,Connor Bouchard,Gift
+2024-12-24,Christmas (Driscoll),100.00,110.00,Connor Bouchard,Gift
+2025-01-12,Expense (Tamashil Nation),-110.00,0.00,Connor Bouchard,Gift
+2025-02-23,Christmas (Bouchards),30.00,30.00,Connor Bouchard,Gift
+2025-02-24,Expense (Figure),-30.00,0.00,Connor Bouchard,Gift
+2025-03-28,Birthday (Driscoll's),100.00,100.00,Connor Bouchard,Gift
+2025-03-28,Gift (Action Figure),-38.28,61.72,Connor Bouchard,Gift
+2025-04-02,Birthday (Bouchard's),40.00,101.72,Connor Bouchard,Gift
+2025-04-02,Gift (Action Figure),-58.48,43.24,Connor Bouchard,Gift
+2025-04-05,Birthday (Amy from Drama Studio),20.00,63.24,Connor Bouchard,Gift
+2025-04-10,Passover (Bouchard's),10.00,73.24,Connor Bouchard,Gift
+2025-04-13,Gift (Action Figure),-42.49,30.75,Connor Bouchard,Gift
+2025-08-11,Expense (Mr Fantastic Action Figure),-30.75,0.00,Connor Bouchard,Gift
+2025-12-25,Gift (Bouchard's Christmas),50.00,50.00,Connor Bouchard,Gift
+2025-12-25,Gift (Driscoll's Christmas),100.00,150.00,Connor Bouchard,Gift
+2025-12-25,Expense (Unknown),-100.00,50.00,Connor Bouchard,Gift
+2026-01-09,Gift (Driscoll's Christmas),117.88,167.88,Connor Bouchard,Gift
+2026-01-09,Expense (Spiderman Figure),-167.88,0.00,Connor Bouchard,Gift

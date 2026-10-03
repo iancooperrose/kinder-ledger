@@ -1,0 +1,652 @@
+date,description,amount,balance,owner,type
+2016-09-04,Beginning Balance,1.00,1.00,Elizabeth Rose,Savings
+2016-09-11,Allowance,1.00,2.00,Elizabeth Rose,Savings
+2016-09-18,Allowance,1.00,3.00,Elizabeth Rose,Savings
+2016-09-25,Allowance,1.00,4.00,Elizabeth Rose,Savings
+2016-09-25,Interest (26.82% APR),0.08,4.08,Elizabeth Rose,Savings
+2016-10-02,Allowance,1.00,5.08,Elizabeth Rose,Savings
+2016-10-09,Allowance,1.00,6.08,Elizabeth Rose,Savings
+2016-10-16,Allowance,1.00,7.08,Elizabeth Rose,Savings
+2016-10-23,Allowance,1.00,8.08,Elizabeth Rose,Savings
+2016-10-30,Allowance,1.00,9.08,Elizabeth Rose,Savings
+2016-10-30,Interest (26.82% APR),0.18,9.26,Elizabeth Rose,Savings
+2016-11-06,Allowance,1.00,10.26,Elizabeth Rose,Savings
+2016-11-13,Allowance,1.00,11.26,Elizabeth Rose,Savings
+2016-11-20,Allowance,1.00,12.26,Elizabeth Rose,Savings
+2016-11-27,Allowance,1.00,13.26,Elizabeth Rose,Savings
+2016-11-27,Interest (26.82% APR),0.27,13.53,Elizabeth Rose,Savings
+2016-12-04,Allowance,1.00,14.53,Elizabeth Rose,Savings
+2016-12-11,Allowance,1.00,15.53,Elizabeth Rose,Savings
+2016-12-18,Allowance,1.00,16.53,Elizabeth Rose,Savings
+2016-12-25,Allowance,1.00,17.53,Elizabeth Rose,Savings
+2016-12-25,Interest (26.82% APR),0.35,17.88,Elizabeth Rose,Savings
+2017-01-01,Allowance,1.00,18.88,Elizabeth Rose,Savings
+2017-01-08,Allowance,1.00,19.88,Elizabeth Rose,Savings
+2017-01-15,Allowance,1.00,20.88,Elizabeth Rose,Savings
+2017-01-22,Allowance,1.00,21.88,Elizabeth Rose,Savings
+2017-01-22,Interest (26.82% APR),0.43,22.31,Elizabeth Rose,Savings
+2017-01-29,Allowance,1.00,23.31,Elizabeth Rose,Savings
+2017-02-05,Allowance,1.00,24.31,Elizabeth Rose,Savings
+2017-02-12,Allowance,1.00,25.31,Elizabeth Rose,Savings
+2017-02-19,Allowance,1.00,26.31,Elizabeth Rose,Savings
+2017-02-26,Allowance,1.00,27.31,Elizabeth Rose,Savings
+2017-02-26,Interest (26.82% APR),0.55,27.86,Elizabeth Rose,Savings
+2017-03-05,Allowance,1.00,28.86,Elizabeth Rose,Savings
+2017-03-12,Allowance,1.00,29.86,Elizabeth Rose,Savings
+2017-03-19,Allowance,1.00,30.86,Elizabeth Rose,Savings
+2017-03-26,Allowance,1.00,31.86,Elizabeth Rose,Savings
+2017-03-26,Interest (26.82% APR),0.64,32.50,Elizabeth Rose,Savings
+2017-04-02,Allowance,1.00,33.50,Elizabeth Rose,Savings
+2017-04-09,Allowance,1.00,34.50,Elizabeth Rose,Savings
+2017-04-16,Allowance,1.00,35.50,Elizabeth Rose,Savings
+2017-04-23,Allowance,1.00,36.50,Elizabeth Rose,Savings
+2017-04-23,Interest (26.82% APR),0.73,37.23,Elizabeth Rose,Savings
+2017-04-30,Allowance,1.00,38.23,Elizabeth Rose,Savings
+2017-05-07,Allowance,1.00,39.23,Elizabeth Rose,Savings
+2017-05-14,Allowance,1.00,40.23,Elizabeth Rose,Savings
+2017-05-21,Allowance,1.00,41.23,Elizabeth Rose,Savings
+2017-05-28,Allowance,1.00,42.23,Elizabeth Rose,Savings
+2017-05-28,Interest (26.82% APR),0.84,43.07,Elizabeth Rose,Savings
+2017-06-04,Allowance,1.00,44.07,Elizabeth Rose,Savings
+2017-06-11,Allowance,1.00,45.07,Elizabeth Rose,Savings
+2017-06-18,Allowance,1.00,46.07,Elizabeth Rose,Savings
+2017-06-25,Allowance,1.00,47.07,Elizabeth Rose,Savings
+2017-06-25,Interest (26.82% APR),0.94,48.01,Elizabeth Rose,Savings
+2017-07-02,Allowance,1.00,49.01,Elizabeth Rose,Savings
+2017-07-09,Allowance,1.00,50.01,Elizabeth Rose,Savings
+2017-07-16,Allowance,1.00,51.01,Elizabeth Rose,Savings
+2017-07-23,Allowance,1.00,52.01,Elizabeth Rose,Savings
+2017-07-30,Allowance,1.00,53.01,Elizabeth Rose,Savings
+2017-07-30,Interest (26.82% APR),1.06,54.07,Elizabeth Rose,Savings
+2017-08-06,Allowance,1.00,55.07,Elizabeth Rose,Savings
+2017-08-13,Allowance,1.00,56.07,Elizabeth Rose,Savings
+2017-08-20,Allowance,1.00,57.07,Elizabeth Rose,Savings
+2017-08-27,Allowance,1.00,58.07,Elizabeth Rose,Savings
+2017-08-27,Interest (26.82% APR),1.17,59.24,Elizabeth Rose,Savings
+2017-09-03,Allowance,2.00,61.24,Elizabeth Rose,Savings
+2017-09-10,Allowance,2.00,63.24,Elizabeth Rose,Savings
+2017-09-17,Allowance,2.00,65.24,Elizabeth Rose,Savings
+2017-09-24,Allowance,2.00,67.24,Elizabeth Rose,Savings
+2017-09-24,Interest (26.82% APR),1.34,68.58,Elizabeth Rose,Savings
+2017-10-01,Allowance,2.00,70.58,Elizabeth Rose,Savings
+2017-10-08,Allowance,2.00,72.58,Elizabeth Rose,Savings
+2017-10-15,Allowance,2.00,74.58,Elizabeth Rose,Savings
+2017-10-22,Allowance,2.00,76.58,Elizabeth Rose,Savings
+2017-10-29,Allowance,2.00,78.58,Elizabeth Rose,Savings
+2017-10-29,Interest (26.82% APR),1.57,80.15,Elizabeth Rose,Savings
+2017-11-05,Allowance,2.00,82.15,Elizabeth Rose,Savings
+2017-11-12,Allowance,2.00,84.15,Elizabeth Rose,Savings
+2017-11-19,Allowance,2.00,86.15,Elizabeth Rose,Savings
+2017-11-26,Allowance,2.00,88.15,Elizabeth Rose,Savings
+2017-11-26,Interest (26.82% APR),1.77,89.92,Elizabeth Rose,Savings
+2017-12-03,Allowance,2.00,91.92,Elizabeth Rose,Savings
+2017-12-10,Allowance,2.00,93.92,Elizabeth Rose,Savings
+2017-12-17,Allowance,2.00,95.92,Elizabeth Rose,Savings
+2017-12-24,Allowance,2.00,97.92,Elizabeth Rose,Savings
+2017-12-31,Allowance,2.00,99.92,Elizabeth Rose,Savings
+2017-12-31,Interest (26.82% APR),1.99,101.91,Elizabeth Rose,Savings
+2018-01-07,Allowance,2.00,103.91,Elizabeth Rose,Savings
+2018-01-14,Allowance,2.00,105.91,Elizabeth Rose,Savings
+2018-01-21,Allowance,2.00,107.91,Elizabeth Rose,Savings
+2018-01-28,Allowance,2.00,109.91,Elizabeth Rose,Savings
+2018-01-28,Interest (26.82% APR),2.20,112.11,Elizabeth Rose,Savings
+2018-02-04,Allowance,2.00,114.11,Elizabeth Rose,Savings
+2018-02-11,Allowance,2.00,116.11,Elizabeth Rose,Savings
+2018-02-18,Allowance,2.00,118.11,Elizabeth Rose,Savings
+2018-02-25,Allowance,2.00,120.11,Elizabeth Rose,Savings
+2018-02-25,Interest (26.82% APR),2.40,122.51,Elizabeth Rose,Savings
+2018-03-04,Allowance,2.00,124.51,Elizabeth Rose,Savings
+2018-03-11,Allowance,2.00,126.51,Elizabeth Rose,Savings
+2018-03-18,Allowance,2.00,128.51,Elizabeth Rose,Savings
+2018-03-25,Allowance,2.00,130.51,Elizabeth Rose,Savings
+2018-03-25,Interest (26.82% APR),2.61,133.12,Elizabeth Rose,Savings
+2018-04-01,Allowance,2.00,135.12,Elizabeth Rose,Savings
+2018-04-08,Allowance,2.00,137.12,Elizabeth Rose,Savings
+2018-04-15,Allowance,2.00,139.12,Elizabeth Rose,Savings
+2018-04-22,Allowance,2.00,141.12,Elizabeth Rose,Savings
+2018-04-29,Allowance,2.00,143.12,Elizabeth Rose,Savings
+2018-04-29,Interest (26.82% APR),2.87,145.99,Elizabeth Rose,Savings
+2018-05-06,Allowance,2.00,147.99,Elizabeth Rose,Savings
+2018-05-13,Allowance,2.00,149.99,Elizabeth Rose,Savings
+2018-05-20,Allowance,2.00,151.99,Elizabeth Rose,Savings
+2018-05-27,Allowance,2.00,153.99,Elizabeth Rose,Savings
+2018-05-27,Interest (26.82% APR),3.08,157.07,Elizabeth Rose,Savings
+2018-06-03,Allowance,2.00,159.07,Elizabeth Rose,Savings
+2018-06-10,Allowance,2.00,161.07,Elizabeth Rose,Savings
+2018-06-17,Allowance,2.00,163.07,Elizabeth Rose,Savings
+2018-06-24,Allowance,2.00,165.07,Elizabeth Rose,Savings
+2018-06-24,Interest (26.82% APR),3.30,168.37,Elizabeth Rose,Savings
+2018-07-01,Allowance,2.00,170.37,Elizabeth Rose,Savings
+2018-07-08,Allowance,2.00,172.37,Elizabeth Rose,Savings
+2018-07-15,Allowance,2.00,174.37,Elizabeth Rose,Savings
+2018-07-18,Gift (Granma Chores),1.04,175.41,Elizabeth Rose,Savings
+2018-07-22,Allowance,2.00,177.41,Elizabeth Rose,Savings
+2018-07-29,Allowance,2.00,179.41,Elizabeth Rose,Savings
+2018-07-29,Interest (26.82% APR),3.59,183.00,Elizabeth Rose,Savings
+2018-08-05,Allowance,2.00,185.00,Elizabeth Rose,Savings
+2018-08-12,Allowance,2.00,187.00,Elizabeth Rose,Savings
+2018-08-19,Allowance,2.00,189.00,Elizabeth Rose,Savings
+2018-08-26,Allowance,2.00,191.00,Elizabeth Rose,Savings
+2018-08-26,Interest (26.82% APR),3.82,194.82,Elizabeth Rose,Savings
+2018-09-02,Allowance,3.00,197.82,Elizabeth Rose,Savings
+2018-09-09,Allowance,3.00,200.82,Elizabeth Rose,Savings
+2018-09-16,Allowance,3.00,203.82,Elizabeth Rose,Savings
+2018-09-23,Allowance,3.00,206.82,Elizabeth Rose,Savings
+2018-09-30,Allowance,3.00,209.82,Elizabeth Rose,Savings
+2018-09-30,Interest (26.82% APR),4.19,214.01,Elizabeth Rose,Savings
+2018-10-07,Allowance,3.00,217.01,Elizabeth Rose,Savings
+2018-10-14,Allowance,3.00,220.01,Elizabeth Rose,Savings
+2018-10-21,Allowance,3.00,223.01,Elizabeth Rose,Savings
+2018-10-28,Allowance,3.00,226.01,Elizabeth Rose,Savings
+2018-10-28,Interest (26.82% APR),4.52,230.53,Elizabeth Rose,Savings
+2018-11-04,Allowance,3.00,233.53,Elizabeth Rose,Savings
+2018-11-11,Allowance,3.00,236.53,Elizabeth Rose,Savings
+2018-11-18,Allowance,3.00,239.53,Elizabeth Rose,Savings
+2018-11-25,Allowance,3.00,242.53,Elizabeth Rose,Savings
+2018-11-25,Interest (26.82% APR),4.85,247.38,Elizabeth Rose,Savings
+2018-12-02,Allowance,3.00,250.38,Elizabeth Rose,Savings
+2018-12-09,Allowance,3.00,253.38,Elizabeth Rose,Savings
+2018-12-16,Allowance,3.00,256.38,Elizabeth Rose,Savings
+2018-12-23,Allowance,3.00,259.38,Elizabeth Rose,Savings
+2018-12-30,Allowance,3.00,262.38,Elizabeth Rose,Savings
+2018-12-30,Interest (26.82% APR),5.25,267.63,Elizabeth Rose,Savings
+2019-01-06,Allowance,3.00,270.63,Elizabeth Rose,Savings
+2019-01-13,Allowance,3.00,273.63,Elizabeth Rose,Savings
+2019-01-20,Allowance,3.00,276.63,Elizabeth Rose,Savings
+2019-01-27,Allowance,3.00,279.63,Elizabeth Rose,Savings
+2019-01-27,Interest (26.82% APR),5.59,285.22,Elizabeth Rose,Savings
+2019-02-03,Allowance,3.00,288.22,Elizabeth Rose,Savings
+2019-02-10,Allowance,3.00,291.22,Elizabeth Rose,Savings
+2019-02-17,Allowance,3.00,294.22,Elizabeth Rose,Savings
+2019-02-24,Allowance,3.00,297.22,Elizabeth Rose,Savings
+2019-02-24,Interest (26.82% APR),5.95,303.17,Elizabeth Rose,Savings
+2019-03-03,Allowance,3.00,306.17,Elizabeth Rose,Savings
+2019-03-10,Allowance,3.00,309.17,Elizabeth Rose,Savings
+2019-03-17,Allowance,3.00,312.17,Elizabeth Rose,Savings
+2019-03-24,Allowance,3.00,315.17,Elizabeth Rose,Savings
+2019-03-31,Allowance,3.00,318.17,Elizabeth Rose,Savings
+2019-03-31,Interest (26.82% APR),6.36,324.53,Elizabeth Rose,Savings
+2019-04-07,Allowance,3.00,327.53,Elizabeth Rose,Savings
+2019-04-14,Allowance,3.00,330.53,Elizabeth Rose,Savings
+2019-04-21,Allowance,3.00,333.53,Elizabeth Rose,Savings
+2019-04-28,Allowance,3.00,336.53,Elizabeth Rose,Savings
+2019-04-28,Interest (26.82% APR),6.73,343.26,Elizabeth Rose,Savings
+2019-05-05,Allowance,3.00,346.26,Elizabeth Rose,Savings
+2019-05-12,Allowance,3.00,349.26,Elizabeth Rose,Savings
+2019-05-19,Allowance,3.00,352.26,Elizabeth Rose,Savings
+2019-05-26,Allowance,3.00,355.26,Elizabeth Rose,Savings
+2019-05-26,Interest (26.82% APR),7.11,362.37,Elizabeth Rose,Savings
+2019-06-02,Allowance,3.00,365.37,Elizabeth Rose,Savings
+2019-06-09,Allowance,3.00,368.37,Elizabeth Rose,Savings
+2019-06-16,Allowance,3.00,371.37,Elizabeth Rose,Savings
+2019-06-23,Allowance,3.00,374.37,Elizabeth Rose,Savings
+2019-06-30,Allowance,3.00,377.37,Elizabeth Rose,Savings
+2019-06-30,Interest (26.82% APR),7.55,384.92,Elizabeth Rose,Savings
+2019-07-07,Allowance,3.00,387.92,Elizabeth Rose,Savings
+2019-07-14,Allowance,3.00,390.92,Elizabeth Rose,Savings
+2019-07-21,Allowance,3.00,393.92,Elizabeth Rose,Savings
+2019-07-28,Allowance,3.00,396.92,Elizabeth Rose,Savings
+2019-07-28,Interest (26.82% APR),7.93,404.85,Elizabeth Rose,Savings
+2019-08-04,Allowance,3.00,407.85,Elizabeth Rose,Savings
+2019-08-11,Allowance,3.00,410.85,Elizabeth Rose,Savings
+2019-08-18,Allowance,3.00,413.85,Elizabeth Rose,Savings
+2019-08-25,Allowance,3.00,416.85,Elizabeth Rose,Savings
+2019-08-25,Interest (26.82% APR),8.34,425.19,Elizabeth Rose,Savings
+2019-09-01,Allowance,4.00,429.19,Elizabeth Rose,Savings
+2019-09-08,Allowance,4.00,433.19,Elizabeth Rose,Savings
+2019-09-15,Allowance,4.00,437.19,Elizabeth Rose,Savings
+2019-09-22,Allowance,4.00,441.19,Elizabeth Rose,Savings
+2019-09-29,Allowance,4.00,445.19,Elizabeth Rose,Savings
+2019-09-29,Interest (26.82% APR),8.90,454.09,Elizabeth Rose,Savings
+2019-10-06,Allowance,4.00,458.09,Elizabeth Rose,Savings
+2019-10-13,Allowance,4.00,462.09,Elizabeth Rose,Savings
+2019-10-20,Allowance,4.00,466.09,Elizabeth Rose,Savings
+2019-10-27,Allowance,4.00,470.09,Elizabeth Rose,Savings
+2019-10-27,Interest (26.82% APR),9.41,479.50,Elizabeth Rose,Savings
+2019-11-03,Allowance,4.00,483.50,Elizabeth Rose,Savings
+2019-11-10,Allowance,4.00,487.50,Elizabeth Rose,Savings
+2019-11-17,Allowance,4.00,491.50,Elizabeth Rose,Savings
+2019-11-24,Allowance,4.00,495.50,Elizabeth Rose,Savings
+2019-11-24,Interest (26.82% APR),9.91,505.41,Elizabeth Rose,Savings
+2019-12-01,Allowance,4.00,509.41,Elizabeth Rose,Savings
+2019-12-08,Allowance,4.00,513.41,Elizabeth Rose,Savings
+2019-12-14,Gift (Granma Chores),1.00,514.41,Elizabeth Rose,Savings
+2019-12-15,Allowance,4.00,518.41,Elizabeth Rose,Savings
+2019-12-22,Allowance,4.00,522.41,Elizabeth Rose,Savings
+2019-12-29,Allowance,4.00,526.41,Elizabeth Rose,Savings
+2019-12-29,Interest (26.82% APR),10.52,536.93,Elizabeth Rose,Savings
+2020-01-05,Allowance,4.00,540.93,Elizabeth Rose,Savings
+2020-01-12,Allowance,4.00,544.93,Elizabeth Rose,Savings
+2020-01-19,Allowance,4.00,548.93,Elizabeth Rose,Savings
+2020-01-26,Allowance,4.00,552.93,Elizabeth Rose,Savings
+2020-01-26,Interest (26.82% APR),11.06,563.99,Elizabeth Rose,Savings
+2020-02-02,Allowance,4.00,567.99,Elizabeth Rose,Savings
+2020-02-09,Allowance,4.00,571.99,Elizabeth Rose,Savings
+2020-02-16,Allowance,4.00,575.99,Elizabeth Rose,Savings
+2020-02-23,Allowance,4.00,579.99,Elizabeth Rose,Savings
+2020-02-23,Interest (26.82% APR),11.60,591.59,Elizabeth Rose,Savings
+2020-03-01,Allowance,4.00,595.59,Elizabeth Rose,Savings
+2020-03-08,Allowance,4.00,599.59,Elizabeth Rose,Savings
+2020-03-15,Allowance,4.00,603.59,Elizabeth Rose,Savings
+2020-03-22,Allowance,4.00,607.59,Elizabeth Rose,Savings
+2020-03-29,Allowance,4.00,611.59,Elizabeth Rose,Savings
+2020-03-29,Interest (26.82% APR),12.23,623.82,Elizabeth Rose,Savings
+2020-04-05,Allowance,4.00,627.82,Elizabeth Rose,Savings
+2020-04-12,Allowance,4.00,631.82,Elizabeth Rose,Savings
+2020-04-19,Allowance,4.00,635.82,Elizabeth Rose,Savings
+2020-04-26,Allowance,4.00,639.82,Elizabeth Rose,Savings
+2020-04-26,Interest (26.82% APR),12.80,652.62,Elizabeth Rose,Savings
+2020-05-03,Allowance,4.00,656.62,Elizabeth Rose,Savings
+2020-05-10,Allowance,4.00,660.62,Elizabeth Rose,Savings
+2020-05-17,Allowance,4.00,664.62,Elizabeth Rose,Savings
+2020-05-24,Allowance,4.00,668.62,Elizabeth Rose,Savings
+2020-05-31,Allowance,4.00,672.62,Elizabeth Rose,Savings
+2020-05-31,Interest (26.82% APR),13.45,686.07,Elizabeth Rose,Savings
+2020-06-07,Allowance,4.00,690.07,Elizabeth Rose,Savings
+2020-06-14,Allowance,4.00,694.07,Elizabeth Rose,Savings
+2020-06-21,Allowance,4.00,698.07,Elizabeth Rose,Savings
+2020-06-28,Allowance,4.00,702.07,Elizabeth Rose,Savings
+2020-06-28,Interest (26.82% APR),14.04,716.11,Elizabeth Rose,Savings
+2020-07-05,Allowance,4.00,720.11,Elizabeth Rose,Savings
+2020-07-12,Allowance,4.00,724.11,Elizabeth Rose,Savings
+2020-07-19,Allowance,4.00,728.11,Elizabeth Rose,Savings
+2020-07-26,Allowance,4.00,732.11,Elizabeth Rose,Savings
+2020-07-26,Interest (26.82% APR),14.65,746.76,Elizabeth Rose,Savings
+2020-08-02,Allowance,4.00,750.76,Elizabeth Rose,Savings
+2020-08-09,Allowance,4.00,754.76,Elizabeth Rose,Savings
+2020-08-16,Allowance,4.00,758.76,Elizabeth Rose,Savings
+2020-08-23,Allowance,4.00,762.76,Elizabeth Rose,Savings
+2020-08-30,Allowance,5.00,767.76,Elizabeth Rose,Savings
+2020-08-30,Interest (26.82% APR),15.35,783.11,Elizabeth Rose,Savings
+2020-09-06,Allowance,5.00,788.11,Elizabeth Rose,Savings
+2020-09-13,Allowance,5.00,793.11,Elizabeth Rose,Savings
+2020-09-20,Allowance,5.00,798.11,Elizabeth Rose,Savings
+2020-09-27,Allowance,5.00,803.11,Elizabeth Rose,Savings
+2020-09-27,Interest (26.82% APR),16.06,819.17,Elizabeth Rose,Savings
+2020-10-04,Allowance,5.00,824.17,Elizabeth Rose,Savings
+2020-10-11,Allowance,5.00,829.17,Elizabeth Rose,Savings
+2020-10-18,Allowance,5.00,834.17,Elizabeth Rose,Savings
+2020-10-25,Allowance,5.00,839.17,Elizabeth Rose,Savings
+2020-10-25,Interest (26.82% APR),16.79,855.96,Elizabeth Rose,Savings
+2020-11-01,Allowance,5.00,860.96,Elizabeth Rose,Savings
+2020-11-08,Allowance,5.00,865.96,Elizabeth Rose,Savings
+2020-11-15,Allowance,5.00,870.96,Elizabeth Rose,Savings
+2020-11-22,Allowance,5.00,875.96,Elizabeth Rose,Savings
+2020-11-29,Allowance,5.00,880.96,Elizabeth Rose,Savings
+2020-11-29,Interest (26.82% APR),17.62,898.58,Elizabeth Rose,Savings
+2020-12-06,Allowance,5.00,903.58,Elizabeth Rose,Savings
+2020-12-13,Allowance,5.00,908.58,Elizabeth Rose,Savings
+2020-12-13,Gift (Bouchard Christmas),5.00,913.58,Elizabeth Rose,Savings
+2020-12-20,Allowance,5.00,918.58,Elizabeth Rose,Savings
+2020-12-27,Allowance,5.00,923.58,Elizabeth Rose,Savings
+2020-12-27,Interest (26.82% APR),18.47,942.05,Elizabeth Rose,Savings
+2021-01-03,Allowance,5.00,947.05,Elizabeth Rose,Savings
+2021-01-10,Allowance,5.00,952.05,Elizabeth Rose,Savings
+2021-01-17,Allowance,5.00,957.05,Elizabeth Rose,Savings
+2021-01-24,Allowance,5.00,962.05,Elizabeth Rose,Savings
+2021-01-31,Allowance,5.00,967.05,Elizabeth Rose,Savings
+2021-01-31,Interest (26.82% APR),19.34,986.39,Elizabeth Rose,Savings
+2021-02-07,Allowance,5.00,991.39,Elizabeth Rose,Savings
+2021-02-14,Allowance,5.00,996.39,Elizabeth Rose,Savings
+2021-02-21,Allowance,5.00,1001.39,Elizabeth Rose,Savings
+2021-02-28,Allowance,5.00,1006.39,Elizabeth Rose,Savings
+2021-02-28,Interest (18.56% APR),15.10,1021.49,Elizabeth Rose,Savings
+2021-03-07,Allowance,5.00,1026.49,Elizabeth Rose,Savings
+2021-03-07,Goal (swan 5 laps),5.00,1031.49,Elizabeth Rose,Savings
+2021-03-14,Allowance,5.00,1036.49,Elizabeth Rose,Savings
+2021-03-21,Allowance,5.00,1041.49,Elizabeth Rose,Savings
+2021-03-28,Allowance,5.00,1046.49,Elizabeth Rose,Savings
+2021-03-28,Interest (18.56% APR),15.69,1062.18,Elizabeth Rose,Savings
+2021-04-04,Allowance,5.00,1067.18,Elizabeth Rose,Savings
+2021-04-11,Allowance,5.00,1072.18,Elizabeth Rose,Savings
+2021-04-18,Allowance,5.00,1077.18,Elizabeth Rose,Savings
+2021-04-25,Allowance,5.00,1082.18,Elizabeth Rose,Savings
+2021-04-25,Interest (18.56% APR),16.23,1098.41,Elizabeth Rose,Savings
+2021-05-07,Allowance,5.00,1103.41,Elizabeth Rose,Savings
+2021-05-14,Allowance,5.00,1108.41,Elizabeth Rose,Savings
+2021-05-21,Allowance,5.00,1113.41,Elizabeth Rose,Savings
+2021-05-28,Allowance,5.00,1118.41,Elizabeth Rose,Savings
+2021-05-28,Interest (18.56% APR),16.77,1135.18,Elizabeth Rose,Savings
+2021-06-04,Allowance,5.00,1140.18,Elizabeth Rose,Savings
+2021-06-11,Allowance,5.00,1145.18,Elizabeth Rose,Savings
+2021-06-13,Allowance,5.00,1150.18,Elizabeth Rose,Savings
+2021-06-20,Allowance,5.00,1155.18,Elizabeth Rose,Savings
+2021-06-27,Allowance,5.00,1160.18,Elizabeth Rose,Savings
+2021-06-27,Interest (18.56% APR),17.40,1177.58,Elizabeth Rose,Savings
+2021-07-04,Allowance,5.00,1182.58,Elizabeth Rose,Savings
+2021-07-11,Allowance,5.00,1187.58,Elizabeth Rose,Savings
+2021-07-25,Allowance,5.00,1192.58,Elizabeth Rose,Savings
+2021-08-01,Allowance,5.00,1197.58,Elizabeth Rose,Savings
+2021-08-01,Interest (18.56% APR),17.97,1215.55,Elizabeth Rose,Savings
+2021-08-08,Allowance,5.00,1220.55,Elizabeth Rose,Savings
+2021-08-15,Allowance,5.00,1225.55,Elizabeth Rose,Savings
+2021-08-22,Allowance,5.00,1230.55,Elizabeth Rose,Savings
+2021-08-29,Allowance,5.00,1235.55,Elizabeth Rose,Savings
+2021-08-29,Interest (18.56% APR),18.53,1254.08,Elizabeth Rose,Savings
+2021-09-05,Allowance,3.00,1257.08,Elizabeth Rose,Savings
+2021-09-12,Allowance,3.00,1260.08,Elizabeth Rose,Savings
+2021-09-19,Allowance,3.00,1263.08,Elizabeth Rose,Savings
+2021-09-26,Allowance,3.00,1266.08,Elizabeth Rose,Savings
+2021-09-26,Interest (18.56% APR),18.99,1285.07,Elizabeth Rose,Savings
+2021-10-03,Allowance,3.00,1288.07,Elizabeth Rose,Savings
+2021-10-10,Allowance,3.00,1291.07,Elizabeth Rose,Savings
+2021-10-17,Allowance,3.00,1294.07,Elizabeth Rose,Savings
+2021-10-24,Allowance,3.00,1297.07,Elizabeth Rose,Savings
+2021-10-31,Allowance,3.00,1300.07,Elizabeth Rose,Savings
+2021-10-31,Interest (18.56% APR),19.50,1319.57,Elizabeth Rose,Savings
+2021-11-07,Allowance,3.00,1322.57,Elizabeth Rose,Savings
+2021-11-14,Allowance,3.00,1325.57,Elizabeth Rose,Savings
+2021-11-21,Allowance,3.00,1328.57,Elizabeth Rose,Savings
+2021-11-28,Allowance,3.00,1331.57,Elizabeth Rose,Savings
+2021-11-28,Interest (18.56% APR),19.98,1351.55,Elizabeth Rose,Savings
+2021-12-05,Allowance,3.00,1354.55,Elizabeth Rose,Savings
+2021-12-12,Allowance,3.00,1357.55,Elizabeth Rose,Savings
+2021-12-19,Allowance,3.00,1360.55,Elizabeth Rose,Savings
+2021-12-26,Allowance,3.00,1363.55,Elizabeth Rose,Savings
+2021-12-26,Interest (18.56% APR),20.45,1384.00,Elizabeth Rose,Savings
+2022-01-02,Allowance,3.00,1387.00,Elizabeth Rose,Savings
+2022-01-09,Allowance,3.00,1390.00,Elizabeth Rose,Savings
+2022-01-16,Allowance,3.00,1393.00,Elizabeth Rose,Savings
+2022-01-23,Allowance,3.00,1396.00,Elizabeth Rose,Savings
+2022-01-30,Allowance,3.00,1399.00,Elizabeth Rose,Savings
+2022-01-30,Interest (18.56% APR),20.99,1419.99,Elizabeth Rose,Savings
+2022-02-06,Allowance,3.00,1422.99,Elizabeth Rose,Savings
+2022-02-13,Allowance,3.00,1425.99,Elizabeth Rose,Savings
+2022-02-20,Allowance,3.00,1428.99,Elizabeth Rose,Savings
+2022-02-27,Allowance,3.00,1431.99,Elizabeth Rose,Savings
+2022-02-27,Interest (18.56% APR),21.48,1453.47,Elizabeth Rose,Savings
+2022-03-06,Allowance,3.00,1456.47,Elizabeth Rose,Savings
+2022-03-13,Allowance,3.00,1459.47,Elizabeth Rose,Savings
+2022-03-20,Allowance,3.00,1462.47,Elizabeth Rose,Savings
+2022-03-27,Allowance,3.00,1465.47,Elizabeth Rose,Savings
+2022-03-27,Interest (18.56% APR),21.98,1487.45,Elizabeth Rose,Savings
+2022-04-03,Allowance,3.00,1490.45,Elizabeth Rose,Savings
+2022-04-10,Allowance,3.00,1493.45,Elizabeth Rose,Savings
+2022-04-17,Allowance,3.00,1496.45,Elizabeth Rose,Savings
+2022-04-24,Allowance,3.00,1499.45,Elizabeth Rose,Savings
+2022-04-24,Interest (18.56% APR),22.49,1521.94,Elizabeth Rose,Savings
+2022-05-01,Allowance,3.00,1524.94,Elizabeth Rose,Savings
+2022-05-08,Allowance,3.00,1527.94,Elizabeth Rose,Savings
+2022-05-15,Allowance,3.00,1530.94,Elizabeth Rose,Savings
+2022-05-22,Allowance,3.00,1533.94,Elizabeth Rose,Savings
+2022-05-29,Allowance,3.00,1536.94,Elizabeth Rose,Savings
+2022-05-29,Interest (18.56% APR),23.05,1559.99,Elizabeth Rose,Savings
+2022-06-05,Allowance,3.00,1562.99,Elizabeth Rose,Savings
+2022-06-12,Allowance,3.00,1565.99,Elizabeth Rose,Savings
+2022-06-19,Allowance,3.00,1568.99,Elizabeth Rose,Savings
+2022-06-26,Allowance,3.00,1571.99,Elizabeth Rose,Savings
+2022-06-26,Interest (18.56% APR),23.58,1595.57,Elizabeth Rose,Savings
+2022-07-03,Allowance,3.00,1598.57,Elizabeth Rose,Savings
+2022-07-10,Allowance,3.00,1601.57,Elizabeth Rose,Savings
+2022-07-17,Allowance,3.00,1604.57,Elizabeth Rose,Savings
+2022-07-24,Allowance,3.00,1607.57,Elizabeth Rose,Savings
+2022-07-31,Allowance,3.00,1610.57,Elizabeth Rose,Savings
+2022-07-31,Interest (18.56% APR),24.16,1634.73,Elizabeth Rose,Savings
+2022-08-07,Allowance,3.00,1637.73,Elizabeth Rose,Savings
+2022-08-14,Allowance,3.00,1640.73,Elizabeth Rose,Savings
+2022-08-21,Allowance,3.00,1643.73,Elizabeth Rose,Savings
+2022-08-28,Allowance,3.00,1646.73,Elizabeth Rose,Savings
+2022-08-28,Interest (18.56% APR),24.70,1671.43,Elizabeth Rose,Savings
+2022-09-04,Allowance,3.50,1674.93,Elizabeth Rose,Savings
+2022-09-11,Allowance,3.50,1678.43,Elizabeth Rose,Savings
+2022-09-18,Allowance,3.50,1681.93,Elizabeth Rose,Savings
+2022-09-25,Allowance,3.50,1685.43,Elizabeth Rose,Savings
+2022-09-25,Interest (18.56% APR),25.28,1710.71,Elizabeth Rose,Savings
+2022-10-02,Allowance,3.50,1714.21,Elizabeth Rose,Savings
+2022-10-09,Allowance,3.50,1717.71,Elizabeth Rose,Savings
+2022-10-16,Allowance,3.50,1721.21,Elizabeth Rose,Savings
+2022-10-23,Allowance,3.50,1724.71,Elizabeth Rose,Savings
+2022-10-30,Allowance,3.50,1728.21,Elizabeth Rose,Savings
+2022-10-30,Interest (18.56% APR),25.93,1754.14,Elizabeth Rose,Savings
+2022-11-06,Allowance,3.50,1757.64,Elizabeth Rose,Savings
+2022-11-13,Allowance,3.50,1761.14,Elizabeth Rose,Savings
+2022-11-20,Allowance,3.50,1764.64,Elizabeth Rose,Savings
+2022-11-27,Allowance,3.50,1768.14,Elizabeth Rose,Savings
+2022-11-27,Interest (18.56% APR),26.52,1794.66,Elizabeth Rose,Savings
+2022-12-04,Allowance,3.50,1798.16,Elizabeth Rose,Savings
+2022-12-11,Allowance,3.50,1801.66,Elizabeth Rose,Savings
+2022-12-18,Allowance,3.50,1805.16,Elizabeth Rose,Savings
+2022-12-25,Allowance,3.50,1808.66,Elizabeth Rose,Savings
+2022-12-25,Interest (18.56% APR),27.13,1835.79,Elizabeth Rose,Savings
+2023-01-01,Allowance,3.50,1839.29,Elizabeth Rose,Savings
+2023-01-08,Allowance,3.50,1842.79,Elizabeth Rose,Savings
+2023-01-15,Allowance,3.50,1846.29,Elizabeth Rose,Savings
+2023-01-22,Allowance,3.50,1849.79,Elizabeth Rose,Savings
+2023-01-29,Allowance,3.50,1853.29,Elizabeth Rose,Savings
+2023-01-29,Interest (18.56% APR),27.80,1881.09,Elizabeth Rose,Savings
+2023-02-05,Allowance,3.50,1884.59,Elizabeth Rose,Savings
+2023-02-12,Allowance,3.50,1888.09,Elizabeth Rose,Savings
+2023-02-19,Allowance,3.50,1891.59,Elizabeth Rose,Savings
+2023-02-26,Allowance,3.50,1895.09,Elizabeth Rose,Savings
+2023-02-26,Interest (18.56% APR),28.43,1923.52,Elizabeth Rose,Savings
+2023-03-05,Allowance,3.50,1927.02,Elizabeth Rose,Savings
+2023-03-12,Allowance,3.50,1930.52,Elizabeth Rose,Savings
+2023-03-19,Allowance,3.50,1934.02,Elizabeth Rose,Savings
+2023-03-26,Allowance,3.50,1937.52,Elizabeth Rose,Savings
+2023-03-26,Interest (18.56% APR),29.06,1966.58,Elizabeth Rose,Savings
+2023-04-02,Allowance,3.50,1970.08,Elizabeth Rose,Savings
+2023-04-09,Allowance,3.50,1973.58,Elizabeth Rose,Savings
+2023-04-16,Allowance,3.50,1977.08,Elizabeth Rose,Savings
+2023-04-23,Allowance,3.50,1980.58,Elizabeth Rose,Savings
+2023-04-30,Allowance,3.50,1984.08,Elizabeth Rose,Savings
+2023-04-30,Interest (12.68% APR),29.76,2013.84,Elizabeth Rose,Savings
+2023-05-07,Allowance,3.50,2017.34,Elizabeth Rose,Savings
+2023-05-14,Allowance,3.50,2020.84,Elizabeth Rose,Savings
+2023-05-21,Allowance,3.50,2024.34,Elizabeth Rose,Savings
+2023-05-28,Allowance,3.50,2027.84,Elizabeth Rose,Savings
+2023-05-28,Interest (12.68% APR),20.28,2048.12,Elizabeth Rose,Savings
+2023-06-04,Allowance,3.50,2051.62,Elizabeth Rose,Savings
+2023-06-11,Allowance,3.50,2055.12,Elizabeth Rose,Savings
+2023-06-18,Allowance,3.50,2058.62,Elizabeth Rose,Savings
+2023-06-25,Allowance,3.50,2062.12,Elizabeth Rose,Savings
+2023-06-25,Interest (12.68% APR),20.62,2082.74,Elizabeth Rose,Savings
+2023-07-02,Allowance,3.50,2086.24,Elizabeth Rose,Savings
+2023-07-09,Allowance,3.50,2089.74,Elizabeth Rose,Savings
+2023-07-16,Allowance,3.50,2093.24,Elizabeth Rose,Savings
+2023-07-23,Allowance,3.50,2096.74,Elizabeth Rose,Savings
+2023-07-30,Allowance,3.50,2100.24,Elizabeth Rose,Savings
+2023-07-30,Interest (12.68% APR),21.00,2121.24,Elizabeth Rose,Savings
+2023-08-06,Allowance,3.50,2124.74,Elizabeth Rose,Savings
+2023-08-13,Allowance,3.50,2128.24,Elizabeth Rose,Savings
+2023-08-20,Allowance,3.50,2131.74,Elizabeth Rose,Savings
+2023-08-27,Allowance,3.50,2135.24,Elizabeth Rose,Savings
+2023-08-27,Interest (12.68% APR),21.35,2156.59,Elizabeth Rose,Savings
+2023-09-03,Allowance,4.00,2160.59,Elizabeth Rose,Savings
+2023-09-10,Allowance,4.00,2164.59,Elizabeth Rose,Savings
+2023-09-17,Allowance,4.00,2168.59,Elizabeth Rose,Savings
+2023-09-24,Allowance,4.00,2172.59,Elizabeth Rose,Savings
+2023-09-24,Interest (12.68% APR),21.73,2194.32,Elizabeth Rose,Savings
+2023-10-01,Allowance,4.00,2198.32,Elizabeth Rose,Savings
+2023-10-08,Allowance,4.00,2202.32,Elizabeth Rose,Savings
+2023-10-15,Allowance,4.00,2206.32,Elizabeth Rose,Savings
+2023-10-22,Allowance,4.00,2210.32,Elizabeth Rose,Savings
+2023-10-29,Allowance,4.00,2214.32,Elizabeth Rose,Savings
+2023-10-29,Interest (12.68% APR),22.14,2236.46,Elizabeth Rose,Savings
+2023-11-05,Allowance,4.00,2240.46,Elizabeth Rose,Savings
+2023-11-12,Allowance,4.00,2244.46,Elizabeth Rose,Savings
+2023-11-19,Allowance,4.00,2248.46,Elizabeth Rose,Savings
+2023-11-26,Allowance,4.00,2252.46,Elizabeth Rose,Savings
+2023-11-26,Interest (12.68% APR),22.53,2274.99,Elizabeth Rose,Savings
+2023-12-03,Allowance,4.00,2278.99,Elizabeth Rose,Savings
+2023-12-10,Allowance,4.00,2282.99,Elizabeth Rose,Savings
+2023-12-17,Allowance,4.00,2286.99,Elizabeth Rose,Savings
+2023-12-24,Allowance,4.00,2290.99,Elizabeth Rose,Savings
+2023-12-24,Interest (12.68% APR),22.91,2313.90,Elizabeth Rose,Savings
+2023-12-31,Allowance,4.00,2317.90,Elizabeth Rose,Savings
+2024-01-07,Allowance,4.00,2321.90,Elizabeth Rose,Savings
+2024-01-14,Allowance,4.00,2325.90,Elizabeth Rose,Savings
+2024-01-21,Allowance,4.00,2329.90,Elizabeth Rose,Savings
+2024-01-28,Allowance,4.00,2333.90,Elizabeth Rose,Savings
+2024-01-28,Interest (12.68% APR),23.34,2357.24,Elizabeth Rose,Savings
+2024-02-04,Allowance,4.00,2361.24,Elizabeth Rose,Savings
+2024-02-11,Allowance,4.00,2365.24,Elizabeth Rose,Savings
+2024-02-18,Allowance,4.00,2369.24,Elizabeth Rose,Savings
+2024-02-25,Allowance,4.00,2373.24,Elizabeth Rose,Savings
+2024-02-25,Interest (12.68% APR),23.73,2396.97,Elizabeth Rose,Savings
+2024-03-03,Allowance,4.00,2400.97,Elizabeth Rose,Savings
+2024-03-10,Allowance,4.00,2404.97,Elizabeth Rose,Savings
+2024-03-17,Allowance,4.00,2408.97,Elizabeth Rose,Savings
+2024-03-24,Allowance,4.00,2412.97,Elizabeth Rose,Savings
+2024-03-24,Interest (12.68% APR),24.13,2437.10,Elizabeth Rose,Savings
+2024-03-31,Allowance,4.00,2441.10,Elizabeth Rose,Savings
+2024-04-07,Allowance,4.00,2445.10,Elizabeth Rose,Savings
+2024-04-14,Allowance,4.00,2449.10,Elizabeth Rose,Savings
+2024-04-21,Allowance,4.00,2453.10,Elizabeth Rose,Savings
+2024-04-28,Allowance,4.00,2457.10,Elizabeth Rose,Savings
+2024-04-28,Interest (12.68% APR),24.57,2481.67,Elizabeth Rose,Savings
+2024-05-05,Allowance,4.00,2485.67,Elizabeth Rose,Savings
+2024-05-12,Allowance,4.00,2489.67,Elizabeth Rose,Savings
+2024-05-19,Allowance,4.00,2493.67,Elizabeth Rose,Savings
+2024-05-26,Allowance,4.00,2497.67,Elizabeth Rose,Savings
+2024-05-26,Interest (12.68% APR),24.98,2522.65,Elizabeth Rose,Savings
+2024-05-26,Audit (reconciliation after data loss),0.08,2522.73,Elizabeth Rose,Savings
+2024-06-02,Allowance,4.00,2526.73,Elizabeth Rose,Savings
+2024-06-09,Allowance,4.00,2530.73,Elizabeth Rose,Savings
+2024-06-16,Allowance,4.00,2534.73,Elizabeth Rose,Savings
+2024-06-23,Allowance,4.00,2538.73,Elizabeth Rose,Savings
+2024-06-23,Interest (12.68% APR),25.39,2564.12,Elizabeth Rose,Savings
+2024-06-30,Allowance,4.00,2568.12,Elizabeth Rose,Savings
+2024-07-07,Allowance,4.00,2572.12,Elizabeth Rose,Savings
+2024-07-14,Allowance,4.00,2576.12,Elizabeth Rose,Savings
+2024-07-21,Allowance,4.00,2580.12,Elizabeth Rose,Savings
+2024-07-28,Allowance,4.00,2584.12,Elizabeth Rose,Savings
+2024-07-28,Interest (12.68% APR),25.84,2609.96,Elizabeth Rose,Savings
+2024-08-04,Allowance,4.00,2613.96,Elizabeth Rose,Savings
+2024-08-11,Allowance,4.00,2617.96,Elizabeth Rose,Savings
+2024-08-18,Allowance,4.00,2621.96,Elizabeth Rose,Savings
+2024-08-25,Allowance,4.00,2625.96,Elizabeth Rose,Savings
+2024-08-25,Interest (12.68% APR),26.26,2652.22,Elizabeth Rose,Savings
+2024-09-01,Allowance,4.50,2656.72,Elizabeth Rose,Savings
+2024-09-08,Allowance,4.50,2661.22,Elizabeth Rose,Savings
+2024-09-15,Allowance,4.50,2665.72,Elizabeth Rose,Savings
+2024-09-22,Allowance,4.50,2670.22,Elizabeth Rose,Savings
+2024-09-29,Allowance,4.50,2674.72,Elizabeth Rose,Savings
+2024-09-29,Interest (12.68% APR),26.75,2701.47,Elizabeth Rose,Savings
+2024-10-06,Allowance,4.50,2705.97,Elizabeth Rose,Savings
+2024-10-13,Allowance,4.50,2710.47,Elizabeth Rose,Savings
+2024-10-20,Allowance,4.50,2714.97,Elizabeth Rose,Savings
+2024-10-27,Allowance,4.50,2719.47,Elizabeth Rose,Savings
+2024-10-27,Interest (12.68% APR),27.19,2746.66,Elizabeth Rose,Savings
+2024-11-03,Allowance,4.50,2751.16,Elizabeth Rose,Savings
+2024-11-10,Allowance,4.50,2755.66,Elizabeth Rose,Savings
+2024-11-17,Allowance,4.50,2760.16,Elizabeth Rose,Savings
+2024-11-24,Allowance,4.50,2764.66,Elizabeth Rose,Savings
+2024-11-24,Interest (12.68% APR),27.65,2792.31,Elizabeth Rose,Savings
+2024-12-01,Allowance,4.50,2796.81,Elizabeth Rose,Savings
+2024-12-08,Allowance,4.50,2801.31,Elizabeth Rose,Savings
+2024-12-15,Allowance,4.50,2805.81,Elizabeth Rose,Savings
+2024-12-22,Allowance,4.50,2810.31,Elizabeth Rose,Savings
+2024-12-29,Allowance,4.50,2814.81,Elizabeth Rose,Savings
+2024-12-29,Interest (12.68% APR),28.14,2842.95,Elizabeth Rose,Savings
+2025-01-05,Allowance,4.50,2847.45,Elizabeth Rose,Savings
+2025-01-12,Allowance,4.50,2851.95,Elizabeth Rose,Savings
+2025-01-19,Allowance,4.50,2856.45,Elizabeth Rose,Savings
+2025-01-26,Allowance,4.50,2860.95,Elizabeth Rose,Savings
+2025-01-26,Interest (12.68% APR),28.61,2889.56,Elizabeth Rose,Savings
+2025-02-02,Allowance,4.50,2894.06,Elizabeth Rose,Savings
+2025-02-09,Allowance,4.50,2898.56,Elizabeth Rose,Savings
+2025-02-16,Allowance,4.50,2903.06,Elizabeth Rose,Savings
+2025-02-23,Allowance,4.50,2907.56,Elizabeth Rose,Savings
+2025-02-23,Interest (12.68% APR),29.08,2936.64,Elizabeth Rose,Savings
+2025-03-02,Allowance,4.50,2941.14,Elizabeth Rose,Savings
+2025-03-09,Allowance,4.50,2945.64,Elizabeth Rose,Savings
+2025-03-16,Allowance,4.50,2950.14,Elizabeth Rose,Savings
+2025-03-23,Allowance,4.50,2954.64,Elizabeth Rose,Savings
+2025-03-30,Allowance,4.50,2959.14,Elizabeth Rose,Savings
+2025-03-30,Interest (12.68% APR),29.59,2988.73,Elizabeth Rose,Savings
+2025-04-06,Allowance,4.50,2993.23,Elizabeth Rose,Savings
+2025-04-13,Allowance,4.50,2997.73,Elizabeth Rose,Savings
+2025-04-20,Allowance,4.50,3002.23,Elizabeth Rose,Savings
+2025-04-27,Allowance,4.50,3006.73,Elizabeth Rose,Savings
+2025-04-27,Interest (6.17% APR),15.03,3021.76,Elizabeth Rose,Savings
+2025-05-04,Allowance,4.50,3026.26,Elizabeth Rose,Savings
+2025-05-11,Allowance,4.50,3030.76,Elizabeth Rose,Savings
+2025-05-18,Allowance,4.50,3035.26,Elizabeth Rose,Savings
+2025-05-25,Allowance,4.50,3039.76,Elizabeth Rose,Savings
+2025-05-25,Interest (6.17% APR),15.20,3054.96,Elizabeth Rose,Savings
+2025-06-01,Allowance,4.50,3059.46,Elizabeth Rose,Savings
+2025-06-08,Allowance,4.50,3063.96,Elizabeth Rose,Savings
+2025-06-15,Allowance,4.50,3068.46,Elizabeth Rose,Savings
+2025-06-22,Allowance,4.50,3072.96,Elizabeth Rose,Savings
+2025-06-29,Allowance,4.50,3077.46,Elizabeth Rose,Savings
+2025-06-29,Interest (6.17% APR),15.39,3092.85,Elizabeth Rose,Savings
+2025-07-06,Allowance,4.50,3097.35,Elizabeth Rose,Savings
+2025-07-13,Allowance,4.50,3101.85,Elizabeth Rose,Savings
+2025-07-20,Allowance,4.50,3106.35,Elizabeth Rose,Savings
+2025-07-27,Allowance,4.50,3110.85,Elizabeth Rose,Savings
+2025-07-27,Interest (6.17% APR),15.56,3126.41,Elizabeth Rose,Savings
+2025-08-03,Allowance,4.50,3130.91,Elizabeth Rose,Savings
+2025-08-10,Allowance,4.50,3135.41,Elizabeth Rose,Savings
+2025-08-17,Allowance,4.50,3139.91,Elizabeth Rose,Savings
+2025-08-24,Allowance,4.50,3144.41,Elizabeth Rose,Savings
+2025-08-31,Allowance,4.50,3148.91,Elizabeth Rose,Savings
+2025-08-31,Interest (6.17% APR),15.74,3164.65,Elizabeth Rose,Savings
+2025-09-07,Allowance,5.00,3169.65,Elizabeth Rose,Savings
+2025-09-14,Allowance,5.00,3174.65,Elizabeth Rose,Savings
+2025-09-21,Allowance,5.00,3179.65,Elizabeth Rose,Savings
+2025-09-28,Allowance,5.00,3184.65,Elizabeth Rose,Savings
+2025-09-28,Interest (6.17% APR),15.92,3200.57,Elizabeth Rose,Savings
+2025-10-05,Allowance,5.00,3205.57,Elizabeth Rose,Savings
+2025-10-12,Allowance,5.00,3210.57,Elizabeth Rose,Savings
+2025-10-19,Allowance,5.00,3215.57,Elizabeth Rose,Savings
+2025-10-26,Allowance,5.00,3220.57,Elizabeth Rose,Savings
+2025-10-26,Interest (6.17% APR),16.11,3236.68,Elizabeth Rose,Savings
+2025-11-02,Allowance,5.00,3241.68,Elizabeth Rose,Savings
+2025-11-09,Allowance,5.00,3246.68,Elizabeth Rose,Savings
+2025-11-16,Allowance,5.00,3251.68,Elizabeth Rose,Savings
+2025-11-23,Allowance,5.00,3256.68,Elizabeth Rose,Savings
+2025-11-30,Allowance,5.00,3261.68,Elizabeth Rose,Savings
+2025-11-30,Interest (6.17% APR),16.30,3277.98,Elizabeth Rose,Savings
+2025-12-07,Allowance,5.00,3282.98,Elizabeth Rose,Savings
+2025-12-14,Allowance,5.00,3287.98,Elizabeth Rose,Savings
+2025-12-21,Allowance,5.00,3292.98,Elizabeth Rose,Savings
+2025-12-28,Allowance,5.00,3297.98,Elizabeth Rose,Savings
+2025-12-28,Interest (6.17% APR),16.49,3314.47,Elizabeth Rose,Savings
+2026-01-04,Allowance,5.00,3319.47,Elizabeth Rose,Savings
+2026-01-11,Allowance,5.00,3324.47,Elizabeth Rose,Savings
+2026-01-18,Allowance,5.00,3329.47,Elizabeth Rose,Savings
+2026-01-25,Allowance,5.00,3334.47,Elizabeth Rose,Savings
+2026-01-25,Interest (6.17% APR),16.68,3351.15,Elizabeth Rose,Savings
+2026-02-01,Allowance,5.00,3356.15,Elizabeth Rose,Savings
+2026-02-08,Allowance,5.00,3361.15,Elizabeth Rose,Savings
+2026-02-15,Allowance,5.00,3366.15,Elizabeth Rose,Savings
+2026-02-22,Allowance,5.00,3371.15,Elizabeth Rose,Savings
+2026-02-22,Interest (6.17% APR),16.85,3388.00,Elizabeth Rose,Savings
+2026-03-01,Allowance,5.00,3393.00,Elizabeth Rose,Savings
+2026-03-08,Allowance,5.00,3398.00,Elizabeth Rose,Savings
+2026-03-15,Allowance,5.00,3403.00,Elizabeth Rose,Savings
+2026-03-22,Allowance,5.00,3408.00,Elizabeth Rose,Savings
+2026-03-29,Allowance,5.00,3413.00,Elizabeth Rose,Savings
+2026-03-29,Interest (6.17% APR),17.07,3430.07,Elizabeth Rose,Savings
+2026-04-05,Allowance,5.00,3435.07,Elizabeth Rose,Savings
+2026-04-12,Allowance,5.00,3440.07,Elizabeth Rose,Savings
+2026-04-19,Allowance,5.00,3445.07,Elizabeth Rose,Savings
+2026-04-26,Allowance,5.00,3450.07,Elizabeth Rose,Savings
+2026-04-26,Interest (6.17% APR),17.25,3467.32,Elizabeth Rose,Savings
+2026-05-03,Allowance,5.00,3472.32,Elizabeth Rose,Savings
+2026-05-10,Allowance,5.00,3477.32,Elizabeth Rose,Savings
+2026-05-17,Allowance,5.00,3482.32,Elizabeth Rose,Savings
+2026-05-24,Allowance,5.00,3487.32,Elizabeth Rose,Savings
+2026-05-31,Allowance,5.00,3492.32,Elizabeth Rose,Savings
+2026-05-31,Interest (6.17% APR),17.46,3509.78,Elizabeth Rose,Savings
+2026-06-07,Allowance,5.00,3514.78,Elizabeth Rose,Savings
+2026-06-14,Allowance,5.00,3519.78,Elizabeth Rose,Savings
+2026-06-21,Allowance,5.00,3524.78,Elizabeth Rose,Savings
+2026-06-28,Allowance,5.00,3529.78,Elizabeth Rose,Savings
+2026-06-28,Interest (6.17% APR),17.65,3547.43,Elizabeth Rose,Savings
+2026-07-05,Allowance,5.00,3552.43,Elizabeth Rose,Savings
+2026-07-12,Allowance,5.00,3557.43,Elizabeth Rose,Savings
+2026-07-19,Allowance,5.00,3562.43,Elizabeth Rose,Savings
+2026-07-26,Allowance,5.00,3567.43,Elizabeth Rose,Savings
+2026-07-26,Interest (6.17% APR),17.84,3585.27,Elizabeth Rose,Savings
+2026-08-02,Allowance,5.00,3590.27,Elizabeth Rose,Savings
+2026-08-09,Allowance,5.00,3595.27,Elizabeth Rose,Savings
+2026-08-16,Allowance,5.00,3600.27,Elizabeth Rose,Savings
+2026-08-23,Allowance,5.00,3605.27,Elizabeth Rose,Savings
+2026-08-30,Allowance,5.50,3610.77,Elizabeth Rose,Savings
+2026-08-30,Interest (6.17% APR),18.05,3628.82,Elizabeth Rose,Savings
+2026-09-06,Allowance,5.50,3634.32,Elizabeth Rose,Savings
+2026-09-13,Allowance,5.50,3639.82,Elizabeth Rose,Savings
+2026-09-20,Allowance,5.50,3645.32,Elizabeth Rose,Savings
+2026-09-27,Allowance,5.50,3650.82,Elizabeth Rose,Savings
+2026-09-27,Interest (6.17% APR),18.25,3669.07,Elizabeth Rose,Savings

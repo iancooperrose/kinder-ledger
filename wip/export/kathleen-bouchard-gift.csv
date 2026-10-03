@@ -1,0 +1,24 @@
+date,description,amount,balance,owner,type
+2021-04-04,Gift (Bouchard),10.00,10.00,Kathleen Bouchard,Gift
+2021-04-22,Expense (Ducks in the Window),-10.00,0.00,Kathleen Bouchard,Gift
+2024-10-19,Gift (Driscoll),100.00,100.00,Kathleen Bouchard,Gift
+2024-10-26,Extra (from Gift),-100.00,0.00,Kathleen Bouchard,Gift
+2024-12-24,Gift (Driscoll),100.00,100.00,Kathleen Bouchard,Gift
+2024-12-30,Expense (Robux),-14.98,85.02,Kathleen Bouchard,Gift
+2025-02-18,Gift (Slippers),-34.00,51.02,Kathleen Bouchard,Gift
+2025-02-18,Gift (Kinetic Sand),-14.99,36.03,Kathleen Bouchard,Gift
+2025-02-19,"Gift (Arm & Leg Warmers, Candy, Slime)",-26.00,10.03,Kathleen Bouchard,Gift
+2025-04-03,Transfer to cover withdraw,-2.11,7.92,Kathleen Bouchard,Gift
+2025-07-27,Extra (from gift),-7.92,0.00,Kathleen Bouchard,Gift
+2025-10-09,Gift (Driscoll),100.00,100.00,Kathleen Bouchard,Gift
+2025-10-10,Gift (Robux),-30.00,70.00,Kathleen Bouchard,Gift
+2025-10-17,Gift (Cash),-20.00,50.00,Kathleen Bouchard,Gift
+2025-11-02,Gift (Bouchards Halloween),10.00,60.00,Kathleen Bouchard,Gift
+2025-11-02,Expense (Amazon Outfits),-60.00,0.00,Kathleen Bouchard,Gift
+2025-12-25,Gift (Bouchard's Christmas),50.00,50.00,Kathleen Bouchard,Gift
+2025-12-25,Gift (Driscoll's Christmas),100.00,150.00,Kathleen Bouchard,Gift
+2025-12-25,Gift (Grandfather's Christmas),150.00,300.00,Kathleen Bouchard,Gift
+2026-01-04,Gift (Robux),-42.48,257.52,Kathleen Bouchard,Gift
+2026-01-12,Gift (Graphfather Night Out),-130.15,127.37,Kathleen Bouchard,Gift
+2026-01-25,Gift (Cosmetics),-126.52,0.85,Kathleen Bouchard,Gift
+2026-02-02,Expense (Robux),-0.43,0.42,Kathleen Bouchard,Gift

@@ -1,0 +1,465 @@
+date,description,amount,balance,owner,type
+2018-09-15,Gift (Bouchard),50.00,50.00,Kathleen Bouchard,Spending
+2018-12-01,Expense (Dollar Store),-10.00,40.00,Kathleen Bouchard,Spending
+2019-05-04,Gift (Bouchard Easter),5.00,45.00,Kathleen Bouchard,Spending
+2019-10-13,Allowance,3.00,48.00,Kathleen Bouchard,Spending
+2019-10-20,Allowance,3.00,51.00,Kathleen Bouchard,Spending
+2019-10-27,Allowance,3.00,54.00,Kathleen Bouchard,Spending
+2019-11-03,Allowance,3.00,57.00,Kathleen Bouchard,Spending
+2019-11-10,Allowance,3.00,60.00,Kathleen Bouchard,Spending
+2019-11-16,Expense (Elsa Gloves),-35.00,25.00,Kathleen Bouchard,Spending
+2019-11-17,Allowance,3.00,28.00,Kathleen Bouchard,Spending
+2019-11-24,Allowance,3.00,31.00,Kathleen Bouchard,Spending
+2019-11-28,Gift (Bouchard Thanksgiving),5.00,36.00,Kathleen Bouchard,Spending
+2019-12-01,Allowance,3.00,39.00,Kathleen Bouchard,Spending
+2019-12-08,Allowance,3.00,42.00,Kathleen Bouchard,Spending
+2019-12-14,Gift (Grandma Chores),5.00,47.00,Kathleen Bouchard,Spending
+2019-12-15,Allowance,3.00,50.00,Kathleen Bouchard,Spending
+2019-12-22,Allowance,3.00,53.00,Kathleen Bouchard,Spending
+2019-12-29,Allowance,3.00,56.00,Kathleen Bouchard,Spending
+2019-12-29,Gift (Grandma),1.00,57.00,Kathleen Bouchard,Spending
+2020-01-05,Allowance,3.00,60.00,Kathleen Bouchard,Spending
+2020-01-12,Allowance,3.00,63.00,Kathleen Bouchard,Spending
+2020-01-19,Allowance,3.00,66.00,Kathleen Bouchard,Spending
+2020-01-19,Expense (Arisia),-7.97,58.03,Kathleen Bouchard,Spending
+2020-01-26,Allowance,3.00,61.03,Kathleen Bouchard,Spending
+2020-02-02,Allowance,3.00,64.03,Kathleen Bouchard,Spending
+2020-02-09,Allowance,3.00,67.03,Kathleen Bouchard,Spending
+2020-02-15,Gift (Bouchard Saint Patrick's Day),5.00,72.03,Kathleen Bouchard,Spending
+2020-02-16,Allowance,3.00,75.03,Kathleen Bouchard,Spending
+2020-02-23,Allowance,3.00,78.03,Kathleen Bouchard,Spending
+2020-03-01,Allowance,3.00,81.03,Kathleen Bouchard,Spending
+2020-03-08,Allowance,3.00,84.03,Kathleen Bouchard,Spending
+2020-03-15,Allowance,3.00,87.03,Kathleen Bouchard,Spending
+2020-03-22,Allowance,3.00,90.03,Kathleen Bouchard,Spending
+2020-03-29,Allowance,3.00,93.03,Kathleen Bouchard,Spending
+2020-04-05,Allowance,3.00,96.03,Kathleen Bouchard,Spending
+2020-04-12,Allowance,3.00,99.03,Kathleen Bouchard,Spending
+2020-04-19,Allowance,3.00,102.03,Kathleen Bouchard,Spending
+2020-04-26,Allowance,3.00,105.03,Kathleen Bouchard,Spending
+2020-05-03,Allowance,3.00,108.03,Kathleen Bouchard,Spending
+2020-05-10,Allowance,3.00,111.03,Kathleen Bouchard,Spending
+2020-05-17,Allowance,3.00,114.03,Kathleen Bouchard,Spending
+2020-05-24,Allowance,3.00,117.03,Kathleen Bouchard,Spending
+2020-05-31,Allowance,3.00,120.03,Kathleen Bouchard,Spending
+2020-05-31,Gift (Bouchard Easter),2.50,122.53,Kathleen Bouchard,Spending
+2020-05-31,Task (Yard Work),2.50,125.03,Kathleen Bouchard,Spending
+2020-06-07,Allowance,3.00,128.03,Kathleen Bouchard,Spending
+2020-06-14,Allowance,3.00,131.03,Kathleen Bouchard,Spending
+2020-06-14,Goal (Walked 6 miles),5.00,136.03,Kathleen Bouchard,Spending
+2020-06-21,Allowance,3.00,139.03,Kathleen Bouchard,Spending
+2020-06-28,Allowance,3.00,142.03,Kathleen Bouchard,Spending
+2020-06-28,Goal (Walked 9 miles),9.00,151.03,Kathleen Bouchard,Spending
+2020-07-01,Expense (Nerf Gun),-25.88,125.15,Kathleen Bouchard,Spending
+2020-07-05,Allowance,3.00,128.15,Kathleen Bouchard,Spending
+2020-07-12,Allowance,3.00,131.15,Kathleen Bouchard,Spending
+2020-07-19,Allowance,3.00,134.15,Kathleen Bouchard,Spending
+2020-07-24,Expense (L.L. Bean),-28.00,106.15,Kathleen Bouchard,Spending
+2020-07-24,Expense (Toy),-26.90,79.25,Kathleen Bouchard,Spending
+2020-07-26,Allowance,3.00,82.25,Kathleen Bouchard,Spending
+2020-08-02,Allowance,3.00,85.25,Kathleen Bouchard,Spending
+2020-08-09,Allowance,3.00,88.25,Kathleen Bouchard,Spending
+2020-08-09,Expense (Toy),-10.60,77.65,Kathleen Bouchard,Spending
+2020-08-16,Allowance,3.00,80.65,Kathleen Bouchard,Spending
+2020-08-23,Allowance,3.00,83.65,Kathleen Bouchard,Spending
+2020-08-30,Allowance,3.00,86.65,Kathleen Bouchard,Spending
+2020-09-06,Allowance,3.00,89.65,Kathleen Bouchard,Spending
+2020-09-06,Expense (Light Sabre),-6.00,83.65,Kathleen Bouchard,Spending
+2020-09-13,Allowance,3.00,86.65,Kathleen Bouchard,Spending
+2020-09-20,Allowance,3.00,89.65,Kathleen Bouchard,Spending
+2020-09-27,Allowance,3.00,92.65,Kathleen Bouchard,Spending
+2020-10-03,Expense (Toy),-1.70,90.95,Kathleen Bouchard,Spending
+2020-10-04,Allowance,3.00,93.95,Kathleen Bouchard,Spending
+2020-10-04,Goal (Walked 9 miles),9.00,102.95,Kathleen Bouchard,Spending
+2020-10-11,Allowance,3.50,106.45,Kathleen Bouchard,Spending
+2020-10-11,Expense (Barbie Clothes),-16.99,89.46,Kathleen Bouchard,Spending
+2020-10-18,Allowance,3.50,92.96,Kathleen Bouchard,Spending
+2020-10-25,Allowance,3.50,96.46,Kathleen Bouchard,Spending
+2020-11-01,Allowance,3.50,99.96,Kathleen Bouchard,Spending
+2020-11-08,Allowance,3.50,103.46,Kathleen Bouchard,Spending
+2020-11-08,Extra (Found),1.48,104.94,Kathleen Bouchard,Spending
+2020-11-15,Allowance,3.50,108.44,Kathleen Bouchard,Spending
+2020-11-15,Goal (Walked 10 miles),10.00,118.44,Kathleen Bouchard,Spending
+2020-11-22,Allowance,3.50,121.94,Kathleen Bouchard,Spending
+2020-11-29,Allowance,3.50,125.44,Kathleen Bouchard,Spending
+2020-11-29,Goal (Walked 8 miles),8.00,133.44,Kathleen Bouchard,Spending
+2020-11-29,Extra (Tooth Fairy),5.00,138.44,Kathleen Bouchard,Spending
+2020-12-06,Allowance,3.50,141.94,Kathleen Bouchard,Spending
+2020-12-06,Gift (Bouchard Thanksgiving),5.00,146.94,Kathleen Bouchard,Spending
+2020-12-06,Goal (Walked 7 miles),7.00,153.94,Kathleen Bouchard,Spending
+2020-12-13,Allowance,3.50,157.44,Kathleen Bouchard,Spending
+2020-12-13,Gift (Bouchard Christmas),5.00,162.44,Kathleen Bouchard,Spending
+2020-12-20,Allowance,3.50,165.94,Kathleen Bouchard,Spending
+2020-12-27,Allowance,3.50,169.44,Kathleen Bouchard,Spending
+2020-12-27,Goal (Walked 8 miles),8.00,177.44,Kathleen Bouchard,Spending
+2021-01-03,Allowance,3.50,180.94,Kathleen Bouchard,Spending
+2021-01-10,Allowance,3.50,184.44,Kathleen Bouchard,Spending
+2021-01-17,Allowance,3.50,187.94,Kathleen Bouchard,Spending
+2021-01-24,Allowance,3.50,191.44,Kathleen Bouchard,Spending
+2021-01-31,Allowance,3.50,194.94,Kathleen Bouchard,Spending
+2021-01-31,Gift (Bouchard Valintine),5.00,199.94,Kathleen Bouchard,Spending
+2021-02-07,Allowance,3.50,203.44,Kathleen Bouchard,Spending
+2021-02-14,Allowance,3.50,206.94,Kathleen Bouchard,Spending
+2021-02-21,Allowance,3.50,210.44,Kathleen Bouchard,Spending
+2021-03-05,Allowance,3.50,213.94,Kathleen Bouchard,Spending
+2021-02-28,Expense (Goodwill),-5.32,208.62,Kathleen Bouchard,Spending
+2021-03-04,Gift (Grandfather Coop Christmas),50.00,258.62,Kathleen Bouchard,Spending
+2021-03-04,Expense (Hydroflask),-58.98,199.64,Kathleen Bouchard,Spending
+2021-03-07,Allowance,3.50,203.14,Kathleen Bouchard,Spending
+2021-03-14,Allowance,3.50,206.64,Kathleen Bouchard,Spending
+2021-03-14,Extra (Tooth Fairy),5.00,211.64,Kathleen Bouchard,Spending
+2021-03-14,Bonus (Report Card),5.00,216.64,Kathleen Bouchard,Spending
+2021-03-21,Allowance,3.50,220.14,Kathleen Bouchard,Spending
+2021-03-21,Gift (Bouchard St. Patrick's day),5.00,225.14,Kathleen Bouchard,Spending
+2021-03-21,Extra (Tooth Fairy),5.00,230.14,Kathleen Bouchard,Spending
+2021-03-21,Extra (Found a quarter),0.25,230.39,Kathleen Bouchard,Spending
+2021-03-28,Allowance,3.50,233.89,Kathleen Bouchard,Spending
+2021-03-28,Gift (Bouchard Easter),5.00,238.89,Kathleen Bouchard,Spending
+2021-03-24,Expense (Connor Gift),-8.49,230.40,Kathleen Bouchard,Spending
+2021-04-04,Allowance,3.50,233.90,Kathleen Bouchard,Spending
+2021-04-04,Extra (Tooth Fairy),5.00,238.90,Kathleen Bouchard,Spending
+2021-04-11,Allowance,3.50,242.40,Kathleen Bouchard,Spending
+2021-04-18,Allowance,3.50,245.90,Kathleen Bouchard,Spending
+2021-04-22,Expense (Ducks in the Window),-36.66,209.24,Kathleen Bouchard,Spending
+2021-04-25,Allowance,3.50,212.74,Kathleen Bouchard,Spending
+2021-05-07,Allowance,3.50,216.24,Kathleen Bouchard,Spending
+2021-05-14,Allowance,3.50,219.74,Kathleen Bouchard,Spending
+2021-05-21,Allowance,3.50,223.24,Kathleen Bouchard,Spending
+2021-05-28,Allowance,3.50,226.74,Kathleen Bouchard,Spending
+2021-06-04,Allowance,3.50,230.24,Kathleen Bouchard,Spending
+2021-06-11,Allowance,3.50,233.74,Kathleen Bouchard,Spending
+2021-06-18,Allowance,3.50,237.24,Kathleen Bouchard,Spending
+2021-06-17,Expense (Good Will),-2.63,234.61,Kathleen Bouchard,Spending
+2021-06-19,Expense (Poppet Packl),-25.49,209.12,Kathleen Bouchard,Spending
+2021-06-20,Allowance,3.50,212.62,Kathleen Bouchard,Spending
+2021-06-27,Allowance,3.50,216.12,Kathleen Bouchard,Spending
+2021-07-04,Allowance,3.50,219.62,Kathleen Bouchard,Spending
+2021-07-11,Allowance,3.50,223.12,Kathleen Bouchard,Spending
+2021-07-25,Allowance,3.50,226.62,Kathleen Bouchard,Spending
+2021-07-25,Expense (Toys),-9.97,216.65,Kathleen Bouchard,Spending
+2021-08-01,Allowance,3.50,220.15,Kathleen Bouchard,Spending
+2021-08-08,Allowance,3.50,223.65,Kathleen Bouchard,Spending
+2021-08-15,Allowance,3.50,227.15,Kathleen Bouchard,Spending
+2021-08-22,Allowance,3.50,230.65,Kathleen Bouchard,Spending
+2021-08-29,Allowance,3.50,234.15,Kathleen Bouchard,Spending
+2021-09-05,Allowance,3.50,237.65,Kathleen Bouchard,Spending
+2021-09-12,Allowance,3.50,241.15,Kathleen Bouchard,Spending
+2021-09-19,Allowance,3.50,244.65,Kathleen Bouchard,Spending
+2021-09-26,Allowance,3.50,248.15,Kathleen Bouchard,Spending
+2021-10-03,Allowance,3.50,251.65,Kathleen Bouchard,Spending
+2021-10-03,Sedaka,-2.15,249.50,Kathleen Bouchard,Spending
+2021-10-10,Allowance,4.00,253.50,Kathleen Bouchard,Spending
+2021-10-17,Allowance,4.00,257.50,Kathleen Bouchard,Spending
+2021-10-24,Allowance,4.00,261.50,Kathleen Bouchard,Spending
+2021-10-31,Allowance,4.00,265.50,Kathleen Bouchard,Spending
+2021-11-07,Allowance,4.00,269.50,Kathleen Bouchard,Spending
+2021-11-11,Allowance,-8.00,261.50,Kathleen Bouchard,Spending
+2021-11-14,Allowance,4.00,265.50,Kathleen Bouchard,Spending
+2021-11-21,Allowance,4.00,269.50,Kathleen Bouchard,Spending
+2021-11-28,Allowance,4.00,273.50,Kathleen Bouchard,Spending
+2021-12-05,Allowance,4.00,277.50,Kathleen Bouchard,Spending
+2021-12-12,Allowance,4.00,281.50,Kathleen Bouchard,Spending
+2021-12-19,Allowance,4.00,285.50,Kathleen Bouchard,Spending
+2021-12-26,Allowance,4.00,289.50,Kathleen Bouchard,Spending
+2022-01-02,Allowance,4.00,293.50,Kathleen Bouchard,Spending
+2022-01-09,Allowance,4.00,297.50,Kathleen Bouchard,Spending
+2022-01-16,Allowance,4.00,301.50,Kathleen Bouchard,Spending
+2022-01-23,Allowance,4.00,305.50,Kathleen Bouchard,Spending
+2022-01-30,Allowance,4.00,309.50,Kathleen Bouchard,Spending
+2022-02-06,Allowance,4.00,313.50,Kathleen Bouchard,Spending
+2022-02-13,Allowance,4.00,317.50,Kathleen Bouchard,Spending
+2022-02-20,Allowance,4.00,321.50,Kathleen Bouchard,Spending
+2022-02-27,Allowance,4.00,325.50,Kathleen Bouchard,Spending
+2022-03-06,Allowance,4.00,329.50,Kathleen Bouchard,Spending
+2022-03-13,Allowance,4.00,333.50,Kathleen Bouchard,Spending
+2022-03-20,Allowance,4.00,337.50,Kathleen Bouchard,Spending
+2022-03-27,Allowance,4.00,341.50,Kathleen Bouchard,Spending
+2022-04-03,Allowance,4.00,345.50,Kathleen Bouchard,Spending
+2022-04-10,Allowance,4.00,349.50,Kathleen Bouchard,Spending
+2022-04-17,Allowance,4.00,353.50,Kathleen Bouchard,Spending
+2022-04-24,Allowance,4.00,357.50,Kathleen Bouchard,Spending
+2022-05-01,Allowance,4.00,361.50,Kathleen Bouchard,Spending
+2022-05-08,Allowance,4.00,365.50,Kathleen Bouchard,Spending
+2022-05-15,Allowance,4.00,369.50,Kathleen Bouchard,Spending
+2022-05-22,Allowance,4.00,373.50,Kathleen Bouchard,Spending
+2022-05-29,Allowance,4.00,377.50,Kathleen Bouchard,Spending
+2022-06-05,Allowance,4.00,381.50,Kathleen Bouchard,Spending
+2022-06-12,Allowance,4.00,385.50,Kathleen Bouchard,Spending
+2022-06-19,Allowance,4.00,389.50,Kathleen Bouchard,Spending
+2022-06-26,Allowance,4.00,393.50,Kathleen Bouchard,Spending
+2022-07-03,Allowance,4.00,397.50,Kathleen Bouchard,Spending
+2022-07-10,Allowance,4.00,401.50,Kathleen Bouchard,Spending
+2022-07-17,Allowance,4.00,405.50,Kathleen Bouchard,Spending
+2022-07-24,Allowance,4.00,409.50,Kathleen Bouchard,Spending
+2022-07-31,Allowance,4.00,413.50,Kathleen Bouchard,Spending
+2022-08-07,Allowance,4.00,417.50,Kathleen Bouchard,Spending
+2022-08-14,Allowance,4.00,421.50,Kathleen Bouchard,Spending
+2022-08-21,Allowance,4.00,425.50,Kathleen Bouchard,Spending
+2022-08-28,Allowance,4.00,429.50,Kathleen Bouchard,Spending
+2022-09-04,Allowance,4.00,433.50,Kathleen Bouchard,Spending
+2022-09-11,Allowance,4.00,437.50,Kathleen Bouchard,Spending
+2022-09-18,Allowance,4.00,441.50,Kathleen Bouchard,Spending
+2022-09-25,Allowance,4.00,445.50,Kathleen Bouchard,Spending
+2022-10-02,Allowance,4.00,449.50,Kathleen Bouchard,Spending
+2022-10-09,Allowance,4.50,454.00,Kathleen Bouchard,Spending
+2022-10-16,Allowance,4.50,458.50,Kathleen Bouchard,Spending
+2022-10-23,Allowance,4.50,463.00,Kathleen Bouchard,Spending
+2022-10-30,Allowance,4.50,467.50,Kathleen Bouchard,Spending
+2022-11-06,Allowance,4.50,472.00,Kathleen Bouchard,Spending
+2022-11-13,Allowance,4.50,476.50,Kathleen Bouchard,Spending
+2022-11-20,Allowance,4.50,481.00,Kathleen Bouchard,Spending
+2022-11-27,Allowance,4.50,485.50,Kathleen Bouchard,Spending
+2022-12-04,Allowance,4.50,490.00,Kathleen Bouchard,Spending
+2022-12-11,Allowance,4.50,494.50,Kathleen Bouchard,Spending
+2022-12-18,Allowance,4.50,499.00,Kathleen Bouchard,Spending
+2022-12-25,Allowance,4.50,503.50,Kathleen Bouchard,Spending
+2023-01-01,Allowance,4.50,508.00,Kathleen Bouchard,Spending
+2023-01-08,Allowance,4.50,512.50,Kathleen Bouchard,Spending
+2023-01-15,Allowance,4.50,517.00,Kathleen Bouchard,Spending
+2023-01-22,Allowance,4.50,521.50,Kathleen Bouchard,Spending
+2023-01-29,Allowance,4.50,526.00,Kathleen Bouchard,Spending
+2023-02-05,Allowance,4.50,530.50,Kathleen Bouchard,Spending
+2023-02-12,Allowance,4.50,535.00,Kathleen Bouchard,Spending
+2023-02-19,Allowance,4.50,539.50,Kathleen Bouchard,Spending
+2023-02-26,Allowance,4.50,544.00,Kathleen Bouchard,Spending
+2023-03-05,Allowance,4.50,548.50,Kathleen Bouchard,Spending
+2023-03-12,Allowance,4.50,553.00,Kathleen Bouchard,Spending
+2023-03-19,Allowance,4.50,557.50,Kathleen Bouchard,Spending
+2023-03-26,Allowance,4.50,562.00,Kathleen Bouchard,Spending
+2023-04-02,Allowance,4.50,566.50,Kathleen Bouchard,Spending
+2023-04-09,Allowance,4.50,571.00,Kathleen Bouchard,Spending
+2023-04-16,Allowance,4.50,575.50,Kathleen Bouchard,Spending
+2023-04-23,Allowance,4.50,580.00,Kathleen Bouchard,Spending
+2023-04-30,Allowance,4.50,584.50,Kathleen Bouchard,Spending
+2023-05-07,Allowance,4.50,589.00,Kathleen Bouchard,Spending
+2023-05-14,Allowance,4.50,593.50,Kathleen Bouchard,Spending
+2023-05-21,Allowance,4.50,598.00,Kathleen Bouchard,Spending
+2023-05-28,Allowance,4.50,602.50,Kathleen Bouchard,Spending
+2023-06-04,Allowance,4.50,607.00,Kathleen Bouchard,Spending
+2023-06-11,Allowance,4.50,611.50,Kathleen Bouchard,Spending
+2023-06-18,Allowance,4.50,616.00,Kathleen Bouchard,Spending
+2023-06-25,Allowance,4.50,620.50,Kathleen Bouchard,Spending
+2023-07-02,Allowance,4.50,625.00,Kathleen Bouchard,Spending
+2023-07-09,Allowance,4.50,629.50,Kathleen Bouchard,Spending
+2023-07-16,Allowance,4.50,634.00,Kathleen Bouchard,Spending
+2023-07-23,Allowance,4.50,638.50,Kathleen Bouchard,Spending
+2023-07-30,Allowance,4.50,643.00,Kathleen Bouchard,Spending
+2023-08-06,Allowance,4.50,647.50,Kathleen Bouchard,Spending
+2023-08-13,Allowance,4.50,652.00,Kathleen Bouchard,Spending
+2023-08-20,Allowance,4.50,656.50,Kathleen Bouchard,Spending
+2023-08-27,Allowance,4.50,661.00,Kathleen Bouchard,Spending
+2023-09-03,Allowance,4.50,665.50,Kathleen Bouchard,Spending
+2023-09-10,Allowance,4.50,670.00,Kathleen Bouchard,Spending
+2023-09-17,Allowance,4.50,674.50,Kathleen Bouchard,Spending
+2023-09-24,Allowance,4.50,679.00,Kathleen Bouchard,Spending
+2023-10-01,Allowance,4.50,683.50,Kathleen Bouchard,Spending
+2023-10-08,Allowance,5.00,688.50,Kathleen Bouchard,Spending
+2023-10-15,Allowance,5.00,693.50,Kathleen Bouchard,Spending
+2023-10-22,Allowance,5.00,698.50,Kathleen Bouchard,Spending
+2023-10-29,Allowance,5.00,703.50,Kathleen Bouchard,Spending
+2023-11-05,Allowance,5.00,708.50,Kathleen Bouchard,Spending
+2023-11-12,Allowance,5.00,713.50,Kathleen Bouchard,Spending
+2023-11-19,Allowance,5.00,718.50,Kathleen Bouchard,Spending
+2023-11-26,Allowance,5.00,723.50,Kathleen Bouchard,Spending
+2023-12-03,Allowance,5.00,728.50,Kathleen Bouchard,Spending
+2023-12-10,Allowance,5.00,733.50,Kathleen Bouchard,Spending
+2023-12-17,Allowance,5.00,738.50,Kathleen Bouchard,Spending
+2023-12-24,Allowance,5.00,743.50,Kathleen Bouchard,Spending
+2023-12-31,Allowance,5.00,748.50,Kathleen Bouchard,Spending
+2024-01-07,Allowance,5.00,753.50,Kathleen Bouchard,Spending
+2024-01-14,Allowance,5.00,758.50,Kathleen Bouchard,Spending
+2024-01-21,Allowance,5.00,763.50,Kathleen Bouchard,Spending
+2024-01-28,Allowance,5.00,768.50,Kathleen Bouchard,Spending
+2024-02-04,Allowance,5.00,773.50,Kathleen Bouchard,Spending
+2024-02-11,Allowance,5.00,778.50,Kathleen Bouchard,Spending
+2024-02-18,Allowance,5.00,783.50,Kathleen Bouchard,Spending
+2024-02-25,Allowance,5.00,788.50,Kathleen Bouchard,Spending
+2024-03-03,Allowance,5.00,793.50,Kathleen Bouchard,Spending
+2024-03-10,Allowance,5.00,798.50,Kathleen Bouchard,Spending
+2024-03-17,Allowance,5.00,803.50,Kathleen Bouchard,Spending
+2024-03-24,Allowance,5.00,808.50,Kathleen Bouchard,Spending
+2024-03-31,Allowance,5.00,813.50,Kathleen Bouchard,Spending
+2024-04-07,Allowance,5.00,818.50,Kathleen Bouchard,Spending
+2024-04-14,Allowance,5.00,823.50,Kathleen Bouchard,Spending
+2024-04-21,Allowance,5.00,828.50,Kathleen Bouchard,Spending
+2024-04-28,Allowance,5.00,833.50,Kathleen Bouchard,Spending
+2024-05-05,Allowance,5.00,838.50,Kathleen Bouchard,Spending
+2024-05-12,Allowance,5.00,843.50,Kathleen Bouchard,Spending
+2024-05-19,Allowance,5.00,848.50,Kathleen Bouchard,Spending
+2024-05-26,Allowance,5.00,853.50,Kathleen Bouchard,Spending
+2024-05-26,Audit (reconciliation after data loss),-814.90,38.60,Kathleen Bouchard,Spending
+2024-06-01,Expense (Costume),-28.99,9.61,Kathleen Bouchard,Spending
+2024-06-02,Allowance,5.00,14.61,Kathleen Bouchard,Spending
+2024-06-09,Allowance,5.00,19.61,Kathleen Bouchard,Spending
+2024-06-16,Allowance,5.00,24.61,Kathleen Bouchard,Spending
+2024-06-23,Allowance,5.00,29.61,Kathleen Bouchard,Spending
+2024-06-30,Allowance,5.00,34.61,Kathleen Bouchard,Spending
+2024-07-07,Allowance,5.00,39.61,Kathleen Bouchard,Spending
+2024-07-14,Allowance,5.00,44.61,Kathleen Bouchard,Spending
+2024-07-21,Allowance,5.00,49.61,Kathleen Bouchard,Spending
+2024-07-28,Allowance,5.00,54.61,Kathleen Bouchard,Spending
+2024-08-04,Allowance,5.00,59.61,Kathleen Bouchard,Spending
+2024-08-11,Allowance,5.00,64.61,Kathleen Bouchard,Spending
+2024-08-18,Allowance,5.00,69.61,Kathleen Bouchard,Spending
+2024-08-18,Expense (slime),-6.90,62.71,Kathleen Bouchard,Spending
+2024-08-18,Expense (slime),-5.99,56.72,Kathleen Bouchard,Spending
+2024-08-25,Allowance,5.00,61.72,Kathleen Bouchard,Spending
+2024-09-01,Allowance,5.00,66.72,Kathleen Bouchard,Spending
+2024-09-01,Extra (Found Cash),15.00,81.72,Kathleen Bouchard,Spending
+2024-09-05,Expense (Fox Costume),-40.36,41.36,Kathleen Bouchard,Spending
+2024-09-05,Expense (Slime/Fidget),-8.00,33.36,Kathleen Bouchard,Spending
+2024-09-08,Allowance,5.00,38.36,Kathleen Bouchard,Spending
+2024-09-15,Allowance,5.00,43.36,Kathleen Bouchard,Spending
+2024-09-22,Allowance,5.00,48.36,Kathleen Bouchard,Spending
+2024-09-29,Allowance,5.00,53.36,Kathleen Bouchard,Spending
+2024-10-05,Expense (Frightfest T-Shirt),-26.99,26.37,Kathleen Bouchard,Spending
+2024-10-05,Expense (Frightfest Candy),-12.82,13.55,Kathleen Bouchard,Spending
+2024-10-06,Allowance,5.50,19.05,Kathleen Bouchard,Spending
+2024-10-10,Expense (Cash),-5.00,14.05,Kathleen Bouchard,Spending
+2024-10-13,Allowance,5.50,19.55,Kathleen Bouchard,Spending
+2024-10-26,Allowance,5.50,25.05,Kathleen Bouchard,Spending
+2024-10-25,Expense (Cash),-5.00,20.05,Kathleen Bouchard,Spending
+2024-10-26,Extra (from Gift),100.00,120.05,Kathleen Bouchard,Spending
+2024-10-26,Expense (Merch),-75.00,45.05,Kathleen Bouchard,Spending
+2024-10-26,Expense (Merch),-68.00,-22.95,Kathleen Bouchard,Spending
+2024-10-27,Allowance,5.50,-17.45,Kathleen Bouchard,Spending
+2024-11-01,Expense (Cash),-5.00,-22.45,Kathleen Bouchard,Spending
+2024-11-03,Allowance,5.50,-16.95,Kathleen Bouchard,Spending
+2024-11-10,Allowance,5.50,-11.45,Kathleen Bouchard,Spending
+2024-11-17,Allowance,5.50,-5.95,Kathleen Bouchard,Spending
+2024-11-24,Allowance,5.50,-0.45,Kathleen Bouchard,Spending
+2024-12-01,Allowance,5.50,5.05,Kathleen Bouchard,Spending
+2024-12-08,Allowance,5.50,10.55,Kathleen Bouchard,Spending
+2024-12-13,Expense (Cash),-10.00,0.55,Kathleen Bouchard,Spending
+2024-12-15,Allowance,5.50,6.05,Kathleen Bouchard,Spending
+2024-12-22,Allowance,5.50,11.55,Kathleen Bouchard,Spending
+2024-12-29,Allowance,5.50,17.05,Kathleen Bouchard,Spending
+2025-01-05,Allowance,5.50,22.55,Kathleen Bouchard,Spending
+2025-01-12,Allowance,5.50,28.05,Kathleen Bouchard,Spending
+2025-01-18,Expense (Cash),-10.00,18.05,Kathleen Bouchard,Spending
+2025-01-19,Allowance,5.50,23.55,Kathleen Bouchard,Spending
+2025-01-25,Expense (Cash),-5.00,18.55,Kathleen Bouchard,Spending
+2025-01-26,Allowance,5.50,24.05,Kathleen Bouchard,Spending
+2025-02-02,Allowance,5.50,29.55,Kathleen Bouchard,Spending
+2025-02-08,Expense (Cash),-5.00,24.55,Kathleen Bouchard,Spending
+2025-02-09,Allowance,5.50,30.05,Kathleen Bouchard,Spending
+2025-02-12,Expense (Target),-25.66,4.39,Kathleen Bouchard,Spending
+2025-02-16,Allowance,5.50,9.89,Kathleen Bouchard,Spending
+2025-02-23,Allowance,5.50,15.39,Kathleen Bouchard,Spending
+2025-03-02,Allowance,5.50,20.89,Kathleen Bouchard,Spending
+2025-03-09,Allowance,5.50,26.39,Kathleen Bouchard,Spending
+2025-03-14,Expense (Roadblox),-5.00,21.39,Kathleen Bouchard,Spending
+2025-03-16,Allowance,5.50,26.89,Kathleen Bouchard,Spending
+2025-03-16,Expense (Roadblox),-10.00,16.89,Kathleen Bouchard,Spending
+2025-03-23,Allowance,5.50,22.39,Kathleen Bouchard,Spending
+2025-03-16,Expense (Roadblox),-10.00,12.39,Kathleen Bouchard,Spending
+2025-03-30,Allowance,5.50,17.89,Kathleen Bouchard,Spending
+2025-04-03,Transfer to cover withdraw,2.11,20.00,Kathleen Bouchard,Spending
+2025-04-03,Expense (Cash),-20.00,0.00,Kathleen Bouchard,Spending
+2025-04-06,Allowance,5.50,5.50,Kathleen Bouchard,Spending
+2025-04-13,Extra (Cash),3.00,8.50,Kathleen Bouchard,Spending
+2025-04-13,Allowance,5.50,14.00,Kathleen Bouchard,Spending
+2025-04-20,Allowance,5.50,19.50,Kathleen Bouchard,Spending
+2025-04-27,Allowance,5.50,25.00,Kathleen Bouchard,Spending
+2025-05-04,Allowance,5.50,30.50,Kathleen Bouchard,Spending
+2025-05-11,Allowance,5.50,36.00,Kathleen Bouchard,Spending
+2025-05-17,Expense (Slime),-5.30,30.70,Kathleen Bouchard,Spending
+2025-05-18,Allowance,5.50,36.20,Kathleen Bouchard,Spending
+2025-05-25,Allowance,5.50,41.70,Kathleen Bouchard,Spending
+2025-06-01,Allowance,5.50,47.20,Kathleen Bouchard,Spending
+2025-06-08,Allowance,5.50,52.70,Kathleen Bouchard,Spending
+2025-06-08,Expense (Nails),-4.52,48.18,Kathleen Bouchard,Spending
+2025-06-08,Expense (Hot Topic Necklaces),-37.52,10.66,Kathleen Bouchard,Spending
+2025-06-15,Expense,-7.12,3.54,Kathleen Bouchard,Spending
+2025-06-15,Allowance,5.50,9.04,Kathleen Bouchard,Spending
+2025-06-22,Allowance,5.50,14.54,Kathleen Bouchard,Spending
+2025-06-29,Allowance,5.50,20.04,Kathleen Bouchard,Spending
+2025-07-06,Allowance,5.50,25.54,Kathleen Bouchard,Spending
+2025-07-13,Allowance,5.50,31.04,Kathleen Bouchard,Spending
+2025-07-14,Expense (Robux),-10.00,21.04,Kathleen Bouchard,Spending
+2025-07-17,Expense (Robux),-10.00,11.04,Kathleen Bouchard,Spending
+2025-07-20,Allowance,5.50,16.54,Kathleen Bouchard,Spending
+2025-07-27,Allowance,5.50,22.04,Kathleen Bouchard,Spending
+2025-07-27,Extra (Cash),31.00,53.04,Kathleen Bouchard,Spending
+2025-07-27,Extra (from gift),7.92,60.96,Kathleen Bouchard,Spending
+2025-07-27,Expense (Robux),-2.00,58.96,Kathleen Bouchard,Spending
+2025-08-01,Expense (Peachybbies Slime),-46.32,12.64,Kathleen Bouchard,Spending
+2025-08-01,Expense (Cash),-1.00,11.64,Kathleen Bouchard,Spending
+2025-08-02,Expense (Robux),-5.00,6.64,Kathleen Bouchard,Spending
+2025-08-03,Allowance,5.50,12.14,Kathleen Bouchard,Spending
+2025-08-10,Allowance,5.50,17.64,Kathleen Bouchard,Spending
+2025-08-17,Allowance,5.50,23.14,Kathleen Bouchard,Spending
+2025-08-24,Allowance,5.50,28.64,Kathleen Bouchard,Spending
+2025-08-31,Allowance,5.50,34.14,Kathleen Bouchard,Spending
+2025-09-07,Allowance,5.50,39.64,Kathleen Bouchard,Spending
+2025-09-13,Expense (Target),-14.89,24.75,Kathleen Bouchard,Spending
+2025-09-14,Allowance,5.50,30.25,Kathleen Bouchard,Spending
+2025-09-21,Allowance,5.50,35.75,Kathleen Bouchard,Spending
+2025-09-22,Extra (NYC),50.00,85.75,Kathleen Bouchard,Spending
+2025-09-22,Expense (NYC),-85.75,0.00,Kathleen Bouchard,Spending
+2025-09-28,Allowance,5.50,5.50,Kathleen Bouchard,Spending
+2025-10-05,Allowance,5.50,11.00,Kathleen Bouchard,Spending
+2025-10-12,Allowance,6.00,17.00,Kathleen Bouchard,Spending
+2025-10-19,Allowance,6.00,23.00,Kathleen Bouchard,Spending
+2025-10-26,Allowance,6.00,29.00,Kathleen Bouchard,Spending
+2025-10-26,Expense (Robux),-4.00,25.00,Kathleen Bouchard,Spending
+2025-10-31,Expense (Cat Ears & Tail),-17.00,8.00,Kathleen Bouchard,Spending
+2025-11-02,Allowance,6.00,14.00,Kathleen Bouchard,Spending
+2025-11-02,Expense (Amazon Outfits),-2.53,11.47,Kathleen Bouchard,Spending
+2025-11-09,Allowance,6.00,17.47,Kathleen Bouchard,Spending
+2025-11-16,Allowance,6.00,23.47,Kathleen Bouchard,Spending
+2025-11-23,Allowance,6.00,29.47,Kathleen Bouchard,Spending
+2025-11-24,Expense (RoBux),-10.00,19.47,Kathleen Bouchard,Spending
+2025-11-30,Allowance,6.00,25.47,Kathleen Bouchard,Spending
+2025-12-07,Allowance,6.00,31.47,Kathleen Bouchard,Spending
+2025-12-14,Allowance,6.00,37.47,Kathleen Bouchard,Spending
+2025-12-21,Allowance,6.00,43.47,Kathleen Bouchard,Spending
+2025-12-28,Allowance,6.00,49.47,Kathleen Bouchard,Spending
+2026-01-04,Allowance,6.00,55.47,Kathleen Bouchard,Spending
+2026-01-09,Expense (Springfield Museum),-45.00,10.47,Kathleen Bouchard,Spending
+2026-01-11,Allowance,6.00,16.47,Kathleen Bouchard,Spending
+2026-01-18,Allowance,6.00,22.47,Kathleen Bouchard,Spending
+2026-01-25,Allowance,6.00,28.47,Kathleen Bouchard,Spending
+2026-01-25,Expense (Buba Time),-24.90,3.57,Kathleen Bouchard,Spending
+2026-02-01,Allowance,6.00,9.57,Kathleen Bouchard,Spending
+2026-02-02,Expense (Robux),-9.57,0.00,Kathleen Bouchard,Spending
+2026-02-08,Allowance,6.00,6.00,Kathleen Bouchard,Spending
+2026-02-15,Allowance,6.00,12.00,Kathleen Bouchard,Spending
+2026-02-18,Expense (Robux),-3.00,9.00,Kathleen Bouchard,Spending
+2026-02-22,Allowance,6.00,15.00,Kathleen Bouchard,Spending
+2026-02-15,Expense (Robux),-15.00,0.00,Kathleen Bouchard,Spending
+2026-03-01,Allowance,6.00,6.00,Kathleen Bouchard,Spending
+2026-03-08,Allowance,6.00,12.00,Kathleen Bouchard,Spending
+2026-03-09,Expense (Shopping),-15.00,-3.00,Kathleen Bouchard,Spending
+2026-03-15,Allowance,6.00,3.00,Kathleen Bouchard,Spending
+2026-03-22,Allowance,6.00,9.00,Kathleen Bouchard,Spending
+2026-03-29,Allowance,6.00,15.00,Kathleen Bouchard,Spending
+2026-04-05,Allowance,6.00,21.00,Kathleen Bouchard,Spending
+2026-04-12,Allowance,6.00,27.00,Kathleen Bouchard,Spending
+2026-04-19,Allowance,6.00,33.00,Kathleen Bouchard,Spending
+2026-04-20,Expense (Robux),-5.00,28.00,Kathleen Bouchard,Spending
+2026-04-26,Allowance,6.00,34.00,Kathleen Bouchard,Spending
+2026-05-03,Allowance,6.00,40.00,Kathleen Bouchard,Spending
+2026-05-10,Allowance,6.00,46.00,Kathleen Bouchard,Spending
+2026-05-10,Expense (CVS Make-up),-45.00,1.00,Kathleen Bouchard,Spending
+2026-05-17,Allowance,6.00,7.00,Kathleen Bouchard,Spending
+2026-05-24,Allowance,6.00,13.00,Kathleen Bouchard,Spending
+2026-05-28,Expense (Cash),-5.00,8.00,Kathleen Bouchard,Spending
+2026-05-31,Allowance,6.00,14.00,Kathleen Bouchard,Spending
+2026-06-07,Allowance,6.00,20.00,Kathleen Bouchard,Spending
+2026-06-14,Allowance,6.00,26.00,Kathleen Bouchard,Spending
+2026-06-21,Allowance,6.00,32.00,Kathleen Bouchard,Spending
+2026-06-28,Allowance,6.00,38.00,Kathleen Bouchard,Spending
+2026-07-05,Allowance,6.00,44.00,Kathleen Bouchard,Spending
+2026-07-12,Allowance,6.00,50.00,Kathleen Bouchard,Spending
+2026-07-19,Allowance,6.00,56.00,Kathleen Bouchard,Spending
+2026-07-26,Allowance,6.00,62.00,Kathleen Bouchard,Spending
+2026-08-02,Allowance,6.00,68.00,Kathleen Bouchard,Spending
+2026-08-09,Allowance,6.00,74.00,Kathleen Bouchard,Spending
+2026-08-16,Allowance,6.00,80.00,Kathleen Bouchard,Spending
+2026-08-23,Allowance,6.00,86.00,Kathleen Bouchard,Spending
+2026-08-30,Allowance,6.00,92.00,Kathleen Bouchard,Spending
+2026-09-06,Allowance,6.00,98.00,Kathleen Bouchard,Spending
+2026-09-13,Allowance,6.00,104.00,Kathleen Bouchard,Spending
+2026-09-20,Allowance,6.00,110.00,Kathleen Bouchard,Spending
+2026-09-27,Allowance,6.00,116.00,Kathleen Bouchard,Spending

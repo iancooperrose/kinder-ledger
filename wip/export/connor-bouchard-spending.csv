@@ -1,0 +1,646 @@
+date,description,amount,balance,owner,type
+2017-04-02,Allowance,3.00,3.00,Connor Bouchard,Spending
+2017-04-09,Allowance,3.00,6.00,Connor Bouchard,Spending
+2017-04-16,Allowance,3.00,9.00,Connor Bouchard,Spending
+2017-04-23,Allowance,3.00,12.00,Connor Bouchard,Spending
+2017-04-30,Allowance,3.00,15.00,Connor Bouchard,Spending
+2017-05-07,Allowance,3.00,18.00,Connor Bouchard,Spending
+2017-05-07,Expense (Dolphine Rescue Set),-5.00,13.00,Connor Bouchard,Spending
+2017-05-14,Allowance,3.00,16.00,Connor Bouchard,Spending
+2017-05-21,Allowance,3.00,19.00,Connor Bouchard,Spending
+2017-05-28,Allowance,3.00,22.00,Connor Bouchard,Spending
+2017-06-04,Allowance,3.00,25.00,Connor Bouchard,Spending
+2017-06-11,Allowance,3.00,28.00,Connor Bouchard,Spending
+2017-06-18,Allowance,3.00,31.00,Connor Bouchard,Spending
+2017-06-25,Allowance,3.00,34.00,Connor Bouchard,Spending
+2017-06-25,Expense (Transformer),-4.78,29.22,Connor Bouchard,Spending
+2017-07-02,Allowance,3.00,32.22,Connor Bouchard,Spending
+2017-07-09,Allowance,3.00,35.22,Connor Bouchard,Spending
+2017-07-16,Allowance,3.00,38.22,Connor Bouchard,Spending
+2017-07-23,Allowance,3.00,41.22,Connor Bouchard,Spending
+2017-07-30,Allowance,3.00,44.22,Connor Bouchard,Spending
+2017-08-06,Allowance,3.00,47.22,Connor Bouchard,Spending
+2017-08-13,Allowance,3.00,50.22,Connor Bouchard,Spending
+2017-08-20,Allowance,3.00,53.22,Connor Bouchard,Spending
+2017-08-27,Allowance,3.00,56.22,Connor Bouchard,Spending
+2017-09-03,Allowance,3.00,59.22,Connor Bouchard,Spending
+2017-09-10,Allowance,3.00,62.22,Connor Bouchard,Spending
+2017-09-17,Allowance,3.00,65.22,Connor Bouchard,Spending
+2017-09-24,Allowance,3.00,68.22,Connor Bouchard,Spending
+2017-10-01,Allowance,3.00,71.22,Connor Bouchard,Spending
+2017-10-08,Allowance,3.00,74.22,Connor Bouchard,Spending
+2017-10-15,Allowance,3.00,77.22,Connor Bouchard,Spending
+2017-10-22,Allowance,3.00,80.22,Connor Bouchard,Spending
+2017-10-22,Expense (NERF Gun),-18.00,62.22,Connor Bouchard,Spending
+2017-10-29,Allowance,3.00,65.22,Connor Bouchard,Spending
+2017-11-05,Allowance,3.00,68.22,Connor Bouchard,Spending
+2017-11-12,Allowance,3.00,71.22,Connor Bouchard,Spending
+2017-11-19,Allowance,3.00,74.22,Connor Bouchard,Spending
+2017-11-26,Allowance,3.00,77.22,Connor Bouchard,Spending
+2017-12-03,Allowance,3.00,80.22,Connor Bouchard,Spending
+2017-12-10,Allowance,3.00,83.22,Connor Bouchard,Spending
+2017-12-17,Allowance,3.00,86.22,Connor Bouchard,Spending
+2017-12-24,Allowance,3.00,89.22,Connor Bouchard,Spending
+2017-12-31,Allowance,3.00,92.22,Connor Bouchard,Spending
+2018-01-07,Allowance,3.00,95.22,Connor Bouchard,Spending
+2018-01-14,Allowance,3.00,98.22,Connor Bouchard,Spending
+2018-01-21,Allowance,3.00,101.22,Connor Bouchard,Spending
+2018-01-28,Allowance,3.00,104.22,Connor Bouchard,Spending
+2018-02-04,Allowance,3.00,107.22,Connor Bouchard,Spending
+2018-02-11,Allowance,3.00,110.22,Connor Bouchard,Spending
+2018-02-16,Extra (Tooth Fairy),5.00,115.22,Connor Bouchard,Spending
+2018-02-18,Allowance,3.00,118.22,Connor Bouchard,Spending
+2018-02-25,Allowance,3.00,121.22,Connor Bouchard,Spending
+2018-03-04,Allowance,3.00,124.22,Connor Bouchard,Spending
+2018-03-11,Allowance,3.00,127.22,Connor Bouchard,Spending
+2018-03-11,Extra (Tooth Fairy),5.00,132.22,Connor Bouchard,Spending
+2018-03-11,Expense (Batgirl Figure),-6.37,125.85,Connor Bouchard,Spending
+2018-03-11,Expense (LEGO Set),-18.08,107.77,Connor Bouchard,Spending
+2018-03-18,Allowance,3.00,110.77,Connor Bouchard,Spending
+2018-03-18,Expense (Book Fair),-20.00,90.77,Connor Bouchard,Spending
+2018-03-23,Expense (Minecraft Sweatshirt),-31.00,59.77,Connor Bouchard,Spending
+2018-03-25,Allowance,3.00,62.77,Connor Bouchard,Spending
+2018-04-01,Allowance,3.50,66.27,Connor Bouchard,Spending
+2018-04-08,Allowance,3.50,69.77,Connor Bouchard,Spending
+2018-04-15,Allowance,3.50,73.27,Connor Bouchard,Spending
+2018-04-18,Expense (DC Action Figures),-15.93,57.34,Connor Bouchard,Spending
+2018-04-22,Allowance,3.50,60.84,Connor Bouchard,Spending
+2018-04-29,Allowance,3.50,64.34,Connor Bouchard,Spending
+2018-05-06,Allowance,3.50,67.84,Connor Bouchard,Spending
+2018-05-13,Allowance,3.50,71.34,Connor Bouchard,Spending
+2018-05-20,Allowance,3.50,74.84,Connor Bouchard,Spending
+2018-05-27,Allowance,3.50,78.34,Connor Bouchard,Spending
+2018-06-02,Expense (Craft Fair - Puppy Art),-23.38,54.96,Connor Bouchard,Spending
+2018-06-03,Allowance,3.50,58.46,Connor Bouchard,Spending
+2018-06-10,Allowance,3.50,61.96,Connor Bouchard,Spending
+2018-06-17,Allowance,3.50,65.46,Connor Bouchard,Spending
+2018-06-24,Allowance,3.50,68.96,Connor Bouchard,Spending
+2018-07-01,Allowance,3.50,72.46,Connor Bouchard,Spending
+2018-07-08,Allowance,3.50,75.96,Connor Bouchard,Spending
+2018-07-15,Allowance,3.50,79.46,Connor Bouchard,Spending
+2018-07-17,Expense (Edmontosaurus Stuffie),-13.21,66.25,Connor Bouchard,Spending
+2018-07-22,Allowance,3.50,69.75,Connor Bouchard,Spending
+2018-07-29,Allowance,3.50,73.25,Connor Bouchard,Spending
+2018-08-05,Allowance,3.50,76.75,Connor Bouchard,Spending
+2018-08-12,Allowance,3.50,80.25,Connor Bouchard,Spending
+2018-08-17,Expense (Brachiosaurous Stuffie),-10.66,69.59,Connor Bouchard,Spending
+2018-08-19,Allowance,3.50,73.09,Connor Bouchard,Spending
+2018-08-25,Team (Mamatu),2.19,75.28,Connor Bouchard,Spending
+2018-08-26,Allowance,3.50,78.78,Connor Bouchard,Spending
+2018-09-02,Allowance,3.50,82.28,Connor Bouchard,Spending
+2018-09-08,Expense (Craft Fair),-16.00,66.28,Connor Bouchard,Spending
+2018-09-09,Allowance,3.50,69.78,Connor Bouchard,Spending
+2018-09-16,Allowance,3.50,73.28,Connor Bouchard,Spending
+2018-09-23,Allowance,3.50,76.78,Connor Bouchard,Spending
+2018-09-30,Allowance,3.50,80.28,Connor Bouchard,Spending
+2018-10-07,Allowance,3.50,83.78,Connor Bouchard,Spending
+2018-10-12,Charity (Rays of Hope),-20.00,63.78,Connor Bouchard,Spending
+2018-10-14,Allowance,3.50,67.28,Connor Bouchard,Spending
+2018-10-21,Allowance,3.50,70.78,Connor Bouchard,Spending
+2018-10-28,Allowance,3.50,74.28,Connor Bouchard,Spending
+2018-11-04,Allowance,3.50,77.78,Connor Bouchard,Spending
+2018-11-11,Allowance,3.50,81.28,Connor Bouchard,Spending
+2018-11-18,Allowance,3.50,84.78,Connor Bouchard,Spending
+2018-11-18,Expense (Book Fair),-20.00,64.78,Connor Bouchard,Spending
+2018-11-23,Expense (Stegosaurous Stuffie),-10.61,54.17,Connor Bouchard,Spending
+2018-11-25,Allowance,3.50,57.67,Connor Bouchard,Spending
+2018-12-01,Expense (Dollar Store),-10.00,47.67,Connor Bouchard,Spending
+2018-12-02,Allowance,3.50,51.17,Connor Bouchard,Spending
+2018-12-09,Allowance,3.50,54.67,Connor Bouchard,Spending
+2018-12-15,Expense (Dollar Store),-5.00,49.67,Connor Bouchard,Spending
+2018-12-16,Allowance,5.00,54.67,Connor Bouchard,Spending
+2018-12-19,Expense (Wolf Tail),-15.00,39.67,Connor Bouchard,Spending
+2018-12-23,Allowance,3.50,43.17,Connor Bouchard,Spending
+2018-12-30,Allowance,3.50,46.67,Connor Bouchard,Spending
+2019-01-05,Expense (Batman Toy),-15.00,31.67,Connor Bouchard,Spending
+2019-01-06,Allowance,3.50,35.17,Connor Bouchard,Spending
+2019-01-13,Allowance,3.50,38.67,Connor Bouchard,Spending
+2019-01-20,Allowance,3.50,42.17,Connor Bouchard,Spending
+2019-01-27,Allowance,3.50,45.67,Connor Bouchard,Spending
+2019-02-03,Allowance,3.50,49.17,Connor Bouchard,Spending
+2019-02-10,Allowance,3.50,52.67,Connor Bouchard,Spending
+2019-02-17,Allowance,3.50,56.17,Connor Bouchard,Spending
+2019-02-24,Allowance,3.50,59.67,Connor Bouchard,Spending
+2019-03-03,Allowance,3.50,63.17,Connor Bouchard,Spending
+2019-03-10,Allowance,3.50,66.67,Connor Bouchard,Spending
+2019-03-17,Allowance,3.50,70.17,Connor Bouchard,Spending
+2019-03-19,Expense (Sequin Dinosaur Stuffie),-10.00,60.17,Connor Bouchard,Spending
+2019-03-24,Allowance,3.50,63.67,Connor Bouchard,Spending
+2019-03-31,Allowance,4.00,67.67,Connor Bouchard,Spending
+2019-04-06,Gift (Bouchard Birthday),10.00,77.67,Connor Bouchard,Spending
+2019-04-07,Allowance,4.00,81.67,Connor Bouchard,Spending
+2019-04-14,Allowance,4.00,85.67,Connor Bouchard,Spending
+2019-04-21,Allowance,4.00,89.67,Connor Bouchard,Spending
+2019-04-28,Allowance,4.00,93.67,Connor Bouchard,Spending
+2019-05-04,Gift (John & Marta Birthday),40.00,133.67,Connor Bouchard,Spending
+2019-05-04,Expense (Pokemon: Let's Go Picachu),-44.35,89.32,Connor Bouchard,Spending
+2019-05-05,Allowance,4.00,93.32,Connor Bouchard,Spending
+2019-05-12,Allowance,4.00,97.32,Connor Bouchard,Spending
+2019-05-19,Allowance,4.00,101.32,Connor Bouchard,Spending
+2019-05-26,Allowance,4.00,105.32,Connor Bouchard,Spending
+2019-06-02,Allowance,4.00,109.32,Connor Bouchard,Spending
+2019-06-09,Allowance,4.00,113.32,Connor Bouchard,Spending
+2019-06-16,Allowance,4.00,117.32,Connor Bouchard,Spending
+2019-06-23,Allowance,4.00,121.32,Connor Bouchard,Spending
+2019-06-30,Allowance,4.00,125.32,Connor Bouchard,Spending
+2019-07-07,Allowance,4.00,129.32,Connor Bouchard,Spending
+2019-07-14,Allowance,4.00,133.32,Connor Bouchard,Spending
+2019-07-20,Expense (LEGO Set),-10.00,123.32,Connor Bouchard,Spending
+2019-07-21,Allowance,4.00,127.32,Connor Bouchard,Spending
+2019-07-23,Expense (Storyland Mantatee Stuffie),-28.00,99.32,Connor Bouchard,Spending
+2019-07-28,Allowance,4.00,103.32,Connor Bouchard,Spending
+2019-08-04,Allowance,4.00,107.32,Connor Bouchard,Spending
+2019-08-11,Allowance,4.00,111.32,Connor Bouchard,Spending
+2019-08-18,Allowance,4.00,115.32,Connor Bouchard,Spending
+2019-08-25,Allowance,4.00,119.32,Connor Bouchard,Spending
+2019-09-01,Allowance,4.00,123.32,Connor Bouchard,Spending
+2019-09-08,Allowance,4.00,127.32,Connor Bouchard,Spending
+2019-09-15,Allowance,4.00,131.32,Connor Bouchard,Spending
+2019-09-22,Allowance,4.00,135.32,Connor Bouchard,Spending
+2019-09-29,Allowance,4.00,139.32,Connor Bouchard,Spending
+2019-09-30,Extra (Tooth Fairy),5.00,144.32,Connor Bouchard,Spending
+2019-10-02,Expense (Mewtoo Stuffie),-21.24,123.08,Connor Bouchard,Spending
+2019-10-06,Allowance,4.00,127.08,Connor Bouchard,Spending
+2019-10-13,Allowance,4.00,131.08,Connor Bouchard,Spending
+2019-10-20,Allowance,4.00,135.08,Connor Bouchard,Spending
+2019-10-20,Expense (Pokemon Cards),-40.00,95.08,Connor Bouchard,Spending
+2019-10-22,Expense (Anna Doll),-15.88,79.20,Connor Bouchard,Spending
+2019-10-26,Expense (Springfield Comic Conference),-10.00,69.20,Connor Bouchard,Spending
+2019-10-27,Allowance,4.00,73.20,Connor Bouchard,Spending
+2019-11-02,Expense (Jasmine Doll),-15.88,57.32,Connor Bouchard,Spending
+2019-11-03,Allowance,4.00,61.32,Connor Bouchard,Spending
+2019-11-10,Allowance,4.00,65.32,Connor Bouchard,Spending
+2019-11-16,Expense (Sven Stuffie),-46.82,18.50,Connor Bouchard,Spending
+2019-11-17,Allowance,4.00,22.50,Connor Bouchard,Spending
+2019-11-24,Allowance,4.00,26.50,Connor Bouchard,Spending
+2019-11-28,Gift (Bouchard Thanksgiving),5.00,31.50,Connor Bouchard,Spending
+2019-12-01,Allowance,4.00,35.50,Connor Bouchard,Spending
+2019-12-08,Allowance,4.00,39.50,Connor Bouchard,Spending
+2019-12-15,Allowance,4.00,43.50,Connor Bouchard,Spending
+2019-12-22,Allowance,4.00,47.50,Connor Bouchard,Spending
+2019-12-29,Allowance,4.00,51.50,Connor Bouchard,Spending
+2020-01-05,Allowance,4.00,55.50,Connor Bouchard,Spending
+2020-01-11,Expense (Stuffed Dog),-18.72,36.78,Connor Bouchard,Spending
+2020-01-12,Allowance,4.00,40.78,Connor Bouchard,Spending
+2020-01-19,Allowance,4.00,44.78,Connor Bouchard,Spending
+2020-01-19,Expense (Arisia),-10.36,34.42,Connor Bouchard,Spending
+2020-01-26,Allowance,4.00,38.42,Connor Bouchard,Spending
+2020-02-02,Allowance,4.00,42.42,Connor Bouchard,Spending
+2020-02-09,Allowance,4.00,46.42,Connor Bouchard,Spending
+2020-02-16,Allowance,4.00,50.42,Connor Bouchard,Spending
+2020-02-23,Allowance,4.00,54.42,Connor Bouchard,Spending
+2020-03-01,Allowance,4.00,58.42,Connor Bouchard,Spending
+2020-03-08,Allowance,4.00,62.42,Connor Bouchard,Spending
+2020-03-15,Allowance,4.00,66.42,Connor Bouchard,Spending
+2020-03-22,Allowance,4.00,70.42,Connor Bouchard,Spending
+2020-03-29,Allowance,4.00,74.42,Connor Bouchard,Spending
+2020-04-05,Allowance,4.50,78.92,Connor Bouchard,Spending
+2020-04-12,Allowance,4.50,83.42,Connor Bouchard,Spending
+2020-04-19,Allowance,4.50,87.92,Connor Bouchard,Spending
+2020-04-26,Allowance,4.50,92.42,Connor Bouchard,Spending
+2020-04-27,Gift (Grandma Chores),1.00,93.42,Connor Bouchard,Spending
+2020-05-03,Allowance,4.50,97.92,Connor Bouchard,Spending
+2020-05-10,Allowance,4.50,102.42,Connor Bouchard,Spending
+2020-05-17,Allowance,4.50,106.92,Connor Bouchard,Spending
+2020-05-24,Allowance,4.50,111.42,Connor Bouchard,Spending
+2020-05-24,Goal (Walked 9 miles),9.00,120.42,Connor Bouchard,Spending
+2020-05-31,Allowance,4.50,124.92,Connor Bouchard,Spending
+2020-05-31,Gift (Bouchard Easter),11.09,136.01,Connor Bouchard,Spending
+2020-05-31,Bonus (Scholar of the Week),50.00,186.01,Connor Bouchard,Spending
+2020-05-31,Goal (Walked 9 miles),9.00,195.01,Connor Bouchard,Spending
+2020-06-07,Allowance,4.50,199.51,Connor Bouchard,Spending
+2020-06-07,Team (Partnership Millenium Falcon),1.22,200.73,Connor Bouchard,Spending
+2020-06-07,Expense (Millenium Falcon),-180.23,20.50,Connor Bouchard,Spending
+2020-06-14,Allowance,4.50,25.00,Connor Bouchard,Spending
+2020-06-21,Allowance,4.50,29.50,Connor Bouchard,Spending
+2020-06-21,Bonus (Acheivment in Reading),20.00,49.50,Connor Bouchard,Spending
+2020-06-25,Expense (Nerf Gun),-26.55,22.95,Connor Bouchard,Spending
+2020-06-28,Allowance,4.50,27.45,Connor Bouchard,Spending
+2020-06-28,Goal (Walked 11 miles),11.00,38.45,Connor Bouchard,Spending
+2020-07-05,Allowance,4.50,42.95,Connor Bouchard,Spending
+2020-07-12,Allowance,4.50,47.45,Connor Bouchard,Spending
+2020-07-19,Allowance,4.50,51.95,Connor Bouchard,Spending
+2020-07-24,Expense (Toy),-14.95,37.00,Connor Bouchard,Spending
+2020-07-26,Allowance,4.50,41.50,Connor Bouchard,Spending
+2020-08-02,Allowance,4.50,46.00,Connor Bouchard,Spending
+2020-08-09,Allowance,4.50,50.50,Connor Bouchard,Spending
+2020-08-12,Expense (Toy),-27.70,22.80,Connor Bouchard,Spending
+2020-08-16,Allowance,4.50,27.30,Connor Bouchard,Spending
+2020-08-23,Allowance,4.50,31.80,Connor Bouchard,Spending
+2020-08-30,Allowance,4.50,36.30,Connor Bouchard,Spending
+2020-09-06,Allowance,4.50,40.80,Connor Bouchard,Spending
+2020-09-06,Expense (Light Sabre),-6.00,34.80,Connor Bouchard,Spending
+2020-09-13,Allowance,4.50,39.30,Connor Bouchard,Spending
+2020-09-13,Expense (Light Sabre),-18.50,20.80,Connor Bouchard,Spending
+2020-09-20,Allowance,4.50,25.30,Connor Bouchard,Spending
+2020-09-23,Expense (Lego Set),-16.99,8.31,Connor Bouchard,Spending
+2020-09-27,Allowance,4.50,12.81,Connor Bouchard,Spending
+2020-10-03,Expense (Nerf Gun),-7.60,5.21,Connor Bouchard,Spending
+2020-10-04,Allowance,4.50,9.71,Connor Bouchard,Spending
+2020-10-04,Bonus (Unknown),7.60,17.31,Connor Bouchard,Spending
+2020-10-04,Goal (Walked 9 miles),9.00,26.31,Connor Bouchard,Spending
+2020-10-04,Task (Unknown),1.00,27.31,Connor Bouchard,Spending
+2020-10-07,Task (Den Clean-up),5.00,32.31,Connor Bouchard,Spending
+2020-10-11,Allowance,4.50,36.81,Connor Bouchard,Spending
+2020-10-11,Expense (Nerf Gun),-23.19,13.62,Connor Bouchard,Spending
+2020-10-18,Allowance,4.50,18.12,Connor Bouchard,Spending
+2020-10-18,Extra (Tooth Fairy),5.00,23.12,Connor Bouchard,Spending
+2020-10-25,Allowance,4.50,27.62,Connor Bouchard,Spending
+2020-11-01,Allowance,4.50,32.12,Connor Bouchard,Spending
+2020-11-07,Extra (Tooth Fairy),5.00,37.12,Connor Bouchard,Spending
+2020-11-08,Allowance,4.50,41.62,Connor Bouchard,Spending
+2020-11-11,Expense (Lego Set),-24.00,17.62,Connor Bouchard,Spending
+2020-11-15,Allowance,4.50,22.12,Connor Bouchard,Spending
+2020-11-15,Task (Unknown),1.00,23.12,Connor Bouchard,Spending
+2020-11-15,Goal (Walked 16 miles),16.00,39.12,Connor Bouchard,Spending
+2020-11-22,Allowance,4.50,43.62,Connor Bouchard,Spending
+2020-11-24,Allowance,4.50,48.12,Connor Bouchard,Spending
+2020-11-24,Partnership (Matching on Gifts for Girls),21.87,69.99,Connor Bouchard,Spending
+2020-11-24,Expense (Christmas Gifts for Girls),-43.47,26.52,Connor Bouchard,Spending
+2020-11-25,Expense (Lego Set),-47.84,-21.32,Connor Bouchard,Spending
+2020-11-29,Allowance,4.50,-16.82,Connor Bouchard,Spending
+2020-11-29,Goal (Walked 9 miles),9.00,-7.82,Connor Bouchard,Spending
+2020-12-06,Allowance,4.50,-3.32,Connor Bouchard,Spending
+2020-12-06,Gift (Bouchard Thanksgiving),5.00,1.68,Connor Bouchard,Spending
+2020-12-06,Goal (Walked 9 miles),9.00,10.68,Connor Bouchard,Spending
+2020-12-13,Allowance,4.50,15.18,Connor Bouchard,Spending
+2020-12-13,Gift (Bouchard Christmas),10.00,25.18,Connor Bouchard,Spending
+2020-12-20,Allowance,4.50,29.68,Connor Bouchard,Spending
+2020-12-20,Expense (Nerf Darts),-3.63,26.05,Connor Bouchard,Spending
+2020-12-27,Allowance,4.50,30.55,Connor Bouchard,Spending
+2020-12-27,Goal (Walked 17 miles),17.00,47.55,Connor Bouchard,Spending
+2021-01-03,Allowance,4.50,52.05,Connor Bouchard,Spending
+2021-01-10,Allowance,4.50,56.55,Connor Bouchard,Spending
+2021-01-17,Allowance,4.50,61.05,Connor Bouchard,Spending
+2021-01-20,Task (Hebrew Help),6.00,67.05,Connor Bouchard,Spending
+2021-01-23,Gift (Driscoll Christmas),45.03,112.08,Connor Bouchard,Spending
+2021-01-23,Expense (Build-a-Bear),-51.46,60.62,Connor Bouchard,Spending
+2021-01-24,Allowance,4.50,65.12,Connor Bouchard,Spending
+2021-01-31,Allowance,4.50,69.62,Connor Bouchard,Spending
+2021-01-31,Gift (Bouchard Valentines),5.00,74.62,Connor Bouchard,Spending
+2021-01-31,Extra (Tooth Fairy),5.00,79.62,Connor Bouchard,Spending
+2021-02-07,Allowance,4.50,84.12,Connor Bouchard,Spending
+2021-02-14,Allowance,4.50,88.62,Connor Bouchard,Spending
+2021-02-16,Expense (Lego Set),-36.85,51.77,Connor Bouchard,Spending
+2021-02-21,Allowance,4.50,56.27,Connor Bouchard,Spending
+2021-02-21,Expense (Lego Set),-10.59,45.68,Connor Bouchard,Spending
+2021-03-05,Allowance,4.50,50.18,Connor Bouchard,Spending
+2021-02-28,Expense (Goodwill),-5.32,44.86,Connor Bouchard,Spending
+2021-03-07,Allowance,4.50,49.36,Connor Bouchard,Spending
+2021-03-07,Gift (Grandfather Coop Christmas),50.00,99.36,Connor Bouchard,Spending
+2021-03-07,Expense (Tie Fighter),-42.43,56.93,Connor Bouchard,Spending
+2021-03-14,Allowance,4.50,61.43,Connor Bouchard,Spending
+2021-03-14,Bonus (ELA ANET),10.00,71.43,Connor Bouchard,Spending
+2021-03-14,Bonus (Report Card),5.00,76.43,Connor Bouchard,Spending
+2021-03-14,Expense (Lego Figures),-43.76,32.67,Connor Bouchard,Spending
+2021-03-14,Expense (Lego Figures),-26.55,6.12,Connor Bouchard,Spending
+2021-03-21,Allowance,4.50,10.62,Connor Bouchard,Spending
+2021-03-21,Gift (Bouchard St. Patrick's day),5.00,15.62,Connor Bouchard,Spending
+2021-03-28,Allowance,4.50,20.12,Connor Bouchard,Spending
+2021-03-28,Gift (Bouchard Easter),5.00,25.12,Connor Bouchard,Spending
+2021-04-04,Allowance,5.00,30.12,Connor Bouchard,Spending
+2021-04-04,Extra (Tooth Fairy),5.00,35.12,Connor Bouchard,Spending
+2021-04-10,Expense (Custom Lego Gun),-12.29,22.83,Connor Bouchard,Spending
+2021-04-11,Allowance,5.00,27.83,Connor Bouchard,Spending
+2021-04-18,Allowance,5.00,32.83,Connor Bouchard,Spending
+2021-04-22,Expense (Ducks in the Window),-10.19,22.64,Connor Bouchard,Spending
+2021-04-25,Allowance,5.00,27.64,Connor Bouchard,Spending
+2021-04-25,Transfer to Spending,1.49,29.13,Connor Bouchard,Spending
+2021-05-07,Allowance,5.00,34.13,Connor Bouchard,Spending
+2021-05-14,Allowance,5.00,39.13,Connor Bouchard,Spending
+2021-05-21,Allowance,5.00,44.13,Connor Bouchard,Spending
+2021-05-28,Allowance,5.00,49.13,Connor Bouchard,Spending
+2021-06-04,Allowance,5.00,54.13,Connor Bouchard,Spending
+2021-06-11,Allowance,5.00,59.13,Connor Bouchard,Spending
+2021-06-18,Allowance,5.00,64.13,Connor Bouchard,Spending
+2021-06-25,Allowance,5.00,69.13,Connor Bouchard,Spending
+2021-07-04,Allowance,5.00,74.13,Connor Bouchard,Spending
+2021-07-04,Expense (Good Will Blaster and Light Sabre),-8.51,65.62,Connor Bouchard,Spending
+2021-07-04,Expense (Bad Batch Lego Set Preorder),-106.24,-40.62,Connor Bouchard,Spending
+2021-07-11,Allowance,5.00,-35.62,Connor Bouchard,Spending
+2021-07-26,Allowance,5.00,-30.62,Connor Bouchard,Spending
+2021-08-02,Allowance,5.00,-25.62,Connor Bouchard,Spending
+2021-07-25,HouseBank Interest on Loan,-0.20,-25.82,Connor Bouchard,Spending
+2021-08-01,Allowance,5.00,-20.82,Connor Bouchard,Spending
+2021-08-08,Allowance,5.00,-15.82,Connor Bouchard,Spending
+2021-08-15,Allowance,5.00,-10.82,Connor Bouchard,Spending
+2021-08-22,Allowance,5.00,-5.82,Connor Bouchard,Spending
+2021-08-29,Allowance,5.00,-0.82,Connor Bouchard,Spending
+2021-09-05,Allowance,5.00,4.18,Connor Bouchard,Spending
+2021-09-06,Extra (Tooth Fairy),20.00,24.18,Connor Bouchard,Spending
+2021-09-06,Expense (Fortnight vBucks),-8.37,15.81,Connor Bouchard,Spending
+2021-09-12,Allowance,5.00,20.81,Connor Bouchard,Spending
+2021-09-19,Allowance,5.00,25.81,Connor Bouchard,Spending
+2021-09-25,Expense (Fortnight vBucks),-21.87,3.94,Connor Bouchard,Spending
+2021-09-26,Allowance,5.00,8.94,Connor Bouchard,Spending
+2021-10-03,Allowance,5.00,13.94,Connor Bouchard,Spending
+2021-10-17,Allowance,5.00,18.94,Connor Bouchard,Spending
+2021-10-24,Allowance,5.00,23.94,Connor Bouchard,Spending
+2021-10-31,Allowance,5.00,28.94,Connor Bouchard,Spending
+2021-11-07,Allowance,5.00,33.94,Connor Bouchard,Spending
+2021-11-14,Allowance,5.00,38.94,Connor Bouchard,Spending
+2021-11-21,Allowance,5.00,43.94,Connor Bouchard,Spending
+2021-11-21,Allowance,-7.29,36.65,Connor Bouchard,Spending
+2021-11-28,Allowance,5.00,41.65,Connor Bouchard,Spending
+2021-12-05,Allowance,5.00,46.65,Connor Bouchard,Spending
+2021-12-12,Allowance,5.00,51.65,Connor Bouchard,Spending
+2021-12-19,Allowance,5.00,56.65,Connor Bouchard,Spending
+2021-12-26,Allowance,5.00,61.65,Connor Bouchard,Spending
+2022-01-02,Allowance,5.00,66.65,Connor Bouchard,Spending
+2022-01-09,Allowance,5.00,71.65,Connor Bouchard,Spending
+2022-01-16,Allowance,5.00,76.65,Connor Bouchard,Spending
+2022-01-23,Allowance,5.00,81.65,Connor Bouchard,Spending
+2022-01-30,Allowance,5.00,86.65,Connor Bouchard,Spending
+2022-02-06,Allowance,5.00,91.65,Connor Bouchard,Spending
+2022-02-13,Allowance,5.00,96.65,Connor Bouchard,Spending
+2022-02-20,Allowance,5.00,101.65,Connor Bouchard,Spending
+2022-02-27,Allowance,5.00,106.65,Connor Bouchard,Spending
+2022-03-06,Allowance,5.00,111.65,Connor Bouchard,Spending
+2022-03-13,Allowance,5.00,116.65,Connor Bouchard,Spending
+2022-03-20,Allowance,5.00,121.65,Connor Bouchard,Spending
+2022-03-27,Allowance,5.00,126.65,Connor Bouchard,Spending
+2022-04-03,Allowance,11.00,137.65,Connor Bouchard,Spending
+2022-04-10,Allowance,11.00,148.65,Connor Bouchard,Spending
+2022-04-17,Allowance,11.00,159.65,Connor Bouchard,Spending
+2022-04-24,Allowance,11.00,170.65,Connor Bouchard,Spending
+2022-05-01,Allowance,11.00,181.65,Connor Bouchard,Spending
+2022-05-08,Allowance,11.00,192.65,Connor Bouchard,Spending
+2022-05-15,Allowance,11.00,203.65,Connor Bouchard,Spending
+2022-05-22,Allowance,11.00,214.65,Connor Bouchard,Spending
+2022-05-29,Allowance,11.00,225.65,Connor Bouchard,Spending
+2022-06-05,Allowance,11.00,236.65,Connor Bouchard,Spending
+2022-06-12,Allowance,11.00,247.65,Connor Bouchard,Spending
+2022-06-19,Allowance,11.00,258.65,Connor Bouchard,Spending
+2022-06-26,Allowance,11.00,269.65,Connor Bouchard,Spending
+2022-07-03,Allowance,11.00,280.65,Connor Bouchard,Spending
+2022-07-10,Allowance,11.00,291.65,Connor Bouchard,Spending
+2022-07-17,Allowance,11.00,302.65,Connor Bouchard,Spending
+2022-07-24,Allowance,11.00,313.65,Connor Bouchard,Spending
+2022-07-31,Allowance,11.00,324.65,Connor Bouchard,Spending
+2022-08-07,Allowance,11.00,335.65,Connor Bouchard,Spending
+2022-08-14,Allowance,11.00,346.65,Connor Bouchard,Spending
+2022-08-21,Allowance,11.00,357.65,Connor Bouchard,Spending
+2022-08-28,Allowance,11.00,368.65,Connor Bouchard,Spending
+2022-09-04,Allowance,11.00,379.65,Connor Bouchard,Spending
+2022-09-11,Allowance,11.00,390.65,Connor Bouchard,Spending
+2022-09-18,Allowance,11.00,401.65,Connor Bouchard,Spending
+2022-09-25,Allowance,11.00,412.65,Connor Bouchard,Spending
+2022-10-02,Allowance,11.00,423.65,Connor Bouchard,Spending
+2022-10-09,Allowance,11.00,434.65,Connor Bouchard,Spending
+2022-10-16,Allowance,11.00,445.65,Connor Bouchard,Spending
+2022-10-23,Allowance,11.00,456.65,Connor Bouchard,Spending
+2022-10-30,Allowance,11.00,467.65,Connor Bouchard,Spending
+2022-11-06,Allowance,11.00,478.65,Connor Bouchard,Spending
+2022-11-13,Allowance,11.00,489.65,Connor Bouchard,Spending
+2022-11-20,Allowance,11.00,500.65,Connor Bouchard,Spending
+2022-11-27,Allowance,11.00,511.65,Connor Bouchard,Spending
+2022-12-04,Allowance,11.00,522.65,Connor Bouchard,Spending
+2022-12-11,Allowance,11.00,533.65,Connor Bouchard,Spending
+2022-12-18,Allowance,11.00,544.65,Connor Bouchard,Spending
+2022-12-25,Allowance,11.00,555.65,Connor Bouchard,Spending
+2023-01-01,Allowance,11.00,566.65,Connor Bouchard,Spending
+2023-01-08,Allowance,11.00,577.65,Connor Bouchard,Spending
+2023-01-15,Allowance,11.00,588.65,Connor Bouchard,Spending
+2023-01-22,Allowance,11.00,599.65,Connor Bouchard,Spending
+2023-01-29,Allowance,11.00,610.65,Connor Bouchard,Spending
+2023-02-05,Allowance,11.00,621.65,Connor Bouchard,Spending
+2023-02-12,Allowance,11.00,632.65,Connor Bouchard,Spending
+2023-02-19,Allowance,11.00,643.65,Connor Bouchard,Spending
+2023-02-26,Allowance,11.00,654.65,Connor Bouchard,Spending
+2023-03-05,Allowance,11.00,665.65,Connor Bouchard,Spending
+2023-03-12,Allowance,11.00,676.65,Connor Bouchard,Spending
+2023-03-19,Allowance,11.00,687.65,Connor Bouchard,Spending
+2023-03-26,Allowance,11.00,698.65,Connor Bouchard,Spending
+2023-04-02,Allowance,12.00,710.65,Connor Bouchard,Spending
+2023-04-09,Allowance,12.00,722.65,Connor Bouchard,Spending
+2023-04-16,Allowance,12.00,734.65,Connor Bouchard,Spending
+2023-04-23,Allowance,12.00,746.65,Connor Bouchard,Spending
+2023-04-30,Allowance,12.00,758.65,Connor Bouchard,Spending
+2023-05-07,Allowance,12.00,770.65,Connor Bouchard,Spending
+2023-05-14,Allowance,12.00,782.65,Connor Bouchard,Spending
+2023-05-21,Allowance,12.00,794.65,Connor Bouchard,Spending
+2023-05-28,Allowance,12.00,806.65,Connor Bouchard,Spending
+2023-06-04,Allowance,12.00,818.65,Connor Bouchard,Spending
+2023-06-11,Allowance,12.00,830.65,Connor Bouchard,Spending
+2023-06-18,Allowance,12.00,842.65,Connor Bouchard,Spending
+2023-06-25,Allowance,12.00,854.65,Connor Bouchard,Spending
+2023-07-02,Allowance,12.00,866.65,Connor Bouchard,Spending
+2023-07-09,Allowance,12.00,878.65,Connor Bouchard,Spending
+2023-07-16,Allowance,12.00,890.65,Connor Bouchard,Spending
+2023-07-23,Allowance,12.00,902.65,Connor Bouchard,Spending
+2023-07-30,Allowance,12.00,914.65,Connor Bouchard,Spending
+2023-08-06,Allowance,12.00,926.65,Connor Bouchard,Spending
+2023-08-13,Allowance,12.00,938.65,Connor Bouchard,Spending
+2023-08-20,Allowance,12.00,950.65,Connor Bouchard,Spending
+2023-08-27,Allowance,12.00,962.65,Connor Bouchard,Spending
+2023-09-03,Allowance,12.00,974.65,Connor Bouchard,Spending
+2023-09-10,Allowance,12.00,986.65,Connor Bouchard,Spending
+2023-09-17,Allowance,12.00,998.65,Connor Bouchard,Spending
+2023-09-24,Allowance,12.00,1010.65,Connor Bouchard,Spending
+2023-10-01,Allowance,12.00,1022.65,Connor Bouchard,Spending
+2023-10-08,Allowance,12.00,1034.65,Connor Bouchard,Spending
+2023-10-15,Allowance,12.00,1046.65,Connor Bouchard,Spending
+2023-10-22,Allowance,12.00,1058.65,Connor Bouchard,Spending
+2023-10-29,Allowance,12.00,1070.65,Connor Bouchard,Spending
+2023-11-05,Allowance,12.00,1082.65,Connor Bouchard,Spending
+2023-11-12,Allowance,12.00,1094.65,Connor Bouchard,Spending
+2023-11-19,Allowance,12.00,1106.65,Connor Bouchard,Spending
+2023-11-26,Allowance,12.00,1118.65,Connor Bouchard,Spending
+2023-12-03,Allowance,12.00,1130.65,Connor Bouchard,Spending
+2023-12-10,Allowance,12.00,1142.65,Connor Bouchard,Spending
+2023-12-17,Allowance,12.00,1154.65,Connor Bouchard,Spending
+2023-12-24,Allowance,12.00,1166.65,Connor Bouchard,Spending
+2023-12-31,Allowance,12.00,1178.65,Connor Bouchard,Spending
+2024-01-07,Allowance,12.00,1190.65,Connor Bouchard,Spending
+2024-01-14,Allowance,12.00,1202.65,Connor Bouchard,Spending
+2024-01-21,Allowance,12.00,1214.65,Connor Bouchard,Spending
+2024-01-28,Allowance,12.00,1226.65,Connor Bouchard,Spending
+2024-02-04,Allowance,12.00,1238.65,Connor Bouchard,Spending
+2024-02-11,Allowance,12.00,1250.65,Connor Bouchard,Spending
+2024-02-18,Allowance,12.00,1262.65,Connor Bouchard,Spending
+2024-02-25,Allowance,12.00,1274.65,Connor Bouchard,Spending
+2024-03-03,Allowance,12.00,1286.65,Connor Bouchard,Spending
+2024-03-10,Allowance,12.00,1298.65,Connor Bouchard,Spending
+2024-03-17,Allowance,12.00,1310.65,Connor Bouchard,Spending
+2024-03-24,Allowance,12.00,1322.65,Connor Bouchard,Spending
+2024-03-31,Allowance,13.00,1335.65,Connor Bouchard,Spending
+2024-04-07,Allowance,13.00,1348.65,Connor Bouchard,Spending
+2024-04-14,Allowance,13.00,1361.65,Connor Bouchard,Spending
+2024-04-21,Allowance,13.00,1374.65,Connor Bouchard,Spending
+2024-04-28,Allowance,13.00,1387.65,Connor Bouchard,Spending
+2024-05-05,Allowance,13.00,1400.65,Connor Bouchard,Spending
+2024-05-12,Allowance,13.00,1413.65,Connor Bouchard,Spending
+2024-05-19,Allowance,13.00,1426.65,Connor Bouchard,Spending
+2024-05-26,Allowance,13.00,1439.65,Connor Bouchard,Spending
+2024-05-26,Audit (reconciliation after data loss),-1138.32,301.33,Connor Bouchard,Spending
+2024-06-02,Allowance,13.00,314.33,Connor Bouchard,Spending
+2024-06-09,Allowance,13.00,327.33,Connor Bouchard,Spending
+2024-06-16,Allowance,13.00,340.33,Connor Bouchard,Spending
+2024-06-19,Gift (Transformer),-19.99,320.34,Connor Bouchard,Spending
+2024-06-19,Expense (Transformer),-76.20,244.14,Connor Bouchard,Spending
+2024-06-23,Allowance,13.00,257.14,Connor Bouchard,Spending
+2024-06-30,Allowance,13.00,270.14,Connor Bouchard,Spending
+2024-07-07,Allowance,13.00,283.14,Connor Bouchard,Spending
+2024-07-10,Expense (Zombie Hideout),-40.36,242.78,Connor Bouchard,Spending
+2024-07-14,Allowance,13.00,255.78,Connor Bouchard,Spending
+2024-07-21,Allowance,13.00,268.78,Connor Bouchard,Spending
+2024-07-28,Allowance,13.00,281.78,Connor Bouchard,Spending
+2024-08-02,Expense (Dinosaur),-34.99,246.79,Connor Bouchard,Spending
+2024-08-04,Allowance,13.00,259.79,Connor Bouchard,Spending
+2024-08-11,Allowance,13.00,272.79,Connor Bouchard,Spending
+2024-08-18,Allowance,13.00,285.79,Connor Bouchard,Spending
+2024-08-18,Expense (Legos),-12.99,272.80,Connor Bouchard,Spending
+2024-08-18,Expense (Marvel Figure),-24.99,247.81,Connor Bouchard,Spending
+2024-08-25,Allowance,13.00,260.81,Connor Bouchard,Spending
+2024-09-01,Allowance,13.00,273.81,Connor Bouchard,Spending
+2024-09-04,Expense (Action Figure),-85.00,188.81,Connor Bouchard,Spending
+2024-09-08,Allowance,13.00,201.81,Connor Bouchard,Spending
+2024-09-12,Expense (Pokemon Cards),-18.00,183.81,Connor Bouchard,Spending
+2024-09-15,Allowance,13.00,196.81,Connor Bouchard,Spending
+2024-09-22,Allowance,13.00,209.81,Connor Bouchard,Spending
+2024-09-29,Allowance,13.00,222.81,Connor Bouchard,Spending
+2024-09-30,Expense (Playstation VBucks),-10.00,212.81,Connor Bouchard,Spending
+2024-10-06,Allowance,13.00,225.81,Connor Bouchard,Spending
+2024-10-09,Expense (Oculus Game),-42.29,183.52,Connor Bouchard,Spending
+2024-10-13,Allowance,13.00,196.52,Connor Bouchard,Spending
+2024-10-14,Expense (Funko Pop Figure),-35.00,161.52,Connor Bouchard,Spending
+2024-10-20,Allowance,13.00,174.52,Connor Bouchard,Spending
+2024-10-27,Allowance,13.00,187.52,Connor Bouchard,Spending
+2024-10-26,Expense (NYC Figure),-185.14,2.38,Connor Bouchard,Spending
+2024-11-03,Allowance,13.00,15.38,Connor Bouchard,Spending
+2024-11-10,Allowance,13.00,28.38,Connor Bouchard,Spending
+2024-11-17,Allowance,13.00,41.38,Connor Bouchard,Spending
+2024-11-21,Expense (Nerf Gun),-23.90,17.48,Connor Bouchard,Spending
+2024-11-24,Allowance,13.00,30.48,Connor Bouchard,Spending
+2024-12-01,Allowance,13.00,43.48,Connor Bouchard,Spending
+2024-12-08,Expense (V-Bucks),-40.00,3.48,Connor Bouchard,Spending
+2024-12-08,Allowance,13.00,16.48,Connor Bouchard,Spending
+2024-12-15,Allowance,13.00,29.48,Connor Bouchard,Spending
+2024-12-22,Allowance,13.00,42.48,Connor Bouchard,Spending
+2024-12-29,Allowance,13.00,55.48,Connor Bouchard,Spending
+2025-01-05,Allowance,13.00,68.48,Connor Bouchard,Spending
+2025-01-12,Expense (Tamashil Nation),-51.18,17.30,Connor Bouchard,Spending
+2025-01-12,Allowance,13.00,30.30,Connor Bouchard,Spending
+2025-01-19,Allowance,13.00,43.30,Connor Bouchard,Spending
+2025-01-26,Allowance,13.00,56.30,Connor Bouchard,Spending
+2025-02-02,Allowance,13.00,69.30,Connor Bouchard,Spending
+2025-02-09,Allowance,13.00,82.30,Connor Bouchard,Spending
+2025-02-10,Expense (Amazon),-15.29,67.01,Connor Bouchard,Spending
+2025-02-16,Allowance,13.00,80.01,Connor Bouchard,Spending
+2025-02-18,Expense (Dinosaur),-34.99,45.02,Connor Bouchard,Spending
+2025-02-23,Allowance,13.00,58.02,Connor Bouchard,Spending
+2025-02-24,Expense (Figure),-27.00,31.02,Connor Bouchard,Spending
+2025-02-26,Expense (Moon Knight - Marvel Ledgends TV),-15.94,15.08,Connor Bouchard,Spending
+2025-03-02,Allowance,13.00,28.08,Connor Bouchard,Spending
+2025-03-02,Expense (Action figure),-24.99,3.09,Connor Bouchard,Spending
+2025-03-02,Expense (Action Figure),-17.66,-14.57,Connor Bouchard,Spending
+2025-03-09,Allowance,13.00,-1.57,Connor Bouchard,Spending
+2025-03-16,Allowance,13.00,11.43,Connor Bouchard,Spending
+2025-03-23,Allowance,13.00,24.43,Connor Bouchard,Spending
+2025-03-30,Allowance,13.00,37.43,Connor Bouchard,Spending
+2025-04-06,Allowance,14.00,51.43,Connor Bouchard,Spending
+2025-04-13,Allowance,14.00,65.43,Connor Bouchard,Spending
+2025-04-20,Allowance,14.00,79.43,Connor Bouchard,Spending
+2025-04-22,Expense (Cash),-60.00,19.43,Connor Bouchard,Spending
+2025-04-27,Allowance,14.00,33.43,Connor Bouchard,Spending
+2025-04-28,Extra (Cash Deposit: Left over from Trip),30.00,63.43,Connor Bouchard,Spending
+2025-05-02,Expense (Action Figures),-42.48,20.95,Connor Bouchard,Spending
+2025-05-04,Allowance,14.00,34.95,Connor Bouchard,Spending
+2025-05-11,Allowance,14.00,48.95,Connor Bouchard,Spending
+2025-05-18,Allowance,14.00,62.95,Connor Bouchard,Spending
+2025-05-21,Bonus (Complete RE and ),100.00,162.95,Connor Bouchard,Spending
+2025-05-21,Extra (Madrachim),60.00,222.95,Connor Bouchard,Spending
+2025-05-21,Expense (Action Figures),-200.00,22.95,Connor Bouchard,Spending
+2025-05-25,Allowance,14.00,36.95,Connor Bouchard,Spending
+2025-06-01,Allowance,14.00,50.95,Connor Bouchard,Spending
+2025-06-08,Allowance,14.00,64.95,Connor Bouchard,Spending
+2025-06-15,Allowance,14.00,78.95,Connor Bouchard,Spending
+2025-06-22,Allowance,14.00,92.95,Connor Bouchard,Spending
+2025-06-22,Expense (Action Figure),-42.80,50.15,Connor Bouchard,Spending
+2025-06-29,Allowance,14.00,64.15,Connor Bouchard,Spending
+2025-06-30,Expense (Gaming Mouse 50%),-17.00,47.15,Connor Bouchard,Spending
+2025-07-03,Expense (Action Figure),-37.18,9.97,Connor Bouchard,Spending
+2025-07-06,Allowance,14.00,23.97,Connor Bouchard,Spending
+2025-07-13,Allowance,14.00,37.97,Connor Bouchard,Spending
+2025-07-20,Allowance,14.00,51.97,Connor Bouchard,Spending
+2025-07-27,Allowance,14.00,65.97,Connor Bouchard,Spending
+2025-08-03,Allowance,14.00,79.97,Connor Bouchard,Spending
+2025-08-05,Expense (Red Five Action Figure),-60.55,19.42,Connor Bouchard,Spending
+2025-08-10,Allowance,14.00,33.42,Connor Bouchard,Spending
+2025-08-11,Expense (Mr Fantastic Action Figure),-1.18,32.24,Connor Bouchard,Spending
+2025-08-17,Allowance,14.00,46.24,Connor Bouchard,Spending
+2025-08-24,Allowance,14.00,60.24,Connor Bouchard,Spending
+2025-08-31,Allowance,14.00,74.24,Connor Bouchard,Spending
+2025-09-01,Expense (Most Excellent Action Figure),-46.00,28.24,Connor Bouchard,Spending
+2025-09-07,Allowance,14.00,42.24,Connor Bouchard,Spending
+2025-09-08,Expense (Target),-42.24,0.00,Connor Bouchard,Spending
+2025-09-22,Extra (Michelle),24.46,24.46,Connor Bouchard,Spending
+2025-09-13,Expense (Target),-24.46,0.00,Connor Bouchard,Spending
+2025-09-14,Allowance,14.00,14.00,Connor Bouchard,Spending
+2025-09-21,Allowance,14.00,28.00,Connor Bouchard,Spending
+2025-09-22,Extra (NYC),50.00,78.00,Connor Bouchard,Spending
+2025-09-22,Expense (NYC),-78.00,0.00,Connor Bouchard,Spending
+2025-09-28,Allowance,14.00,14.00,Connor Bouchard,Spending
+2025-10-05,Allowance,14.00,28.00,Connor Bouchard,Spending
+2025-10-12,Allowance,14.00,42.00,Connor Bouchard,Spending
+2025-10-19,Allowance,14.00,56.00,Connor Bouchard,Spending
+2025-10-26,Allowance,14.00,70.00,Connor Bouchard,Spending
+2025-11-02,Allowance,14.00,84.00,Connor Bouchard,Spending
+2025-11-04,Expense (Action Figure),-81.00,3.00,Connor Bouchard,Spending
+2025-11-09,Allowance,14.00,17.00,Connor Bouchard,Spending
+2025-11-16,Allowance,14.00,31.00,Connor Bouchard,Spending
+2025-11-23,Allowance,14.00,45.00,Connor Bouchard,Spending
+2025-11-23,Expense (Action Figure),-45.00,0.00,Connor Bouchard,Spending
+2025-11-30,Allowance,14.00,14.00,Connor Bouchard,Spending
+2025-12-07,Allowance,14.00,28.00,Connor Bouchard,Spending
+2025-12-14,Allowance,14.00,42.00,Connor Bouchard,Spending
+2025-12-21,Allowance,14.00,56.00,Connor Bouchard,Spending
+2025-12-25,Expense Unknown,-5.19,50.81,Connor Bouchard,Spending
+2025-12-28,Allowance,14.00,64.81,Connor Bouchard,Spending
+2026-01-04,Allowance,14.00,78.81,Connor Bouchard,Spending
+2026-01-11,Allowance,14.00,92.81,Connor Bouchard,Spending
+2026-01-18,Allowance,14.00,106.81,Connor Bouchard,Spending
+2026-01-20,Expense Unknown - Micah,-20.00,86.81,Connor Bouchard,Spending
+2026-01-25,Allowance,14.00,100.81,Connor Bouchard,Spending
+2026-02-01,Allowance,14.00,114.81,Connor Bouchard,Spending
+2026-02-01,Expense (Batman Figure),-108.35,6.46,Connor Bouchard,Spending
+2026-02-08,Allowance,14.00,20.46,Connor Bouchard,Spending
+2026-02-15,Allowance,14.00,34.46,Connor Bouchard,Spending
+2026-02-22,Allowance,14.00,48.46,Connor Bouchard,Spending
+2026-03-01,Allowance,14.00,62.46,Connor Bouchard,Spending
+2026-03-08,Allowance,14.00,76.46,Connor Bouchard,Spending
+2026-03-09,Expense (Shopping),-38.00,38.46,Connor Bouchard,Spending
+2026-03-15,Allowance,14.00,52.46,Connor Bouchard,Spending
+2026-03-22,Allowance,14.00,66.46,Connor Bouchard,Spending
+2026-03-29,Allowance,14.00,80.46,Connor Bouchard,Spending
+2026-04-05,Allowance,15.00,95.46,Connor Bouchard,Spending
+2026-04-12,Allowance,15.00,110.46,Connor Bouchard,Spending
+2026-04-19,Allowance,15.00,125.46,Connor Bouchard,Spending
+2026-04-26,Allowance,15.00,140.46,Connor Bouchard,Spending
+2026-05-03,Allowance,15.00,155.46,Connor Bouchard,Spending
+2026-05-05,Expense (Shopping),-27.00,128.46,Connor Bouchard,Spending
+2026-05-10,Allowance,15.00,143.46,Connor Bouchard,Spending
+2026-05-17,Allowance,15.00,158.46,Connor Bouchard,Spending
+2026-05-18,Expense (Action Figure),-80.00,78.46,Connor Bouchard,Spending
+2026-05-18,Expense (Star Wars Figure),-27.00,51.46,Connor Bouchard,Spending
+2026-05-24,Allowance,15.00,66.46,Connor Bouchard,Spending
+2026-05-31,Allowance,15.00,81.46,Connor Bouchard,Spending
+2026-06-07,Allowance,15.00,96.46,Connor Bouchard,Spending
+2026-06-14,Allowance,15.00,111.46,Connor Bouchard,Spending
+2026-06-21,Allowance,15.00,126.46,Connor Bouchard,Spending
+2026-06-28,Allowance,15.00,141.46,Connor Bouchard,Spending
+2026-06-29,Expense (Sports Zone Figure),-110.00,31.46,Connor Bouchard,Spending
+2026-07-05,Allowance,15.00,46.46,Connor Bouchard,Spending
+2026-07-06,Expense (Action Figure),-32.00,14.46,Connor Bouchard,Spending
+2026-07-12,Allowance,15.00,29.46,Connor Bouchard,Spending
+2026-07-19,Allowance,15.00,44.46,Connor Bouchard,Spending
+2026-07-26,Allowance,15.00,59.46,Connor Bouchard,Spending
+2026-08-02,Allowance,15.00,74.46,Connor Bouchard,Spending
+2026-08-09,Allowance,15.00,89.46,Connor Bouchard,Spending
+2026-08-16,Allowance,15.00,104.46,Connor Bouchard,Spending
+2026-08-23,Allowance,15.00,119.46,Connor Bouchard,Spending
+2026-08-30,Allowance,15.00,134.46,Connor Bouchard,Spending
+2026-09-06,Allowance,15.00,149.46,Connor Bouchard,Spending
+2026-09-13,Allowance,15.00,164.46,Connor Bouchard,Spending
+2026-09-20,Allowance,15.00,179.46,Connor Bouchard,Spending
+2026-09-27,Allowance,15.00,194.46,Connor Bouchard,Spending
