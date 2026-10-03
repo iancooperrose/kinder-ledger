@@ -14,7 +14,7 @@ Details and rationale are in `kinder-ledger-requirements.md` and `kinder-ledger-
 - **Savings interest:** posted monthly on the last Sunday of the month, at a monthly rate set by the savings balance: under $1,000 is 2.00%, $1,000–1,999 is 1.50%, $2,000–2,999 is 1.00%, $3,000–4,999 is 0.50%, $5,000–9,999 is 0.25%, and $10,000+ is the market rate, entered manually.
 - **Accounts:** Spending and Savings. Historic Gift money is merged into Spending.
 - **Negative balances:** allowed with a warning; no interest is charged.
-- **Source of truth:** `house-rose-general-ledger.csv` is updated with every transaction. On startup it's loaded into PostgreSQL, which a local `compose.yaml` runs in Docker Desktop.
+- **Source of truth:** `kinder-ledger.csv` is updated with every transaction. On startup it's loaded into PostgreSQL, which a local `compose.yaml` runs in Docker Desktop.
 - **Architecture:** the API provides all logic and data management; the UI is separate.
 - **Access:** `ian` is admin. `aimee`, `matt`, `michelle`, `kristin`, and `laurel` are read-only for all children. `connor`, `kate` (Kathleen), and `coop` (Elizabeth) are read-only for their own accounts only.
 - **Implementation (planning interview 2026-10-03):** Kotlin/Spring Boot 4 API and a separate HTMX UI, all in Docker compose on Ian's Mac (UI on the home LAN). The CSV is versioned in its own `data/` git repo. Username/password login. Transactions are voided rather than deleted. See `kinder-ledger-plan.md`.

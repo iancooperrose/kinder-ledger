@@ -7,7 +7,7 @@ plugins {
 }
 
 allprojects {
-    group = "house.rose.kinderledger"
+    group = "kinderledger"
     version = "1.0.0-M1-SNAPSHOT"
 }
 

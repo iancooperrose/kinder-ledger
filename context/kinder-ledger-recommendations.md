@@ -9,7 +9,7 @@ Decision IDs refer to `kinder-ledger-decisions.md`; risk IDs refer to `kinder-le
 
 ## Importing history into PostgreSQL
 4. ~~Import the 9 CSVs with a `source = 'spreadsheet-import'` marker.~~ Superseded by D-27/D-28: the general-ledger CSV is the source of truth and is reloaded on every start.
-5. **Gift → Spending merge (D-25):** done by `wip/export_ledger.py --single` (D-19). **Import `house-rose-general-ledger.csv`** rather than the 9 per-account files. Gift↔Spending transfers are already netted out (21 rows). Merged Spending end balances as of 2026-10-03: Connor $194.46, Kathleen $116.42, Elizabeth $116.01.
+5. **Gift → Spending merge (D-25):** done by `wip/export_ledger.py --single` (D-19). **Import `kinder-ledger.csv`** rather than the 9 per-account files. Gift↔Spending transfers are already netted out (21 rows). Merged Spending end balances as of 2026-10-03: Connor $194.46, Kathleen $116.42, Elizabeth $116.01.
 6. Keep audit rows as their own transaction kind (e.g. `adjustment`) rather than a deposit or withdrawal, so reports can exclude them.
 7. Store money as `numeric(12,2)`. Round interest to cents when posting, so balances are always the sum of amounts (avoids R-16).
 
@@ -23,7 +23,7 @@ Decision IDs refer to `kinder-ledger-decisions.md`; risk IDs refer to `kinder-le
 14. Record edits with an audit trail (who/when/before/after). The 2024 data loss (R-03) shows why history needs protecting. Back up the database regularly.
 
 ## Source of truth, API & access
-17. **Give the live CSV its own home**: decided as `data/house-rose-general-ledger.csv` in a separate git repo (D-41, R-20).
+17. **Give the live CSV its own home**: decided as `data/kinder-ledger.csv` in a separate git repo (D-41, R-20).
 18. **Add a stable `id` column to the CSV**: approved as CSV v2 with `id,kind,rate,status` (D-40).
 19. On startup, **truncate and reload only the ledger table**, inside one database transaction, and check that balances equal the running sum of amounts. Fail fast on a malformed CSV rather than starting with partial data.
 20. **Write path:** validate → recompute balances → write CSV to a temp file → atomic rename → update PostgreSQL. One writer at a time (R-22, R-23).

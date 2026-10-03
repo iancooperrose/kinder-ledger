@@ -9,7 +9,7 @@ Milestone **1.0.0-M1 delivers all of version 1** (D-33), built in 11 phases. Eac
 - Risks: `kinder-ledger-risks.md` (R-xx)
 - Recommendations: `kinder-ledger-recommendations.md`
 - Terms: `kinder-ledger-terms.md`
-- Seed data: `wip/export/house-rose-general-ledger.csv` (3,857 rows, last row 2026-09-27)
+- Seed data: `wip/export/kinder-ledger.csv` (3,857 rows, last row 2026-09-27)
 
 Interview date: 2026-10-03.
 
@@ -35,7 +35,7 @@ Interview date: 2026-10-03.
                                                                          │ read/write + JGit commit/push
                                                                          ▼
                                                                  ./data  (separate git repo)
-                                                                   house-rose-general-ledger.csv  ← source of truth
+                                                                   kinder-ledger.csv              ← source of truth
                                                                    backups/*.sql                  ← nightly, from "backup"
                                                                          ▲
                                                      backup (postgres:18 image, pg_dump at 02:15)
@@ -48,7 +48,7 @@ Interview date: 2026-10-03.
 | UI | `ledger-ui`: Spring Web MVC + **JTE** (`.kte`) + **HTMX 2** (vendored static file). Calls the API with `RestClient` | D-34, D-35 |
 | Future UI | v2 Kotlin/WASM UI uses the same JSON API and login flow | D-34 |
 | Persistence | PostgreSQL 18, **Flyway** migrations, Spring `JdbcClient` (no ORM) | D-55 |
-| Source of truth | `data/house-rose-general-ledger.csv`, CSV **v2** format (§2) | D-27, D-40, D-41 |
+| Source of truth | `data/kinder-ledger.csv`, CSV **v2** format (§2) | D-27, D-40, D-41 |
 | CSV versioning | `data/` is its own git repo, ignored by the code repo. The API commits with **JGit** after every change and pushes if `DATA_REPO_REMOTE` is set | D-41 |
 | Auth | Username + password (bcrypt). API `POST /auth/login` → HS256 **JWT** (8 h). The UI keeps the JWT in its server-side session | D-36 |
 | Roles | `ADMIN`, `READ_ALL`, `READ_OWN` (+ owner scope) | D-30, D-38 |
@@ -135,7 +135,7 @@ id,date,description,amount,balance,owner,type,kind,rate,status
 ### 4.1 Startup load (D-28, recommendation 19)
 1. Flyway migrates.
 2. Take the **writer lock** (in-JVM `ReentrantLock` + `pg_advisory_lock`).
-3. Read `data/house-rose-general-ledger.csv`. If the header is v1, migrate (§2), write, and commit.
+3. Read `data/kinder-ledger.csv`. If the header is v1, migrate (§2), write, and commit.
 4. Validate (§2). On failure, readiness stays `DOWN` with the reason and the DB is left as it was.
 5. In one DB transaction: `TRUNCATE ledger_transaction`, then batch-insert all rows. Commit.
 6. Record a `system_event` (row count, file SHA-256, data-repo HEAD).
@@ -149,9 +149,9 @@ Every change (create, edit, void, adjust, job post, override applied to posted r
 3. Apply the change in memory, re-sort (§2), and recompute all balances.
 4. Collect **warnings**: any posted row's balance < 0 (D-24); for Savings edits dated before existing interest rows, the list of affected interest rows (D-48).
 5. If there's a negative-balance warning and the request doesn't include `acknowledgeNegativeBalance=true`, return **422** `negative-balance` with the projected balances. Nothing is written (D-51).
-6. Write the CSV to `data/.house-rose-general-ledger.csv.tmp`, `fsync`, then **atomic rename**. If this fails, return 500 and write nothing else.
+6. Write the CSV to `data/.kinder-ledger.csv.tmp`, `fsync`, then **atomic rename**. If this fails, return 500 and write nothing else.
 7. Update the DB in one transaction: replace the changed rows and update `seq`/`balance` for the affected account. Write `audit_event`.
-8. JGit commit `data/house-rose-general-ledger.csv` with the message `<action> <txn-id> by <username>: <description> <amount>`, and store the SHA on the `audit_event`.
+8. JGit commit `data/kinder-ledger.csv` with the message `<action> <txn-id> by <username>: <description> <amount>`, and store the SHA on the `audit_event`.
 9. If `DATA_REPO_REMOTE` is set, push asynchronously. A failed push is retried hourly and logged to `system_event`; it never fails the request.
 10. Release the lock and return `{ transaction, warnings[] }`.
 
@@ -281,7 +281,7 @@ Each phase lists its **deliverables**, its **tests**, and a **gate**. Don't star
 
 ### Phase 1 — Data repo & CSV v2 codec (`ledger-domain`)
 **Deliverables**
-- `ops/init-data-repo.sh`: refuses if `data/.git` already exists. Otherwise it runs `git init data`, copies `wip/export/house-rose-general-ledger.csv`, and commits `seed from spreadsheet export (cutoff 2026-10-03)`.
+- `ops/init-data-repo.sh`: refuses if `data/.git` already exists. Otherwise it runs `git init data`, copies `wip/export/kinder-ledger.csv`, and commits `seed from spreadsheet export (cutoff 2026-10-03)`.
 - `Money` (BigDecimal, scale 2, HALF_UP); `LedgerRow`; `CsvLedgerCodec` (v1 read, v2 read/write, RFC 4180); `LedgerOrdering`; `BalanceCalculator`; `KindClassifier` (D-50); `LedgerValidator`.
 
 **Tests (unit)**

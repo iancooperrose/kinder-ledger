@@ -43,11 +43,11 @@ These refine `kinder-ledger-1.0-notes.md`. Decision IDs refer to `kinder-ledger-
 - Ledger is a PostgreSQL table; export all or filtered data to CSV.
 
 ### Source of truth & startup
-- **`house-rose-general-ledger.csv` is the source of truth** (D-27). Every transaction the app creates, edits, or voids is written to it. It lives at `data/house-rose-general-ledger.csv` in a separate git repo; every change is committed and pushed to a private remote once one is configured (D-41).
+- **`kinder-ledger.csv` is the source of truth** (D-27). Every transaction the app creates, edits, or voids is written to it. It lives at `data/kinder-ledger.csv` in a separate git repo; every change is committed and pushed to a private remote once one is configured (D-41).
 - CSV v2 columns: `id,date,description,amount,balance,owner,type,kind,rate,status` (D-40). Transactions are voided, never deleted (D-45).
 - Users, withholding, settings, and the edit history are stored in PostgreSQL and backed up nightly to `data/backups/` (D-39).
 - **On startup** the app reads the CSV and loads it into PostgreSQL (D-28). The database is a working copy for queries and the API.
-- Starting history is the `wip/export/house-rose-general-ledger.csv` export (D-19). The 9 per-account CSVs are not imported.
+- Starting history is the `wip/export/kinder-ledger.csv` export (D-19). The 9 per-account CSVs are not imported.
 - A **local `compose.yaml`** runs the whole app in Docker Desktop: database, API, UI, and backup (D-31, D-43).
 
 ### Architecture

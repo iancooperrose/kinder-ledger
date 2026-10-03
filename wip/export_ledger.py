@@ -1,8 +1,8 @@
-"""Export per-child, per-account transaction history CSVs from the HouseRoseBank workbook.
+"""Export per-child, per-account transaction history CSVs from the Kinder Ledger source workbook.
 
 Usage (requires openpyxl):
     python wip/export_ledger.py            # one CSV per child and account (9 files)
-    python wip/export_ledger.py --single   # one house-rose-general-ledger.csv, Gift merged into Spending
+    python wip/export_ledger.py --single   # one kinder-ledger.csv, Gift merged into Spending
 
 The workbook's formulas are re-evaluated here rather than read from Excel's cached
 values because Kathleen's sheet caches #VALUE! for 2014-2021 (see
@@ -22,9 +22,9 @@ import openpyxl
 from openpyxl.utils import column_index_from_string
 
 ROOT = Path(__file__).resolve().parent.parent
-WORKBOOK = ROOT / "wip" / "MiseEnPlace-HouseRoseBank-GeneralLedger.xlsx"
+WORKBOOK = ROOT / "wip" / "kinder-ledger-source.xlsx"
 OUT_DIR = ROOT / "wip" / "export"
-SINGLE_FILE = "house-rose-general-ledger.csv"
+SINGLE_FILE = "kinder-ledger.csv"
 HEADER = ["date", "description", "amount", "balance", "owner", "type"]
 CUTOFF = datetime.date(2026, 10, 3)  # D-01: history through 2026-10-03, no future schedule rows
 EPOCH = datetime.datetime(1899, 12, 30)

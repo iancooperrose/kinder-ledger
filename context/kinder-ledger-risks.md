@@ -1,6 +1,6 @@
 # Kinder Ledger — Risks & Data-Quality Findings
 
-Found while analysing `wip/MiseEnPlace-HouseRoseBank-GeneralLedger.xlsx` (last saved 2026-07-28) on 2026-10-03. Decision IDs refer to `kinder-ledger-decisions.md`.
+Found while analysing `wip/kinder-ledger-source.xlsx` (last saved 2026-07-28) on 2026-10-03. Decision IDs refer to `kinder-ledger-decisions.md`.
 
 ## Risk register (reviewed with owner 2026-10-03)
 
@@ -14,7 +14,7 @@ Status: **Action** = owner task with a deadline · **Mitigated** = handled by th
 | R-04 | **Connor received the full-age rate from age 11, not 13** (the formula uses `<11`): 104 Sundays, 2022-04-03 → 2024-03-24, $598.00 extra to each of Savings and Spending. | History shows payments that break the stated rule. | **Resolved by the 2024 audit** | No reversal. The 2024-05-26 audit reset the balances to verified values, so the balance after it is the same whichever rule had been used. Under the age-13 rule, the computed Savings balance would have been within $7.67 of the verified one, which shows the verified balances already exclude the overpayment. Reversing it would charge Connor twice (D-12, D-57). |
 | R-05 | **Age is computed as `ROUNDDOWN((date − DOB)/365)`**, which ignores leap days, so birthdays tick over a few days early. | Past rate changes happened up to ~5 days early. | **Resolved (app)** | The app uses calendar birthdays (plan §4.3), with boundary tests in Phase 5. Past payments stay as recorded. |
 | R-06 | **Estimated dates** for Kathleen rows 430 and 844–845 (D-09, D-10). | Those rows may be dated up to months off. | **Accepted** | The amounts are right. Logged. |
-| R-20 | **Re-running `wip/export_ledger.py --single` would overwrite the source of truth** if it were still the live file. | Loss of all app-entered history. | **Mitigated** | The live CSV is `data/house-rose-general-ledger.csv` in its own git repo (D-41). `ops/init-data-repo.sh` refuses to run if `data/.git` exists. `wip/export/` is a read-only seed. |
+| R-20 | **Re-running `wip/export_ledger.py --single` would overwrite the source of truth** if it were still the live file. | Loss of all app-entered history. | **Mitigated** | The live CSV is `data/kinder-ledger.csv` in its own git repo (D-41). `ops/init-data-repo.sh` refuses to run if `data/.git` exists. `wip/export/` is a read-only seed. |
 | R-21 | The CSV had no transaction ID, kind, or rate; non-ledger data had no home. | — | **Resolved** | CSV v2 adds `id,kind,rate,status` (D-40). Non-ledger tables aren't reloaded and are backed up nightly (D-39). Plan Phases 1–2 and 9. |
 | R-22 | **CSV and PostgreSQL can diverge** if one write succeeds and the other fails, or if the CSV is edited by hand while the app is running. | The database differs from the source of truth. | **Mitigated** | CSV first (temp file + atomic rename), then the DB; the writer lock serialises writes. If the DB update fails, the API reloads from the CSV. Hand edits take effect on restart. Parity tests in every write test (plan §4.2, Phase 3). |
 | R-23 | **Every edit rewrites the CSV.** Running balances (D-26) mean a back-dated change rewrites every later balance for that account. | Whole-file rewrite (~250 KB) and larger data-repo diffs. | **Accepted** | Small file; an atomic rewrite is simple and safe. |

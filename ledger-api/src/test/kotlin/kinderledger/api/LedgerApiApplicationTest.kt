@@ -1,4 +1,4 @@
-package house.rose.kinderledger.api
+package kinderledger.api
 
 import io.kotest.matchers.string.shouldStartWith
 import org.junit.jupiter.api.Test

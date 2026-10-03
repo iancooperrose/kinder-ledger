@@ -1,6 +1,6 @@
 # Kinder Ledger — Decisions
 
-Decisions made while converting `wip/MiseEnPlace-HouseRoseBank-GeneralLedger.xlsx` into per-child CSVs, plus the product decisions that came out of the same interview (2026-10-03). Each entry notes who made it: **Owner** (answered in interview) or **Analyst** (made during analysis and flagged here for review).
+Decisions made while converting `wip/kinder-ledger-source.xlsx` into per-child CSVs, plus the product decisions that came out of the same interview (2026-10-03). Each entry notes who made it: **Owner** (answered in interview) or **Analyst** (made during analysis and flagged here for review).
 
 The export is implemented in `wip/export_ledger.py`; code comments reference these IDs.
 
@@ -25,8 +25,8 @@ The export is implemented in `wip/export_ledger.py`; code comments reference the
 | D-15 | **Rounding**: `balance` = sheet balance rounded to cents (half-up); `amount` = this balance − previous balance. Balances match the sheet exactly; a few interest amounts differ by ±$0.01 from the unrounded figure. | Owner |
 | D-16 | Output: `wip/export/<first>-<last>-<type>.csv` (9 files), header `date,description,amount,balance,owner,type`, ISO dates, 2-decimal amounts, descriptions verbatim. Owners: Connor Bouchard, Kathleen Bouchard, Elizabeth Rose. Types: Spending, Savings, Gift. | Owner |
 | D-17 | Audit rows are described as `Audit (reconciliation)` (2021-02-07) and `Audit (reconciliation after data loss)` (2024-05-26). Elizabeth row 589, a hard-coded balance reset labelled as a second "Interest (12.68% APR)" row, is treated as her 2024-05-26 audit. | Analyst (confirmed by owner 2026-10-03) |
-| D-19 | **Single general-ledger option**: `python wip/export_ledger.py --single` writes only `wip/export/house-rose-general-ledger.csv` (same columns). It has **no Gift rows**: Gift is merged into Spending (D-25). Each row's Spending balance = sheet Spending + Gift balance in cents, and the amount is the change from the prior row. Gift↔Spending transfers net to $0 and are dropped (D-06). Row order is set by D-26. Without the flag, the 9 per-account files are written as before. | Owner |
-| D-26 | `house-rose-general-ledger.csv` rows are **ascending by transaction date**. Same-day rows keep the order owner (Connor, Kathleen, Elizabeth), then Spending before Savings, then sheet order. `balance` is **recomputed per owner and account in date order**, so back-dated entries still read as previous balance + amount. The balance belongs to that child's account (e.g. Connor's Spending), not to the account type across all children. To read one account's running balance, filter on `owner` and `type`; consecutive lines in the unfiltered file usually belong to different accounts. End balances and all audit balances are unchanged. The 9 per-account files keep sheet order (D-08). | Owner (date order); Analyst (tie-break, balance recompute; confirmed by owner 2026-10-03) |
+| D-19 | **Single general-ledger option**: `python wip/export_ledger.py --single` writes only `wip/export/kinder-ledger.csv` (same columns). It has **no Gift rows**: Gift is merged into Spending (D-25). Each row's Spending balance = sheet Spending + Gift balance in cents, and the amount is the change from the prior row. Gift↔Spending transfers net to $0 and are dropped (D-06). Row order is set by D-26. Without the flag, the 9 per-account files are written as before. | Owner |
+| D-26 | `kinder-ledger.csv` rows are **ascending by transaction date**. Same-day rows keep the order owner (Connor, Kathleen, Elizabeth), then Spending before Savings, then sheet order. `balance` is **recomputed per owner and account in date order**, so back-dated entries still read as previous balance + amount. The balance belongs to that child's account (e.g. Connor's Spending), not to the account type across all children. To read one account's running balance, filter on `owner` and `type`; consecutive lines in the unfiltered file usually belong to different accounts. End balances and all audit balances are unchanged. The 9 per-account files keep sheet order (D-08). | Owner (date order); Analyst (tie-break, balance recompute; confirmed by owner 2026-10-03) |
 | D-18 | The workbook is **re-evaluated from its formulas** instead of trusting Excel's cached values (needed for D-03). The evaluator reproduces every cached numeric value on all three sheets. | Analyst (confirmed by owner 2026-10-03) |
 
 ## Product (Kinder Ledger 1.0)
@@ -39,7 +39,7 @@ The export is implemented in `wip/export_ledger.py`; code comments reference the
 | D-23 | The "Market APR" tier (savings ≥ $10,000) is **entered manually in v1**; automatic lookup is v2. | Owner |
 | D-24 | Withdrawals that take an account below $0 are **allowed with a warning**; no interest is charged on negative balances. | Owner |
 | D-25 | The app has **two accounts per child (Spending, Savings)**. Gift is **merged into Spending** in the app; the Gift CSVs are still exported separately. | Owner |
-| D-27 | **`house-rose-general-ledger.csv` is the source of truth.** It is updated with every transaction (create, edit, delete), so the file is always the complete ledger. | Owner |
+| D-27 | **`kinder-ledger.csv` is the source of truth.** It is updated with every transaction (create, edit, delete), so the file is always the complete ledger. | Owner |
 | D-28 | **On startup the API reads the CSV and loads it into PostgreSQL**, replacing the ledger table's contents. PostgreSQL is a working copy. Supersedes recommendation 4 (one-off import with a `source` marker). | Owner |
 | D-29 | **The API provides all logic and data management; the UI is separate** and talks only to the API. Only the API connects to PostgreSQL or touches the CSV. | Owner |
 | D-30 | **Roles:** `ian` is **admin**. `aimee`, `matt`, `michelle`, `kristin`, `laurel` are **read-only for all children**. `connor`, `kate`, and `coop` are **read-only for their own accounts only** (Connor Bouchard, Kathleen Bouchard, Elizabeth Rose). | Owner |
@@ -60,7 +60,7 @@ The plan is in `kinder-ledger-plan.md`.
 | D-38 | Read-only users can, within their scope: **see edit history**, **see withholding** (past and future), and **change their own password**. **CSV export is admin only.** | Owner |
 | D-39 | Users, withholding overrides, interest settings, and the edit history live in **PostgreSQL tables that the startup load never touches**. A **nightly pg_dump** of those tables goes to `data/backups/` (30 days kept). | Owner |
 | D-40 | **CSV v2 format**: `id,date,description,amount,balance,owner,type,kind,rate,status`. A UUID is generated once per row when the v1 seed is migrated. | Owner |
-| D-41 | The live CSV is **`data/house-rose-general-ledger.csv`**. `data/` is a **separate git repo**, ignored by the code repo. The API commits after every change and **pushes to `DATA_REPO_REMOTE` when it's set** (the remote is configured later; push is skipped until then). | Owner |
+| D-41 | The live CSV is **`data/kinder-ledger.csv`**. `data/` is a **separate git repo**, ignored by the code repo. The API commits after every change and **pushes to `DATA_REPO_REMOTE` when it's set** (the remote is configured later; push is skipped until then). | Owner |
 | D-42 | Runs on **Ian's Mac**. The **UI is reachable on the home LAN**; the API and DB are localhost only. No HTTPS in v1. | Owner |
 | D-43 | **Everything runs in compose**: `db`, `api`, `ui`, `backup`. Gradle `bootRun` is for development only. | Owner |
 | D-44 | Allowance job runs **Sunday 00:05** local time. **Catch-up** runs at startup, hourly, and on demand, posting missed Sundays dated on their Sunday. At most once per child, account and Sunday. Starts after 2026-09-27 (the last allowance in the seed). | Owner |
@@ -84,3 +84,9 @@ The plan is in `kinder-ledger-plan.md`.
 | D-57 | **R-04:** no reversal of Connor's 2022–2024 age-11 overpayment. The 2024-05-26 audit's verified balances already exclude it. | Owner |
 | D-58 | **R-25:** `app_user.password_hash` is **excluded from nightly backups**. After a restore, ian signs in with `ADMIN_INITIAL_PASSWORD` and re-issues temporary passwords. The data remote must be private and use a deploy key. | Owner |
 | D-59 | **R-02:** entering Aug–Oct 2026 spending (and checking Kathleen's June–July) is a **go-live gate**. | Owner |
+
+## Naming (2026-10-03)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-60 | **Everything is named kinder-ledger.** The ledger CSV is `kinder-ledger.csv` (seed `wip/export/kinder-ledger.csv`, live `data/kinder-ledger.csv`). The workbook is `wip/kinder-ledger-source.xlsx` (formerly `MiseEnPlace-HouseRoseBank-GeneralLedger.xlsx`; contents unchanged). The Kotlin package and Gradle group are `kinderledger`. **Kept as is:** the two "HouseBank Interest (…)" descriptions in the ledger data (verbatim, D-16, D-56), the workbook's internal sheet titles, and the names of the unrelated `houserose-postgres` / `house-rose-api` project (D-49). | Owner |

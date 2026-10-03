@@ -1,4 +1,4 @@
-package house.rose.kinderledger.ui
+package kinderledger.ui
 
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired

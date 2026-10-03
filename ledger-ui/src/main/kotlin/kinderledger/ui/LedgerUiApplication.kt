@@ -1,11 +1,11 @@
-package house.rose.kinderledger.api
+package kinderledger.ui
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 
 @SpringBootApplication
-class LedgerApiApplication
+class LedgerUiApplication
 
 fun main(args: Array<String>) {
-    runApplication<LedgerApiApplication>(*args)
+    runApplication<LedgerUiApplication>(*args)
 }

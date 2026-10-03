@@ -4,7 +4,7 @@
 |------|---------|
 | **Ledger** | The single history of all transactions and balances for all children and accounts (a PostgreSQL table in the app). |
 | **Owner** | The child an account belongs to: Connor Bouchard, Kathleen Bouchard (Kate), Elizabeth Rose (Coop). |
-| **Source of truth** | `house-rose-general-ledger.csv`. Updated on every transaction and loaded into PostgreSQL at startup (D-27, D-28). |
+| **Source of truth** | `kinder-ledger.csv`. Updated on every transaction and loaded into PostgreSQL at startup (D-27, D-28). |
 | **API** | The service that holds all logic and data management. The only thing that touches PostgreSQL or the CSV (D-29). |
 | **UI** | The separate front end. Talks only to the API. |
 | **Admin** | Role with full read/write access. User `ian`. |
@@ -32,7 +32,7 @@
 | **Interest tier** | The monthly savings rate selected by the Savings balance (see requirements). |
 | **APR label** | The rate in the interest description, e.g. "Interest (26.82% APR)". It's actually the compounded annual yield of the monthly rate (1.02¹² − 1 = 26.82%). |
 | **Market APR** | The rate for Savings balances ≥ $10,000. Entered manually in v1, looked up automatically in v2. |
-| **HouseBank / House Rose Bank** | The family "bank" the ledger represents. "HouseBank Interest" rows are interest charged or paid by it (e.g. on loans). |
+| **Kinder Ledger (bank)** | The family "bank" the ledger represents. The spreadsheet called it *House Rose Bank* / *HouseBank*. The two "HouseBank Interest (…)" rows in the history are interest it charged or paid on loans; their descriptions are kept verbatim (D-16). |
 | **Audit / Reconciliation** | A row where the balance was reset to a verified true value. 2021-02-07 and 2024-05-26 (after a data loss). |
 | **Beginning Balance** | First row of each child's ledger. |
 | **Schedule / projected rows** | Formula rows in the sheet that generate future allowance and interest up to age 21. Not history. |
