@@ -68,6 +68,13 @@ class UserRepository(private val jdbc: JdbcClient) {
             }
             .optional().orElse(null)
 
+    fun findAll(): List<AppUser> =
+        jdbc.sql("select username from app_user order by case role when 'ADMIN' then 0 when 'READ_ALL' then 1 else 2 end, username")
+            .query { rs, _ -> rs.getString(1)!! }.list().map { find(it)!! }
+
+    fun setEnabled(username: String, enabled: Boolean): Boolean =
+        jdbc.sql("update app_user set enabled = ?, updated_at = now() where username = ?").params(enabled, username).update() == 1
+
     /** Sets the password and bumps the token version, which cancels every earlier token (D-62). */
     fun setPassword(username: String, hash: String, mustChange: Boolean): Boolean =
         jdbc.sql("update app_user set password_hash = ?, must_change_password = ?, token_version = token_version + 1, updated_at = now() where username = ?")

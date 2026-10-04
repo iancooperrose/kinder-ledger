@@ -90,6 +90,26 @@ class LedgerQueries(private val jdbc: JdbcClient, private val json: JsonMapper) 
         return Page(items, f.page, f.size, total)
     }
 
+    /** Rows for export, in file order, unpaged (admin only, D-38). */
+    fun export(f: TransactionFilter): List<LedgerRow> {
+        val w = Where(Scope.All, "owner_id")
+        f.owner?.let { w.add("owner_id = :owner", "owner", it.slug) }
+        f.type?.let { w.add("type = :type", "type", it.code) }
+        f.from?.let { w.add("date >= :from", "from", it) }
+        f.to?.let { w.add("date <= :to", "to", it) }
+        f.kind?.let { w.add("kind = :kind", "kind", it.code) }
+        if (!f.includeVoid) w.add("status = 'posted'")
+        return jdbc.sql("select * from ledger_transaction $w order by seq").params(w.params).query { rs, _ -> mapLedgerRow(rs) }.list()
+    }
+
+    data class SystemEventRow(val at: OffsetDateTime, val kind: String, val outcome: String, val message: String)
+
+    fun recentEvents(limit: Int, problemsOnly: Boolean): List<SystemEventRow> =
+        jdbc.sql("select * from system_event ${if (problemsOnly) "where outcome <> 'ok'" else ""} order by id desc limit :limit")
+            .param("limit", limit)
+            .query { rs, _ -> SystemEventRow(rs.getObject("at", OffsetDateTime::class.java), rs.getString("kind"), rs.getString("outcome"), rs.getString("message")) }
+            .list()
+
     fun transaction(scope: Scope, id: UUID): LedgerRow? {
         val w = Where(scope, "owner_id")
         w.add("id = :id", "id", id)

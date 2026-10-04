@@ -73,6 +73,7 @@ class AccessMatrixTest {
     private fun scoped(owner: Owner) = { u: String -> if (sees(u, owner)) ok else Expect.Status(404) }
     private val everyone = { _: String -> ok }
     private val adminOnly = { u: String -> if (isAdmin(u)) Expect.PassesSecurity else Expect.Status(403) }
+    private val adminNotFound = { u: String -> if (isAdmin(u)) Expect.Status(404) else Expect.Status(403) }
 
     fun cases(): List<Case> = listOf(
         Case("GET me", "GET", { "/api/v1/me" }, everyone),
@@ -94,14 +95,16 @@ class AccessMatrixTest {
         Case("GET interest settings", "GET", { "/api/v1/settings/interest" }, adminOnly),
         Case("PUT interest settings", "PUT", { "/api/v1/settings/interest" }, adminOnly, mapOf("marketMonthlyRate" to "0.0030")),
         Case("POST transactions", "POST", { "/api/v1/transactions" }, adminOnly, mapOf("amount" to "1.00")),
-        Case("PATCH Connor's transaction", "PATCH", { "/api/v1/transactions/$connorTxn" }, adminOnly, mapOf("amount" to "1.00")),
-        Case("POST void", "POST", { "/api/v1/transactions/$connorTxn/void" }, adminOnly),
+        // Admin cases below must not change the shared fixture: unknown ids and unused Sundays.
+        Case("PATCH a transaction", "PATCH", { "/api/v1/transactions/${UUID(0, 1)}" }, adminNotFound, mapOf("amount" to "1.00")),
+        Case("POST void", "POST", { "/api/v1/transactions/${UUID(0, 1)}/void" }, adminNotFound),
         Case("POST adjustments", "POST", { "/api/v1/adjustments" }, adminOnly, mapOf("balance" to "1.00")),
         Case("POST interest postings", "POST", { "/api/v1/interest/postings" }, adminOnly, mapOf("month" to "2026-10")),
-        Case("PUT override", "PUT", { "/api/v1/children/kathleen-bouchard/overrides/2026-10-25" }, adminOnly, mapOf("mode" to "half", "reason" to "x")),
-        Case("DELETE override", "DELETE", { "/api/v1/children/kathleen-bouchard/overrides/2026-10-18" }, adminOnly),
+        Case("PUT override", "PUT", { "/api/v1/children/kathleen-bouchard/overrides/2026-11-01" }, adminOnly, mapOf("mode" to "half", "reason" to "x")),
+        Case("DELETE override", "DELETE", { "/api/v1/children/kathleen-bouchard/overrides/2026-11-08" }, adminNotFound),
+        Case("PATCH a user", "PATCH", { "/api/v1/users/nobody" }, adminNotFound, mapOf("enabled" to true)),
         Case("POST catch-up", "POST", { "/api/v1/jobs/catch-up" }, adminOnly),
-        Case("POST another user's password", "POST", { "/api/v1/users/nobody/password" }, { u -> if (isAdmin(u)) Expect.Status(404) else Expect.Status(403) }, mapOf("temporaryPassword" to "temporary-1")),
+        Case("POST another user's password", "POST", { "/api/v1/users/nobody/password" }, adminNotFound, mapOf("temporaryPassword" to "temporary-1")),
     )
 
     fun matrix(): List<Arguments> = ApiClient.USERS.flatMap { user -> cases().map { Arguments.of(user, it) } }

@@ -196,14 +196,14 @@ Every change (create, edit, void, adjust, job post, override applied to posted r
 - First app-posted interest: **2026-10-25**.
 
 ### 4.6 Admin operations (D-47)
-- **Deposit / withdrawal:** owner, type, date, description, amount > 0 (sign comes from the kind).
-- **Edit:** `date`, `description`, `amount` of any posted row. Owner, type and kind can't change; void the row and re-enter instead.
+- **Deposit / withdrawal:** owner, type, date (not in the future), description (1–200 characters, one line), amount > 0 (sign comes from the kind) (D-71).
+- **Edit:** `date`, `description`, signed `amount` of any posted row; the sign must fit the kind (D-71). Owner, type and kind can't change; void the row and re-enter instead.
 - **Void:** `status=void` (D-45). Can't be undone in M1 (enter a new row instead).
 - **Audit / adjustment:** owner, type, as-of date, verified balance. Posts `Audit (reconciliation)`, kind `adjustment`, amount = verified − computed. A difference of 0 posts nothing (D-04).
 - **Manual interest post:** owner + month (after the imported history, last Sunday passed; D-69). If an interest row exists for that month, it's refused unless `replace=true`, which voids the old row and posts a new one using the current balance and settings (e.g. after entering the Market APR).
 - **Settings:** Market monthly rate, 0.0000–0.1000 with ≤ 4 decimals (admin only, D-70). Interest tiers are read-only in M1 (seeded).
-- **Users:** set temporary password (forces a change), enable/disable.
-- **Export CSV:** admin only (D-38). Filters: owner, type, from, to, kind, include void. Columns = CSV v2.
+- **Users:** set temporary password (forces a change), enable/disable (takes effect at once; the admin can't be disabled, D-73).
+- **Export CSV:** admin only (D-38). Filters: owner, type, from, to, kind, include void (default yes, so an unfiltered export equals the source of truth, D-72). Columns = CSV v2.
 
 ### 4.7 Access control (D-30, D-32, D-38)
 

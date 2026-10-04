@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service
 
 class LoginFailedException : RuntimeException("invalid username or password")
 class InvalidPasswordException(message: String) : RuntimeException(message)
+class CannotDisableAdminException : RuntimeException("the admin account can't be disabled")
 class UserNotFoundException(val username: String) : RuntimeException("user $username not found")
 
 /** Passwords are 8–72 bytes (72 is bcrypt's limit). D-61. */
@@ -68,6 +69,15 @@ class AuthService(
         PasswordPolicy.check(temporary)
         users.setPassword(target.username, encoder.encode(temporary)!!, mustChange = true)
         audit.recordRaw(actor, "user_password_set", null, null, null, """{"username":"${target.username}"}""")
+    }
+
+    /** Enable or disable a login (takes effect on the next call, D-62). The admin can't be disabled. */
+    fun setEnabled(actor: String, username: String, enabled: Boolean): AppUser {
+        val target = users.find(normalise(username)) ?: throw UserNotFoundException(username)
+        if (target.username == AdminBootstrap.ADMIN && !enabled) throw CannotDisableAdminException()
+        users.setEnabled(target.username, enabled)
+        audit.recordRaw(actor, if (enabled) "user_enabled" else "user_disabled", null, null, null, """{"username":"${target.username}"}""")
+        return users.find(target.username)!!
     }
 
     private fun normalise(username: String) = username.trim().lowercase()

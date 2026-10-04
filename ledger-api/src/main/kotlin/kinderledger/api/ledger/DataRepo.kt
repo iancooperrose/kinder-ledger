@@ -12,6 +12,15 @@ class DataRepo(private val properties: LedgerProperties) {
 
     fun head(): String? = open().use { git -> git.repository.resolve("HEAD")?.name }
 
+    data class CommitInfo(val id: String, val message: String, val at: java.time.Instant, val author: String)
+
+    fun lastCommit(): CommitInfo? = open().use { git ->
+        if (git.repository.resolve("HEAD") == null) return null
+        git.log().setMaxCount(1).call().firstOrNull()?.let {
+            CommitInfo(it.name, it.shortMessage, java.time.Instant.ofEpochSecond(it.commitTime.toLong()), it.authorIdent.name)
+        }
+    }
+
     /** @throws org.eclipse.jgit.errors.RepositoryNotFoundException if the data dir isn't a git repo. */
     fun requireRepo() {
         open().close()

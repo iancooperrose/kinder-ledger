@@ -1,6 +1,7 @@
 package kinderledger.api.web
 
 import kinderledger.api.allowance.OverrideNotAllowedException
+import kinderledger.api.auth.CannotDisableAdminException
 import kinderledger.api.auth.InvalidPasswordException
 import kinderledger.api.interest.InterestNotAllowedException
 import kinderledger.api.auth.LoginFailedException
@@ -49,6 +50,9 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
 
     @ExceptionHandler(InvalidPasswordException::class)
     fun invalidPassword(e: InvalidPasswordException) = problem(HttpStatus.BAD_REQUEST, "invalid-password", e.message)
+
+    @ExceptionHandler(CannotDisableAdminException::class)
+    fun cannotDisableAdmin(e: CannotDisableAdminException) = problem(HttpStatus.UNPROCESSABLE_CONTENT, "cannot-disable-admin", e.message)
 
     @ExceptionHandler(LoginFailedException::class)
     fun loginFailed(e: LoginFailedException) = problem(HttpStatus.UNAUTHORIZED, "unauthorized", e.message)

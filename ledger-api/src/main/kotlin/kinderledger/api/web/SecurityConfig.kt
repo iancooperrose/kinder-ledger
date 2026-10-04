@@ -46,6 +46,7 @@ class SecurityConfig(private val json: JsonMapper) {
             authorizeHttpRequests {
                 authorize("/actuator/health/**", permitAll)
                 authorize("/error", permitAll)
+                authorize("/v3/api-docs/**", permitAll) // the API is bound to localhost (D-54)
                 authorize(HttpMethod.POST, "/api/v1/auth/login", permitAll)
                 authorize(HttpMethod.POST, "/api/v1/auth/password", authenticated)
                 authorize(HttpMethod.GET, "/api/v1/me", authenticated)

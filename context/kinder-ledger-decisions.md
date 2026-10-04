@@ -116,3 +116,11 @@ The plan is in `kinder-ledger-plan.md`.
 | D-69 | **Manual interest post**: only for months after the imported history whose last Sunday has passed; dated on that Sunday; uses the current balance and settings. A month with no applicable interest returns 422 `interest-<reason>` (e.g. `interest-market-rate-missing`). | Analyst (confirmed by owner 2026-10-03) |
 | D-70 | **Market rate** is a monthly rate from 0.0000 to 0.1000 with at most 4 decimals. Saving it posts nothing by itself; the next catch-up (hourly, or on demand) does. Interest settings are **admin only** to read and change. Each last Sunday's interest is its own write and commit, after that day's allowance. | Analyst (confirmed by owner 2026-10-03) |
 
+## Phase 7 (2026-10-04)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-71 | **Amounts in the admin API:** `POST /transactions` takes a positive amount and `kind` (deposit/withdrawal) sets the sign; `PATCH` takes the signed amount as stored, which must fit the row's kind (withdrawals negative; deposits, allowance, interest, opening positive; adjustments non-zero). **No future dates** for new entries, edits or adjustments (guards against year typos, R-12). Descriptions are trimmed, 1–200 characters, no line breaks. | Analyst (confirmed by owner 2026-10-04) |
+| D-72 | **Export** includes void rows by default, so an unfiltered export is byte-identical to `kinder-ledger.csv`. Files are named `kinder-ledger[-owner][-type][-from][-to].csv`. | Analyst (confirmed by owner 2026-10-04) |
+| D-73 | The **admin account can't be disabled** (422 `cannot-disable-admin`). `/v3/api-docs` is public, because the API is bound to localhost (D-54); its committed snapshot (`ledger-api/src/test/resources/openapi-snapshot.json`) makes contract changes deliberate. | Analyst (confirmed by owner 2026-10-04) |
+

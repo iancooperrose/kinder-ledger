@@ -18,6 +18,7 @@ dependencies {
     implementation(libs.jackson.kotlin)
     implementation(libs.kotlin.reflect)
     implementation(libs.jgit)
+    implementation(libs.springdoc)
     runtimeOnly(libs.flyway.postgresql)
     runtimeOnly(libs.postgresql)
 
@@ -35,4 +36,6 @@ tasks.test {
     // Integration tests seed a temp data repo from the frozen seed (D-56).
     systemProperty("kinderledger.root", rootProject.projectDir.absolutePath)
     inputs.file(rootProject.file("wip/export/kinder-ledger.csv"))
+    // ./gradlew :ledger-api:test -Dkinderledger.updateSnapshots=true rewrites the OpenAPI snapshot.
+    systemProperty("kinderledger.updateSnapshots", providers.systemProperty("kinderledger.updateSnapshots").getOrElse("false"))
 }
