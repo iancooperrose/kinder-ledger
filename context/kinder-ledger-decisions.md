@@ -90,3 +90,12 @@ The plan is in `kinder-ledger-plan.md`.
 | ID | Decision | Made by |
 |----|----------|---------|
 | D-60 | **Everything is named kinder-ledger.** The ledger CSV is `kinder-ledger.csv` (seed `wip/export/kinder-ledger.csv`, live `data/kinder-ledger.csv`). The workbook is `wip/kinder-ledger-source.xlsx` (formerly `MiseEnPlace-HouseRoseBank-GeneralLedger.xlsx`; contents unchanged). The Kotlin package and Gradle group are `kinderledger`. **Kept as is:** the two "HouseBank Interest (…)" descriptions in the ledger data (verbatim, D-16, D-56), the workbook's internal sheet titles, and the names of the unrelated `houserose-postgres` / `house-rose-api` project (D-49). | Owner |
+
+## Phase 4 (2026-10-03)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-61 | **Passwords are 8–72 characters** (72 bytes is bcrypt's limit), and a new password must differ from the current one. | Analyst (confirmed by owner 2026-10-03) |
+| D-62 | **R-31: every API call checks the user.** A token works only while its user exists and is enabled, and only if it was issued no earlier than the user's last password set or change (`app_user.tokens_valid_after`). Disabling a user or resetting a password ends their logins at once. | Owner |
+| D-63 | Non-admin users' edit history shows only events tied to a child (transactions, withholding); user-account events (password changes) are admin only. Transaction lists default to newest first. Errors use problem `type` `urn:kinder-ledger:<code>`. | Analyst (confirmed by owner 2026-10-03) |
+

@@ -25,6 +25,7 @@ Status: **Action** = owner task with a deadline · **Mitigated** = handled by th
 | R-28 | **Seed anomalies:** same-day duplicate rows (Connor Spending 2021-11-07 and 2021-11-21), and **5 negative "Allowance" rows** that are really expenses with the wrong label (Connor 2021-11-07 −8.49, 2021-11-11 −1.00, 2021-11-21 −8.49; Kathleen 2021-11-11 −8.00; Elizabeth 2021-11-11 −3.00). | A uniqueness rule would reject the seed, and the kind rule would tag expenses as allowance. | **Mitigated** | Negative `Allowance` rows → `kind=withdrawal`, description kept verbatim (D-50). No uniqueness on history; catch-up idempotency applies only after 2026-09-27 (plan §3, §4.4). |
 | R-29 | **Posted interest isn't recomputed** after a back-dated Savings edit (D-48). | Interest may not match the corrected balance. | **Accepted** | A warning lists the affected interest rows; fix them with a manual interest post (`replace`) if needed. |
 | R-30 | **Kathleen's Savings interest was posted twice on 2022-04-24** (+$24.67, +$24.92, both "Interest (12.68% APR)"). | $24.92 overpaid in 2022. | **Accepted** | Kept as recorded. The 2024-05-26 audit (truth) came after it, as with R-04. |
+| R-31 | **Login tokens couldn't be cancelled early**: disabling a user or resetting a password left their current login working for up to 8 hours. | A removed or compromised login keeps access. | **Resolved** | Every call checks the user is enabled and the token isn't older than their last password change (D-62). Tested in Phase 4. |
 
 ## Resolved in the export (for traceability)
 

@@ -24,6 +24,13 @@ class AuditService(private val jdbc: JdbcClient, private val json: JsonMapper) {
             .query(Long::class.java)
             .single()
 
+    /** Records an event whose before/after are already JSON (e.g. user changes; never password hashes). */
+    fun recordRaw(username: String, action: String, owner: Owner?, txnId: UUID?, before: String?, after: String?): Long =
+        jdbc.sql("insert into audit_event (username, action, txn_id, owner_id, before, after) values (?, ?, ?, ?, ?::jsonb, ?::jsonb) returning id")
+            .params(listOf(username, action, txnId, owner?.slug, before, after))
+            .query(Long::class.java)
+            .single()
+
     fun setDataCommit(ids: List<Long>, commit: String) {
         if (ids.isEmpty()) return
         jdbc.sql("update audit_event set data_commit = :commit where id in (:ids)")

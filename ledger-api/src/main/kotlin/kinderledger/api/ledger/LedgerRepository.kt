@@ -44,23 +44,26 @@ class LedgerRepository(private val jdbc: JdbcClient, private val jdbcTemplate: J
 
     /** All rows in file order. */
     fun findAll(): List<LedgerRow> =
-        jdbc.sql("select * from ledger_transaction order by seq").query { rs, _ -> map(rs) }.list()
+        jdbc.sql("select * from ledger_transaction order by seq").query { rs, _ -> mapLedgerRow(rs) }.list()
 
     fun count(): Long = jdbc.sql("select count(*) from ledger_transaction").query(Long::class.java).single()
-
-    private fun map(rs: ResultSet) = LedgerRow(
-        id = rs.getObject("id", UUID::class.java),
-        date = rs.getDate("date").toLocalDate(),
-        description = rs.getString("description"),
-        amount = Money.of(rs.getBigDecimal("amount")),
-        balance = Money.of(rs.getBigDecimal("balance")),
-        owner = Owner.bySlug(rs.getString("owner_id"))!!,
-        type = AccountType.entries.single { it.code == rs.getString("type") },
-        kind = Kind.byCode(rs.getString("kind"))!!,
-        rate = rs.getBigDecimal("rate"),
-        status = Status.byCode(rs.getString("status"))!!,
-    )
 }
 
-/** Database code for an account type ('spending' / 'savings'). */
+/** Maps a `ledger_transaction` row. */
+fun mapLedgerRow(rs: ResultSet) = LedgerRow(
+    id = rs.getObject("id", UUID::class.java),
+    date = rs.getDate("date").toLocalDate(),
+    description = rs.getString("description"),
+    amount = Money.of(rs.getBigDecimal("amount")),
+    balance = Money.of(rs.getBigDecimal("balance")),
+    owner = Owner.bySlug(rs.getString("owner_id"))!!,
+    type = AccountType.byCode(rs.getString("type"))!!,
+    kind = Kind.byCode(rs.getString("kind"))!!,
+    rate = rs.getBigDecimal("rate"),
+    status = Status.byCode(rs.getString("status"))!!,
+)
+
+/** Database and API code for an account type ('spending' / 'savings'). */
 val AccountType.code: String get() = name.lowercase()
+
+fun AccountType.Companion.byCode(code: String) = AccountType.entries.firstOrNull { it.code == code }

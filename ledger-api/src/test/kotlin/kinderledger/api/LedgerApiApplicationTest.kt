@@ -7,7 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.context.annotation.Import
 import org.springframework.jdbc.core.simple.JdbcClient
 
-@SpringBootTest(properties = ["ledger.data-dir=build/no-data-repo"])
+@SpringBootTest(properties = ["ledger.data-dir=build/no-data-repo", "ledger.auth.jwt-secret=test-only-jwt-secret-0123456789abcdef"])
 @Import(TestcontainersConfiguration::class)
 class LedgerApiApplicationTest(@Autowired private val jdbc: JdbcClient) {
 

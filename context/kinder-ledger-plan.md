@@ -219,6 +219,7 @@ Every change (create, edit, void, adjust, job post, override applied to posted r
 - Requests for another child's resource return **404**, not 403, so they don't reveal that it exists.
 - Totals across children are never returned to READ_OWN.
 - A JWT with `pwd_change=true` may only call `POST /auth/password` and `GET /me`.
+- Every call also checks that the user is still enabled and that the token was issued no earlier than their last password set or change (D-62, R-31).
 
 ---
 
@@ -326,7 +327,7 @@ Each phase lists its **deliverables**, its **tests**, and a **gate**. Don't star
 **Gate:** `./gradlew :ledger-api:test --tests '*Write*'`.
 
 ### Phase 4 — Authentication & authorisation
-**Deliverables:** `/auth/login`, `/auth/password`, `/me`; bcrypt (cost 12); JWT HS256 signed with `JWT_SECRET` (≥ 32 bytes, from `.env`), 8 h lifetime, claims `sub`, `role`, `owner`, `pwd_change`. `ADMIN_INITIAL_PASSWORD` sets ian's hash at startup **whenever ian has no hash**: on the first start, and after a restore, because backups have no hashes (D-37, D-58). Admin `POST /users/{u}/password` sets a temporary password and `must_change_password`. Owner-scope filter. Read-only endpoints from §5: `children`, `balances`, `transactions`, `history`, `audit-events`, `overrides` GET, `schedule`.
+**Deliverables:** `/auth/login`, `/auth/password`, `/me`; bcrypt (cost 12); JWT HS256 signed with `JWT_SECRET` (≥ 32 bytes, from `.env`), 8 h lifetime, claims `sub`, `role`, `owner`, `pwd_change`. `ADMIN_INITIAL_PASSWORD` sets ian's hash at startup **whenever ian has no hash**: on the first start, and after a restore, because backups have no hashes (D-37, D-58). Admin `POST /users/{u}/password` sets a temporary password and `must_change_password`. Owner-scope filter. Read-only endpoints from §5: `children`, `balances`, `transactions`, `history`, `audit-events`, `overrides` GET. (`schedule` moves to Phase 5, since it needs the allowance rules.) Passwords 8–72 characters (D-61).
 
 **Tests**
 - A **parameterised access matrix**: 9 users × every endpoint in §5 → the expected 200/201/403/404.
@@ -341,7 +342,7 @@ Each phase lists its **deliverables**, its **tests**, and a **gate**. Don't star
 **Gate:** `./gradlew :ledger-api:test --tests '*Auth*' --tests '*Access*'`.
 
 ### Phase 5 — Allowance engine & scheduler
-**Deliverables:** `AllowanceCalculator` (domain), `AllowanceService`, overrides API (§5), `CatchUpJob` (§4.4) with `Clock` injection, `POST /jobs/catch-up`. **`dryRun=true`** returns the planned allowance and interest rows without writing anything, for the go-live cross-check (rec 28). Config `ledger.catch-up-on-start` (env `LEDGER_CATCHUP_ON_START`, default `true`).
+**Deliverables:** `AllowanceCalculator` (domain), `AllowanceService`, overrides API (§5), `GET /children/{owner}/schedule` (moved from Phase 4), `CatchUpJob` (§4.4) with `Clock` injection, `POST /jobs/catch-up`. **`dryRun=true`** returns the planned allowance and interest rows without writing anything, for the go-live cross-check (rec 28). Config `ledger.catch-up-on-start` (env `LEDGER_CATCHUP_ON_START`, default `true`).
 
 **Tests**
 - Unit, table-driven:

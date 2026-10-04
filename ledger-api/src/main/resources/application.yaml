@@ -12,6 +12,11 @@ ledger:
   data-dir: ${LEDGER_DATA_DIR:./data}
   csv-file: kinder-ledger.csv
   zone: ${TZ:America/New_York}
+  auth:
+    jwt-secret: ${JWT_SECRET:}
+    token-ttl: 8h
+    admin-initial-password: ${ADMIN_INITIAL_PASSWORD:}
+    bcrypt-cost: 12
 
 server:
   port: 8081
