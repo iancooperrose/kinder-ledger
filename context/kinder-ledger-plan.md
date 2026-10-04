@@ -145,17 +145,20 @@ id,date,description,amount,balance,owner,type,kind,rate,status
 ### 4.2 Write path (D-27, R-22, R-23, recommendation 20)
 Every change (create, edit, void, adjust, job post, override applied to posted rows) runs this sequence:
 1. Take the writer lock.
-2. Load the current rows from the DB (it equals the CSV, which was checked at load).
-3. Apply the change in memory, re-sort (§2), and recompute all balances.
-4. Collect **warnings**: any posted row's balance < 0 (D-24); for Savings edits dated before existing interest rows, the list of affected interest rows (D-48).
+2. Load the current rows from the DB. If they don't match the CSV (it was edited by hand), reload from the CSV first, so the write keeps the hand edit (R-22).
+3. Apply the operations in memory (create / edit / void, all or nothing), re-sort (§2), and recompute all balances.
+4. Collect **warnings** for the accounts touched, from the first changed row onwards:
+   - any posted row whose balance this change made, or left, below $0 (D-24). Old negative balances elsewhere don't warn (R-17).
+   - for Savings, the posted interest rows after the change, which aren't recomputed (D-48).
 5. If there's a negative-balance warning and the request doesn't include `acknowledgeNegativeBalance=true`, return **422** `negative-balance` with the projected balances. Nothing is written (D-51).
-6. Write the CSV to `data/.kinder-ledger.csv.tmp`, `fsync`, then **atomic rename**. If this fails, return 500 and write nothing else.
-7. Update the DB in one transaction: replace the changed rows and update `seq`/`balance` for the affected account. Write `audit_event`.
-8. JGit commit `data/kinder-ledger.csv` with the message `<action> <txn-id> by <username>: <description> <amount>`, and store the SHA on the `audit_event`.
+6. Write the CSV to `data/.kinder-ledger.csv.tmp`, `fsync`, then **atomic rename**. If this fails, return 500; nothing else is written.
+7. In one DB transaction, replace the ledger rows and write the `audit_event` rows (before/after in CSV v2 column names).
+   - **If the transaction fails, put back the previous CSV** (atomic rename again) and return 500, so a write reported as failed leaves no trace.
+   - Only if putting the CSV back also fails does the API reload the DB from the CSV.
+8. JGit commit `kinder-ledger.csv`, authored by the user, with one line per operation: `<action> <txn-id> by <username>: <description> <amount>`. Store the SHA on the `audit_event` rows.
+   - **A failed commit doesn't fail the request**: the CSV and the DB already agree. It's logged to `system_event`, and the next commit includes the change.
 9. If `DATA_REPO_REMOTE` is set, push asynchronously. A failed push is retried hourly and logged to `system_event`; it never fails the request.
-10. Release the lock and return `{ transaction, warnings[] }`.
-
-If step 7 fails after step 6 succeeded, the CSV (the truth) is ahead of the DB. The API marks itself **not ready** and reloads from the CSV (§4.1, steps 2–8).
+10. Release the lock and return `{ transactions, warnings[] }`.
 
 ### 4.3 Allowance (requirements, D-20, D-21, D-22, D-46)
 - `ageOn(date)` uses the calendar birthday.

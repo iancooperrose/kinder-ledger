@@ -14,6 +14,8 @@ class LedgerLock(private val dataSource: DataSource) {
     private val local = ReentrantLock()
 
     fun <T> withLock(block: () -> T): T {
+        // Reentrant: a write that falls back to a reload already holds both locks.
+        if (local.isHeldByCurrentThread) return block()
         local.lock()
         try {
             dataSource.connection.use { connection ->

@@ -70,5 +70,7 @@ object ApiHarness {
 
     fun lastCommitMessage(dir: Path): String = Git.open(dir.toFile()).use { git -> git.log().setMaxCount(1).call().single().fullMessage }
 
+    fun head(dir: Path): String = Git.open(dir.toFile()).use { git -> git.repository.resolve("HEAD").name }
+
     fun isClean(dir: Path): Boolean = Git.open(dir.toFile()).use { git -> git.status().call().isClean }
 }
