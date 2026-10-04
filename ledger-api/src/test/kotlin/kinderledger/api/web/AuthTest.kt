@@ -46,6 +46,8 @@ class AuthTest {
     private fun loginStatus(user: String, password: String) =
         api.call("POST", "/api/v1/auth/login", body = mapOf("username" to user, "password" to password))
 
+    private fun ianVersion() = jdbc.sql("select token_version from app_user where username = 'ian'").query(Int::class.java).single()
+
     private fun type(response: java.net.http.HttpResponse<String>) = api.body(response)["type"].asString()
 
     @Test
@@ -129,7 +131,7 @@ class AuthTest {
             JwtEncoderParameters.from(
                 JwsHeader.with(MacAlgorithm.HS256).build(),
                 JwtClaimsSet.builder().issuer(TokenService.ISSUER).subject("ian").issuedAt(past).expiresAt(past.plusSeconds(600))
-                    .claim("role", "ADMIN").claim("pwd_change", false).build(),
+                    .claim("role", "ADMIN").claim("pwd_change", false).claim("ver", ianVersion()).build(),
             ),
         ).tokenValue
         val tampered = good.dropLast(2) + (if (good.endsWith("AA")) "BB" else "AA")
@@ -162,7 +164,6 @@ class AuthTest {
         api.get("/api/v1/me", pending).statusCode() shouldBe 401 // superseded by her own change
         api.get("/api/v1/balances", kate).statusCode() shouldBe 200
 
-        Thread.sleep(1100) // tokens carry whole-second issue times
         api.call("POST", "/api/v1/users/kate/password", ian, mapOf("temporaryPassword" to "temp-kate-2")).statusCode() shouldBe 204
         api.get("/api/v1/balances", kate).let { it.statusCode() shouldBe 401; type(it) shouldBe "urn:kinder-ledger:unauthorized" }
         val again = api.changePassword(api.login("kate", "temp-kate-2"), "temp-kate-2", "kate-final-2")

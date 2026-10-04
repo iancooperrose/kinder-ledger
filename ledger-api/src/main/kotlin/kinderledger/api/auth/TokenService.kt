@@ -40,6 +40,7 @@ class TokenService(private val encoder: JwtEncoder, private val properties: Auth
             .expiresAt(expiresAt)
             .claim(ROLE, user.role.name)
             .claim(PWD_CHANGE, user.mustChangePassword)
+            .claim(VERSION, user.tokenVersion)
             .apply { user.owner?.let { claim(OWNER, it.slug) } }
             .build()
         val header = JwsHeader.with(MacAlgorithm.HS256).build()
@@ -51,6 +52,7 @@ class TokenService(private val encoder: JwtEncoder, private val properties: Auth
         const val ROLE = "role"
         const val OWNER = "owner"
         const val PWD_CHANGE = "pwd_change"
+        const val VERSION = "ver"
     }
 }
 
@@ -69,17 +71,16 @@ class JwtConfig {
 }
 
 /**
- * R-31: a token only works while its user exists and is enabled, and only if it was issued no earlier
- * than the user's last password change or reset. One lookup per call.
+ * R-31 / D-62: a token only works while its user exists and is enabled, and only if it carries the
+ * user's current token version (bumped on every password set or change). One lookup per call.
  */
 class CurrentUserValidator(private val users: UserRepository) : OAuth2TokenValidator<Jwt> {
     private val revoked = OAuth2Error("invalid_token", "this login is no longer valid; log in again", null)
 
     override fun validate(token: Jwt): OAuth2TokenValidatorResult {
         val user = token.subject?.let { users.find(it) }
-        val issuedAt = token.issuedAt
-        val valid = user != null && user.enabled && issuedAt != null &&
-            (user.tokensValidAfter == null || !issuedAt.isBefore(user.tokensValidAfter))
+        val version = (token.claims[TokenService.VERSION] as? Number)?.toInt()
+        val valid = user != null && user.enabled && version == user.tokenVersion
         return if (valid) OAuth2TokenValidatorResult.success() else OAuth2TokenValidatorResult.failure(revoked)
     }
 }

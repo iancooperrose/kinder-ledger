@@ -4,10 +4,6 @@ import kinderledger.domain.Owner
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.security.oauth2.jwt.Jwt
 import org.springframework.stereotype.Repository
-import java.time.Instant
-import java.time.OffsetDateTime
-import java.time.ZoneOffset
-import java.time.temporal.ChronoUnit
 
 /** Roles from D-30. */
 enum class Role { ADMIN, READ_ALL, READ_OWN }
@@ -32,8 +28,8 @@ data class AppUser(
     val owner: Owner?,
     val mustChangePassword: Boolean,
     val enabled: Boolean,
-    /** Tokens issued before this are no longer accepted (R-31). */
-    val tokensValidAfter: Instant? = null,
+    /** Tokens must carry this version (R-31, D-62). */
+    val tokenVersion: Int = 0,
 )
 
 /** The caller, taken from the JWT claims (plan Phase 4). */
@@ -67,15 +63,15 @@ class UserRepository(private val jdbc: JdbcClient) {
                     owner = rs.getString("owner_id")?.let { Owner.bySlug(it) },
                     mustChangePassword = rs.getBoolean("must_change_password"),
                     enabled = rs.getBoolean("enabled"),
-                    tokensValidAfter = rs.getObject("tokens_valid_after", OffsetDateTime::class.java)?.toInstant(),
+                    tokenVersion = rs.getInt("token_version"),
                 )
             }
             .optional().orElse(null)
 
-    /** Sets the password and cancels every token issued before [at] (whole seconds, like JWT `iat`). */
-    fun setPassword(username: String, hash: String, mustChange: Boolean, at: Instant): Boolean =
-        jdbc.sql("update app_user set password_hash = ?, must_change_password = ?, tokens_valid_after = ?, updated_at = now() where username = ?")
-            .params(hash, mustChange, OffsetDateTime.ofInstant(at.truncatedTo(ChronoUnit.SECONDS), ZoneOffset.UTC), username)
+    /** Sets the password and bumps the token version, which cancels every earlier token (D-62). */
+    fun setPassword(username: String, hash: String, mustChange: Boolean): Boolean =
+        jdbc.sql("update app_user set password_hash = ?, must_change_password = ?, token_version = token_version + 1, updated_at = now() where username = ?")
+            .params(hash, mustChange, username)
             .update() == 1
 }
 

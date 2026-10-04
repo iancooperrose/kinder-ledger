@@ -96,6 +96,6 @@ The plan is in `kinder-ledger-plan.md`.
 | ID | Decision | Made by |
 |----|----------|---------|
 | D-61 | **Passwords are 8–72 characters** (72 bytes is bcrypt's limit), and a new password must differ from the current one. | Analyst (confirmed by owner 2026-10-03) |
-| D-62 | **R-31: every API call checks the user.** A token works only while its user exists and is enabled, and only if it was issued no earlier than the user's last password set or change (`app_user.tokens_valid_after`). Disabling a user or resetting a password ends their logins at once. | Owner |
+| D-62 | **R-31: every API call checks the user.** A token works only while its user exists and is enabled, and only if it carries the user's current **token version** (`app_user.token_version`, bumped on every password set or change). Disabling a user or resetting a password ends their logins at once. | Owner |
 | D-63 | Non-admin users' edit history shows only events tied to a child (transactions, withholding); user-account events (password changes) are admin only. Transaction lists default to newest first. Errors use problem `type` `urn:kinder-ledger:<code>`. | Analyst (confirmed by owner 2026-10-03) |
 

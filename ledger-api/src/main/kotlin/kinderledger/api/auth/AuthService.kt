@@ -12,7 +12,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Component
 import org.springframework.stereotype.Service
-import java.time.Clock
 
 class LoginFailedException : RuntimeException("invalid username or password")
 class InvalidPasswordException(message: String) : RuntimeException(message)
@@ -39,7 +38,6 @@ class AuthService(
     private val encoder: PasswordEncoder,
     private val tokens: TokenService,
     private val audit: AuditService,
-    private val clock: Clock,
 ) {
     /** Checked when the user is unknown or has no password, so every failed login costs one bcrypt check. */
     private val dummyHash = encoder.encode("kinder-ledger-no-such-user")!!
@@ -58,7 +56,7 @@ class AuthService(
         if (user.passwordHash == null || !encoder.matches(current, user.passwordHash)) throw InvalidPasswordException("current password is wrong")
         PasswordPolicy.check(new)
         if (new == current) throw InvalidPasswordException("new password must be different from the current one")
-        users.setPassword(username, encoder.encode(new)!!, mustChange = false, at = clock.instant())
+        users.setPassword(username, encoder.encode(new)!!, mustChange = false)
         audit.recordRaw(username, "user_password_changed", null, null, null, """{"username":"$username"}""")
         val updated = users.find(username)!!
         return updated to tokens.issue(updated)
@@ -68,7 +66,7 @@ class AuthService(
     fun setTemporaryPassword(actor: String, username: String, temporary: String) {
         val target = users.find(normalise(username)) ?: throw UserNotFoundException(username)
         PasswordPolicy.check(temporary)
-        users.setPassword(target.username, encoder.encode(temporary)!!, mustChange = true, at = clock.instant())
+        users.setPassword(target.username, encoder.encode(temporary)!!, mustChange = true)
         audit.recordRaw(actor, "user_password_set", null, null, null, """{"username":"${target.username}"}""")
     }
 
@@ -83,7 +81,6 @@ class AdminBootstrap(
     private val encoder: PasswordEncoder,
     private val properties: AuthProperties,
     private val events: SystemEvents,
-    private val clock: Clock,
 ) : ApplicationRunner {
     private val log = LoggerFactory.getLogger(javaClass)
 
@@ -96,7 +93,7 @@ class AdminBootstrap(
             return
         }
         PasswordPolicy.check(properties.adminInitialPassword)
-        users.setPassword(ADMIN, encoder.encode(properties.adminInitialPassword)!!, mustChange = true, at = clock.instant())
+        users.setPassword(ADMIN, encoder.encode(properties.adminInitialPassword)!!, mustChange = true)
         events.record("auth", "ok", "admin password set from ADMIN_INITIAL_PASSWORD")
         log.info("Set {}'s initial password from ADMIN_INITIAL_PASSWORD; it must be changed at first login", ADMIN)
     }

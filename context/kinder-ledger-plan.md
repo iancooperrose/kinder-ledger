@@ -219,7 +219,7 @@ Every change (create, edit, void, adjust, job post, override applied to posted r
 - Requests for another child's resource return **404**, not 403, so they don't reveal that it exists.
 - Totals across children are never returned to READ_OWN.
 - A JWT with `pwd_change=true` may only call `POST /auth/password` and `GET /me`.
-- Every call also checks that the user is still enabled and that the token was issued no earlier than their last password set or change (D-62, R-31).
+- Every call also checks that the user is still enabled and that the token carries their current token version, bumped on every password set or change (D-62, R-31).
 
 ---
 
