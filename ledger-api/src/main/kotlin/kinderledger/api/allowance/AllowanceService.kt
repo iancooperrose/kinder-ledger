@@ -1,0 +1,196 @@
+package kinderledger.api.allowance
+
+import kinderledger.api.ledger.AuditService
+import kinderledger.api.ledger.LedgerLock
+import kinderledger.api.ledger.LedgerOperation
+import kinderledger.api.ledger.LedgerRepository
+import kinderledger.api.ledger.LedgerWarning
+import kinderledger.api.ledger.LedgerWriter
+import kinderledger.api.ledger.NewEntry
+import kinderledger.api.ledger.SystemEvents
+import kinderledger.api.ledger.WriteRequest
+import kinderledger.domain.AccountType
+import kinderledger.domain.Allowance
+import kinderledger.domain.AllowanceMode
+import kinderledger.domain.CatchUpPlanner
+import kinderledger.domain.Kind
+import kinderledger.domain.LedgerRow
+import kinderledger.domain.Money
+import kinderledger.domain.Owner
+import kinderledger.domain.PlannedAllowance
+import org.slf4j.LoggerFactory
+import org.springframework.stereotype.Service
+import org.springframework.transaction.support.TransactionTemplate
+import java.time.Clock
+import java.time.DayOfWeek
+import java.time.LocalDate
+
+/** A rule that stops an override being set (422, plan §5). */
+class OverrideNotAllowedException(val code: String, message: String) : RuntimeException(message)
+
+data class CatchUpResult(val today: LocalDate, val dryRun: Boolean, val rows: List<PlannedAllowance>)
+data class OverrideChange(val override: AllowanceOverride?, val changed: List<LedgerRow>, val warnings: List<LedgerWarning>)
+
+data class ScheduleEntry(
+    val sunday: LocalDate,
+    val age: Int,
+    val payable: Boolean,
+    val mode: AllowanceMode,
+    val reason: String?,
+    val canWithhold: Boolean,
+    val posted: Boolean,
+    val spending: Money?,
+    val savings: Money?,
+)
+
+/** Allowance posting, catch-up and withholding (plan §4.3, §4.4). Every change goes through [LedgerWriter]. */
+@Service
+class AllowanceService(
+    private val lock: LedgerLock,
+    private val writer: LedgerWriter,
+    private val ledger: LedgerRepository,
+    private val overrides: OverrideRepository,
+    private val settings: SettingsRepository,
+    private val audit: AuditService,
+    private val events: SystemEvents,
+    private val tx: TransactionTemplate,
+    private val clock: Clock,
+) {
+    private val log = LoggerFactory.getLogger(javaClass)
+
+    /**
+     * Posts every missed Sunday after the cutoff, oldest first, one ledger write per Sunday (D-44).
+     * Idempotent: an account with any allowance row that Sunday (posted or void) is skipped.
+     * With [dryRun] it returns the rows it would post and writes nothing.
+     */
+    fun catchUp(dryRun: Boolean = false, trigger: String = "manual"): CatchUpResult = lock.withLock {
+        val today = LocalDate.now(clock)
+        val after = settings.catchUpAfter()
+        val existing = ledger.findAll()
+            .filter { it.kind == Kind.ALLOWANCE && it.date.isAfter(after) }
+            .groupBy({ it.date }, { it.account })
+            .mapValues { it.value.toSet() }
+        val posted = mutableListOf<PlannedAllowance>()
+        for (sunday in CatchUpPlanner.sundays(after, today)) {
+            val rows = CatchUpPlanner.plan(sunday, existing[sunday].orEmpty(), overrides.forSunday(sunday))
+            if (rows.isEmpty()) continue
+            if (!dryRun) writer.write(WriteRequest(SYSTEM, rows.map { LedgerOperation.Insert(it.toEntry()) }, acknowledgeNegativeBalance = true))
+            posted += rows
+            // Phase 6: on the last Sunday of the month, interest is posted here, after the allowance.
+        }
+        if (!dryRun) {
+            val sundays = posted.map { it.sunday }.distinct()
+            events.record("job", "ok", "catch-up ($trigger): posted ${posted.size} allowance rows for ${sundays.size} Sunday(s)", mapOf("trigger" to trigger, "sundays" to sundays.map { it.toString() }))
+            if (posted.isNotEmpty()) log.info("Catch-up ({}) posted {} allowance rows for {}", trigger, posted.size, sundays)
+        }
+        CatchUpResult(today, dryRun, posted)
+    }
+
+    /** Sets half or none for a 13+ child's Sunday. If that Sunday is already posted, the rows are adjusted (D-22). */
+    fun setOverride(actor: String, owner: Owner, sunday: LocalDate, mode: AllowanceMode, reason: String): OverrideChange = lock.withLock {
+        require(mode != AllowanceMode.FULL) { "full is the default; clear the override instead" }
+        if (reason.isBlank()) throw IllegalArgumentException("a reason is required")
+        checkOverridable(owner, sunday)
+        val previous = overrides.find(owner, sunday)
+        val record = AllowanceOverride(owner, sunday, mode, reason.trim(), actor)
+        val change = applyMode(actor, owner, sunday, mode) {
+            overrides.upsert(record)
+            audit.recordRaw(actor, "override_set", owner, null, previous?.let(::json), json(record))
+        }
+        change.copy(override = record)
+    }
+
+    /** Back to full rate. If that Sunday is already posted, the rows are adjusted (D-22). */
+    fun clearOverride(actor: String, owner: Owner, sunday: LocalDate): OverrideChange = lock.withLock {
+        val previous = overrides.find(owner, sunday) ?: throw NoSuchElementException("no override for ${owner.slug} on $sunday")
+        applyMode(actor, owner, sunday, AllowanceMode.FULL) {
+            overrides.delete(owner, sunday)
+            audit.recordRaw(actor, "override_cleared", owner, null, json(previous), null)
+        }
+    }
+
+    /** Past and coming Sundays for one child, with what was or will be paid. */
+    fun schedule(owner: Owner, past: Int, next: Int): List<ScheduleEntry> {
+        val today = LocalDate.now(clock)
+        val thisWeek = if (today.dayOfWeek == DayOfWeek.SUNDAY) today else today.with(java.time.temporal.TemporalAdjusters.previous(DayOfWeek.SUNDAY))
+        val sundays = (-(past - 1)..next).map { thisWeek.plusWeeks(it.toLong()) }
+        val after = settings.catchUpAfter()
+        val stored = overrides.between(owner, sundays.first(), sundays.last())
+        val rows = ledger.findAll().filter { it.owner == owner && it.kind == Kind.ALLOWANCE && it.date in sundays.toSet() }.groupBy { it.date }
+        return sundays.map { sunday ->
+            val o = stored[sunday]
+            val mode = Allowance.effectiveMode(owner, sunday, o?.mode ?: AllowanceMode.FULL)
+            val posted = rows[sunday]
+            fun amount(type: AccountType): Money? =
+                if (posted != null) {
+                    posted.filter { it.type == type && it.isPosted }.map { it.amount }.takeIf { it.isNotEmpty() }?.reduce(Money::plus)
+                } else {
+                    Allowance.plan(owner, sunday, mode).firstOrNull { it.type == type }?.amount
+                }
+            ScheduleEntry(
+                sunday = sunday,
+                age = Allowance.ageOn(owner, sunday),
+                payable = Allowance.isPayable(owner, sunday),
+                mode = mode,
+                reason = o?.reason,
+                canWithhold = Allowance.isPayable(owner, sunday) && Allowance.canWithhold(owner, sunday) && sunday.isAfter(after),
+                posted = posted != null,
+                spending = amount(AccountType.SPENDING),
+                savings = amount(AccountType.SAVINGS),
+            )
+        }
+    }
+
+    private fun checkOverridable(owner: Owner, sunday: LocalDate) {
+        if (sunday.dayOfWeek != DayOfWeek.SUNDAY) throw IllegalArgumentException("$sunday is not a Sunday")
+        if (!Allowance.isPayable(owner, sunday)) throw OverrideNotAllowedException("override-not-payable", "${owner.nickname} gets no allowance on $sunday")
+        if (!Allowance.canWithhold(owner, sunday)) {
+            throw OverrideNotAllowedException("override-under-13", "${owner.nickname} is under 13 on $sunday; withholding applies from 13 (D-22)")
+        }
+        val after = settings.catchUpAfter()
+        if (!sunday.isAfter(after)) {
+            throw OverrideNotAllowedException("override-before-app", "$sunday is in the imported history (up to $after); edit the transaction instead")
+        }
+    }
+
+    /**
+     * Makes the Sunday's allowance rows match [mode] (plan §4.3): not posted yet → nothing to do, catch-up
+     * will honour the override; to none → void the posted rows; to half/full → edit posted rows, or post
+     * fresh ones where they were voided. [dbWork] runs in the same transaction.
+     */
+    private fun applyMode(actor: String, owner: Owner, sunday: LocalDate, mode: AllowanceMode, dbWork: () -> Unit): OverrideChange {
+        val rows = ledger.findAll().filter { it.owner == owner && it.date == sunday && it.kind == Kind.ALLOWANCE }
+        val operations = if (rows.isEmpty()) emptyList() else operationsFor(rows, Allowance.plan(owner, sunday, mode), mode)
+        if (operations.isEmpty()) {
+            tx.executeWithoutResult { dbWork() }
+            return OverrideChange(null, emptyList(), emptyList())
+        }
+        val result = writer.write(WriteRequest(actor, operations, acknowledgeNegativeBalance = true, inTransaction = dbWork))
+        return OverrideChange(null, result.rows, result.warnings)
+    }
+
+    private fun operationsFor(rows: List<LedgerRow>, planned: List<PlannedAllowance>, mode: AllowanceMode): List<LedgerOperation> {
+        val posted = rows.filter { it.isPosted }
+        if (mode == AllowanceMode.NONE) return posted.map { LedgerOperation.Void(it.id) }
+        return planned.mapNotNull { plan ->
+            val row = posted.firstOrNull { it.type == plan.type }
+            when {
+                row == null -> LedgerOperation.Insert(plan.toEntry())
+                row.amount == plan.amount && row.description == plan.description -> null
+                else -> LedgerOperation.Update(row.id, amount = plan.amount, description = plan.description)
+            }
+        }
+    }
+
+    private fun json(o: AllowanceOverride) =
+        """{"owner":"${o.owner.slug}","sunday":"${o.sunday}","mode":"${o.mode.code}","reason":${quote(o.reason)}}"""
+
+    private fun quote(s: String) = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r") + "\""
+
+    companion object {
+        /** Author of scheduled postings in the CSV history and edit history. */
+        const val SYSTEM = "system"
+    }
+}
+
+fun PlannedAllowance.toEntry() = NewEntry(sunday, description, amount, owner, type, Kind.ALLOWANCE)

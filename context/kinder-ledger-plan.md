@@ -164,7 +164,7 @@ Every change (create, edit, void, adjust, job post, override applied to posted r
 - `ageOn(date)` uses the calendar birthday.
 - A Sunday `S` is payable for a child if `S < 21st birthday`. Last payable Sundays: Connor **2032-03-28**, Kate **2034-10-08**, Elizabeth **2036-08-31**.
 - Base amount per account: age < 13 → `age × 0.50`; age ≥ 13 → `age × 1.00`.
-- Overrides apply only if the child is ≥ 13 on `S`; otherwise the API rejects them with 422.
+- Overrides apply only if the child is ≥ 13 on `S`, and only to Sundays after 2026-09-27 (D-65); otherwise the API rejects them with 422 (`override-under-13`, `override-before-app`, `override-not-payable`).
   - `half` → `age × 0.50` per account, description `Allowance (half – withheld)`.
   - `none` → no rows. The override record (with its reason) is what shows up.
 - Posting is two rows (Spending, then Savings), description `Allowance`, kind `allowance`.
@@ -173,16 +173,16 @@ Every change (create, edit, void, adjust, job post, override applied to posted r
   - full/half → none: void both rows.
   - none → full/half: post fresh rows.
   - half → full: edit back.
-  - All of these are audited.
+  - All of these are audited, and are posted even if a balance goes below $0, with a warning (D-66).
 - Sample values: 2026-10-04 Connor $15.00, Kate $6.00, Elizabeth $5.50 (each account). **2026-10-11 Kate $13.00** (13 on 2026-10-09).
 
 ### 4.4 Scheduler & catch-up (D-44)
 - Cron `0 5 0 * * SUN`, zone `America/New_York`. Catch-up also runs **at startup** and **hourly**, and an admin can trigger it.
 - Catch-up: for each child and each Sunday `S` with `allowance_catch_up_after < S ≤ today`:
-  - Skip if the child already has a posted allowance row dated `S` for that account, or a `none` override for `S`.
+  - Skip if the child already has an allowance row dated `S` for that account, **posted or void** (D-64), or a `none` override for `S`.
   - Otherwise post allowance for `S` (dated `S`).
   - Then, if `S` is the **last Sunday of its month**, run interest for `S` (§4.5).
-- Posts are processed in date order, so a long gap backfills correctly. Running it again is a no-op (idempotent).
+- Posts are processed in date order, one write and data-repo commit per Sunday, authored by `system` (D-67), so a long gap backfills correctly. Running it again is a no-op (idempotent).
 
 ### 4.5 Savings interest (requirements, D-23, D-24, R-18)
 - Runs on the last Sunday of each month, **after** that Sunday's allowance, while the child is under 21.

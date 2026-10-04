@@ -41,6 +41,8 @@ data class WriteRequest(
     val actor: String,
     val operations: List<LedgerOperation>,
     val acknowledgeNegativeBalance: Boolean = false,
+    /** Extra database work done in the same transaction as the ledger rows (e.g. the override record). */
+    val inTransaction: () -> Unit = {},
 )
 
 sealed interface LedgerWarning {
@@ -97,6 +99,7 @@ class LedgerWriter(
         val auditIds = try {
             tx.execute {
                 ledger.replaceAll(after)
+                request.inTransaction()
                 applied.audits.map { (action, id, old) -> audit.record(request.actor, action, byId.getValue(id).owner, id, old, byId.getValue(id)) }
             }
         } catch (e: Exception) {

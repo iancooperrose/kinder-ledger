@@ -12,6 +12,9 @@ ledger:
   data-dir: ${LEDGER_DATA_DIR:./data}
   csv-file: kinder-ledger.csv
   zone: ${TZ:America/New_York}
+  catch-up-on-start: ${LEDGER_CATCHUP_ON_START:true}
+  scheduling:
+    enabled: true
   auth:
     jwt-secret: ${JWT_SECRET:}
     token-ttl: 8h

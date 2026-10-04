@@ -12,6 +12,8 @@ data class LedgerProperties(
     val csvFile: String = "kinder-ledger.csv",
     /** Zone for scheduling and "today" (D-53). */
     val zone: ZoneId = ZoneId.of("America/New_York"),
+    /** Run allowance/interest catch-up after the startup load (plan §4.4; held for the first go-live start). */
+    val catchUpOnStart: Boolean = true,
 ) {
     val csvPath: Path get() = dataDir.resolve(csvFile)
 }

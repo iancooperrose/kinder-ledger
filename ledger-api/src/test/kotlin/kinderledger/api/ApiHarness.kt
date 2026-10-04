@@ -60,6 +60,9 @@ object ApiHarness {
             "spring.main.banner-mode" to "off",
             "ledger.auth.jwt-secret" to JWT_SECRET,
             "ledger.auth.admin-initial-password" to ADMIN_INITIAL_PASSWORD,
+            // Deterministic "today" (the seed cutoff); tests move it with AdjustableClock. No background jobs.
+            "ledger.clock.fixed" to "2026-10-03T12:00",
+            "ledger.scheduling.enabled" to false,
         ) + extra
         return SpringApplicationBuilder(LedgerApiApplication::class.java).run(*args.map { (k, v) -> "--$k=$v" }.toTypedArray())
     }

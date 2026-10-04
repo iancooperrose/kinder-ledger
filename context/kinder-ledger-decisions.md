@@ -99,3 +99,12 @@ The plan is in `kinder-ledger-plan.md`.
 | D-62 | **R-31: every API call checks the user.** A token works only while its user exists and is enabled, and only if it carries the user's current **token version** (`app_user.token_version`, bumped on every password set or change). Disabling a user or resetting a password ends their logins at once. | Owner |
 | D-63 | Non-admin users' edit history shows only events tied to a child (transactions, withholding); user-account events (password changes) are admin only. Transaction lists default to newest first. Errors use problem `type` `urn:kinder-ledger:<code>`. | Analyst (confirmed by owner 2026-10-03) |
 
+## Phase 5 (2026-10-03)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-64 | Catch-up treats a Sunday as handled for an account if it has **any** allowance row that day, **posted or void**. A voided allowance isn't re-posted; to withhold, use an override. | Analyst (confirmed by owner 2026-10-03) |
+| D-65 | Overrides can only be set for Sundays **after 2026-09-27** (the seed's last allowance). Earlier weeks are imported history: edit the transaction instead. Problems: `override-under-13`, `override-before-app`, `override-not-payable` (from the 21st birthday). | Analyst (confirmed by owner 2026-10-03) |
+| D-66 | Withholding changes are admin actions and are **posted even if a balance goes below $0**; the response carries the negative-balance warning instead of asking to confirm. | Analyst (confirmed by owner 2026-10-03) |
+| D-67 | Scheduled postings are authored by **`system`** (data-repo commits and edit history). One write and commit per Sunday. The ledger clock can be fixed with `ledger.clock.fixed` for tests and E2E only; login tokens always use real time. | Analyst (confirmed by owner 2026-10-03) |
+

@@ -1,5 +1,6 @@
 package kinderledger.api.web
 
+import kinderledger.api.allowance.OverrideNotAllowedException
 import kinderledger.api.auth.InvalidPasswordException
 import kinderledger.api.auth.LoginFailedException
 import kinderledger.api.auth.UserNotFoundException
@@ -59,6 +60,15 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
         problem(HttpStatus.UNPROCESSABLE_CONTENT, "negative-balance", e.message).also { r ->
             r.body!!.setProperty("warnings", e.warnings.map { w -> mapOf("id" to w.id, "owner" to w.owner.slug, "date" to w.date, "balance" to w.balance.toString()) })
         }
+
+    @ExceptionHandler(OverrideNotAllowedException::class)
+    fun overrideNotAllowed(e: OverrideNotAllowedException) = problem(HttpStatus.UNPROCESSABLE_CONTENT, e.code, e.message)
+
+    @ExceptionHandler(IllegalArgumentException::class)
+    fun illegalArgument(e: IllegalArgumentException) = problem(HttpStatus.BAD_REQUEST, "validation", e.message)
+
+    @ExceptionHandler(NoSuchElementException::class)
+    fun noSuchElement(e: NoSuchElementException) = problem(HttpStatus.NOT_FOUND, "not-found", e.message)
 
     @ExceptionHandler(LedgerNotLoadedException::class)
     fun notLoaded(e: LedgerNotLoadedException) = problem(HttpStatus.SERVICE_UNAVAILABLE, "ledger-not-loaded", e.message)

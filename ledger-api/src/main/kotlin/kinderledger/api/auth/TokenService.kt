@@ -28,7 +28,10 @@ data class IssuedToken(val token: String, val expiresAt: Instant)
 
 /** HS256 JWTs with `sub`, `role`, `owner` (READ_OWN only) and `pwd_change` (D-36). */
 @Service
-class TokenService(private val encoder: JwtEncoder, private val properties: AuthProperties, private val clock: Clock) {
+class TokenService(private val encoder: JwtEncoder, private val properties: AuthProperties) {
+    /** Real time, not the ledger clock: expiry is checked against real time. */
+    private val clock: Clock = Clock.systemUTC()
+
 
     fun issue(user: AppUser): IssuedToken {
         val now = clock.instant()
