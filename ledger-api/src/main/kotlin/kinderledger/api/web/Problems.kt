@@ -2,6 +2,7 @@ package kinderledger.api.web
 
 import kinderledger.api.allowance.OverrideNotAllowedException
 import kinderledger.api.auth.InvalidPasswordException
+import kinderledger.api.interest.InterestNotAllowedException
 import kinderledger.api.auth.LoginFailedException
 import kinderledger.api.auth.UserNotFoundException
 import kinderledger.api.ledger.InvalidChangeException
@@ -63,6 +64,9 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
 
     @ExceptionHandler(OverrideNotAllowedException::class)
     fun overrideNotAllowed(e: OverrideNotAllowedException) = problem(HttpStatus.UNPROCESSABLE_CONTENT, e.code, e.message)
+
+    @ExceptionHandler(InterestNotAllowedException::class)
+    fun interestNotAllowed(e: InterestNotAllowedException) = problem(HttpStatus.UNPROCESSABLE_CONTENT, e.code, e.message)
 
     @ExceptionHandler(IllegalArgumentException::class)
     fun illegalArgument(e: IllegalArgumentException) = problem(HttpStatus.BAD_REQUEST, "validation", e.message)

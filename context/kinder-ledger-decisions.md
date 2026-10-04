@@ -108,3 +108,11 @@ The plan is in `kinder-ledger-plan.md`.
 | D-66 | Withholding changes are admin actions and are **posted even if a balance goes below $0**; the response carries the negative-balance warning instead of asking to confirm. | Analyst (confirmed by owner 2026-10-03) |
 | D-67 | Scheduled postings are authored by **`system`** (data-repo commits and edit history). One write and commit per Sunday. The ledger clock can be fixed with `ledger.clock.fixed` for tests and E2E only; login tokens always use real time. | Analyst (confirmed by owner 2026-10-03) |
 
+## Phase 6 (2026-10-03)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-68 | A month counts as done for interest if the child's Savings has **any interest row that month, posted or void** (as D-64). A voided interest row isn't re-posted by catch-up; use a manual post with `replace`. Balances that round to $0.00 interest post nothing. | Analyst (confirmed by owner 2026-10-03) |
+| D-69 | **Manual interest post**: only for months after the imported history whose last Sunday has passed; dated on that Sunday; uses the current balance and settings. A month with no applicable interest returns 422 `interest-<reason>` (e.g. `interest-market-rate-missing`). | Analyst (confirmed by owner 2026-10-03) |
+| D-70 | **Market rate** is a monthly rate from 0.0000 to 0.1000 with at most 4 decimals. Saving it posts nothing by itself; the next catch-up (hourly, or on demand) does. Interest settings are **admin only** to read and change. Each last Sunday's interest is its own write and commit, after that day's allowance. | Analyst (confirmed by owner 2026-10-03) |
+

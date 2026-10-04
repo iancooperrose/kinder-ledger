@@ -47,7 +47,15 @@ data class ScheduleView(
 )
 
 data class PlannedRowView(val date: LocalDate, val owner: String, val type: String, val amount: String, val description: String)
-data class CatchUpView(val today: LocalDate, val dryRun: Boolean, val count: Int, val rows: List<PlannedRowView>)
+data class CatchUpView(
+    val today: LocalDate,
+    val dryRun: Boolean,
+    val count: Int,
+    val rows: List<PlannedRowView>,
+    val interest: List<PlannedInterestView>,
+    val interestWarnings: List<String>,
+)
+data class PlannedInterestView(val date: LocalDate, val owner: String, val balance: String, val rate: String, val amount: String, val description: String)
 
 @RestController
 @RequestMapping("/api/v1")
@@ -88,7 +96,12 @@ class AllowanceController(private val allowance: AllowanceService) {
     @PostMapping("/jobs/catch-up")
     fun catchUp(@RequestParam(defaultValue = "false") dryRun: Boolean): CatchUpView {
         val result = allowance.catchUp(dryRun = dryRun)
-        return CatchUpView(result.today, result.dryRun, result.rows.size, result.rows.map { PlannedRowView(it.sunday, it.owner.slug, it.type.code, it.amount.toString(), it.description) })
+        return CatchUpView(
+            result.today, result.dryRun, result.rows.size,
+            result.rows.map { PlannedRowView(it.sunday, it.owner.slug, it.type.code, it.amount.toString(), it.description) },
+            result.interest.map { PlannedInterestView(it.sunday, it.owner.slug, it.balance.toString(), it.rate.toPlainString(), it.amount.toString(), it.label) },
+            result.interestWarnings.map { "${it.owner.slug}: ${it.reason.code} (savings ${it.balance})" },
+        )
     }
 
     private fun child(slug: String) = Owner.bySlug(slug) ?: throw NotFoundException("child $slug not found")

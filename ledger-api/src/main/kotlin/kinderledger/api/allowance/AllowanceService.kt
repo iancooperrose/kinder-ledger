@@ -18,6 +18,12 @@ import kinderledger.domain.LedgerRow
 import kinderledger.domain.Money
 import kinderledger.domain.Owner
 import kinderledger.domain.PlannedAllowance
+import kinderledger.domain.Interest
+import kinderledger.domain.InterestOutcome
+import kinderledger.domain.PlannedInterest
+import kinderledger.domain.SkipReason
+import kinderledger.api.interest.InterestSettingsService
+import kinderledger.api.interest.toEntry
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import org.springframework.transaction.support.TransactionTemplate
@@ -28,7 +34,14 @@ import java.time.LocalDate
 /** A rule that stops an override being set (422, plan §5). */
 class OverrideNotAllowedException(val code: String, message: String) : RuntimeException(message)
 
-data class CatchUpResult(val today: LocalDate, val dryRun: Boolean, val rows: List<PlannedAllowance>)
+data class CatchUpResult(
+    val today: LocalDate,
+    val dryRun: Boolean,
+    val rows: List<PlannedAllowance>,
+    val interest: List<PlannedInterest> = emptyList(),
+    /** Interest that couldn't be posted for a reason the admin should see (market rate missing). */
+    val interestWarnings: List<InterestOutcome.Skip> = emptyList(),
+)
 data class OverrideChange(val override: AllowanceOverride?, val changed: List<LedgerRow>, val warnings: List<LedgerWarning>)
 
 data class ScheduleEntry(
@@ -55,35 +68,58 @@ class AllowanceService(
     private val events: SystemEvents,
     private val tx: TransactionTemplate,
     private val clock: Clock,
+    private val interestSettings: InterestSettingsService,
 ) {
     private val log = LoggerFactory.getLogger(javaClass)
 
     /**
-     * Posts every missed Sunday after the cutoff, oldest first, one ledger write per Sunday (D-44).
-     * Idempotent: an account with any allowance row that Sunday (posted or void) is skipped.
-     * With [dryRun] it returns the rows it would post and writes nothing.
+     * Posts every missed Sunday after the cutoff, oldest first (D-44): that Sunday's allowance in one write,
+     * then, on the last Sunday of a month, Savings interest in a second write (plan §4.5).
+     * Idempotent: an account with any allowance row that Sunday, or any interest row that month (posted or
+     * void), is skipped. With [dryRun] it works on an in-memory copy and writes nothing; the interest it
+     * shows includes the allowance it would post first.
      */
     fun catchUp(dryRun: Boolean = false, trigger: String = "manual"): CatchUpResult = lock.withLock {
         val today = LocalDate.now(clock)
         val after = settings.catchUpAfter()
-        val existing = ledger.findAll()
-            .filter { it.kind == Kind.ALLOWANCE && it.date.isAfter(after) }
-            .groupBy({ it.date }, { it.account })
-            .mapValues { it.value.toSet() }
+        val interestConfig = interestSettings.current()
+        val working = ledger.findAll().toMutableList()
         val posted = mutableListOf<PlannedAllowance>()
+        val interest = mutableListOf<PlannedInterest>()
+        val warnings = mutableListOf<InterestOutcome.Skip>()
         for (sunday in CatchUpPlanner.sundays(after, today)) {
-            val rows = CatchUpPlanner.plan(sunday, existing[sunday].orEmpty(), overrides.forSunday(sunday))
-            if (rows.isEmpty()) continue
-            if (!dryRun) writer.write(WriteRequest(SYSTEM, rows.map { LedgerOperation.Insert(it.toEntry()) }, acknowledgeNegativeBalance = true))
-            posted += rows
-            // Phase 6: on the last Sunday of the month, interest is posted here, after the allowance.
+            val existing = working.filter { it.kind == Kind.ALLOWANCE && it.date == sunday }.map { it.account }.toSet()
+            val rows = CatchUpPlanner.plan(sunday, existing, overrides.forSunday(sunday))
+            if (rows.isNotEmpty()) {
+                working += if (dryRun) rows.map { it.toEntry().toRow() } else write(rows.map { it.toEntry() })
+                posted += rows
+            }
+            val outcomes = Interest.planFor(sunday, working, interestConfig.tiers, interestConfig.marketMonthlyRate)
+            val due = outcomes.filterIsInstance<InterestOutcome.Post>().map { it.interest }
+            if (due.isNotEmpty()) {
+                working += if (dryRun) due.map { it.toEntry().toRow() } else write(due.map { it.toEntry() })
+                interest += due
+            }
+            warnings += outcomes.filterIsInstance<InterestOutcome.Skip>().filter { it.reason == SkipReason.MARKET_RATE_MISSING }
         }
-        if (!dryRun) {
-            val sundays = posted.map { it.sunday }.distinct()
-            events.record("job", "ok", "catch-up ($trigger): posted ${posted.size} allowance rows for ${sundays.size} Sunday(s)", mapOf("trigger" to trigger, "sundays" to sundays.map { it.toString() }))
-            if (posted.isNotEmpty()) log.info("Catch-up ({}) posted {} allowance rows for {}", trigger, posted.size, sundays)
+        if (!dryRun) record(trigger, posted, interest, warnings)
+        CatchUpResult(today, dryRun, posted, interest, warnings)
+    }
+
+    private fun write(entries: List<NewEntry>): List<LedgerRow> =
+        writer.write(WriteRequest(SYSTEM, entries.map { LedgerOperation.Insert(it) }, acknowledgeNegativeBalance = true)).rows
+
+    private fun record(trigger: String, posted: List<PlannedAllowance>, interest: List<PlannedInterest>, warnings: List<InterestOutcome.Skip>) {
+        val sundays = posted.map { it.sunday }.distinct()
+        events.record(
+            "job", "ok",
+            "catch-up ($trigger): posted ${posted.size} allowance rows for ${sundays.size} Sunday(s) and ${interest.size} interest row(s)",
+            mapOf("trigger" to trigger, "sundays" to sundays.map { it.toString() }, "interest" to interest.map { "${it.owner.slug} ${it.sunday} ${it.amount}" }),
+        )
+        for (w in warnings) {
+            events.record("interest", "warning", "no interest for ${w.owner.nickname}: Savings ${w.balance} is in the market tier and no market rate is set (D-23)", mapOf("owner" to w.owner.slug))
         }
-        CatchUpResult(today, dryRun, posted)
+        if (posted.isNotEmpty() || interest.isNotEmpty()) log.info("Catch-up ({}) posted {} allowance and {} interest rows", trigger, posted.size, interest.size)
     }
 
     /** Sets half or none for a 13+ child's Sunday. If that Sunday is already posted, the rows are adjusted (D-22). */
@@ -194,3 +230,6 @@ class AllowanceService(
 }
 
 fun PlannedAllowance.toEntry() = NewEntry(sunday, description, amount, owner, type, Kind.ALLOWANCE)
+
+/** A not-yet-written row, for dry-run balance calculations only. */
+private fun NewEntry.toRow() = LedgerRow(java.util.UUID(0, 0), date, description, amount, Money.ZERO, owner, type, kind, rate, kinderledger.domain.Status.POSTED)

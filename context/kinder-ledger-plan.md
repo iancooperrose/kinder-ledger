@@ -191,7 +191,8 @@ Every change (create, edit, void, adjust, job post, override applied to posted r
 - `amount = round_half_up(B × rate, 2)`. If that rounds to 0, nothing is posted.
 - Description = that tier's label. Store `rate`. Kind `interest`.
 - **Market tier** (B ≥ 10,000) with no `market_monthly_rate` set: post nothing, raise a `system_event` warning shown on the admin status page, and re-check on each catch-up. No child is close today (Connor's Savings is $6,992.64).
-- An interest row already exists for that child and month → skip. Manual re-post: §4.6.
+- An interest row (posted or void) already exists for that child and month → skip (D-68). Manual re-post: §4.6.
+- Each last Sunday's interest is a separate write and commit, after that day's allowance (D-70). A dry run includes it.
 - First app-posted interest: **2026-10-25**.
 
 ### 4.6 Admin operations (D-47)
@@ -199,8 +200,8 @@ Every change (create, edit, void, adjust, job post, override applied to posted r
 - **Edit:** `date`, `description`, `amount` of any posted row. Owner, type and kind can't change; void the row and re-enter instead.
 - **Void:** `status=void` (D-45). Can't be undone in M1 (enter a new row instead).
 - **Audit / adjustment:** owner, type, as-of date, verified balance. Posts `Audit (reconciliation)`, kind `adjustment`, amount = verified − computed. A difference of 0 posts nothing (D-04).
-- **Manual interest post:** owner + month. If an interest row exists for that month, it's refused unless `replace=true`, which voids the old row and posts a new one using the current settings (e.g. after entering the Market APR).
-- **Settings:** Market monthly rate (admin only). Interest tiers are read-only in the UI for M1 (seeded).
+- **Manual interest post:** owner + month (after the imported history, last Sunday passed; D-69). If an interest row exists for that month, it's refused unless `replace=true`, which voids the old row and posts a new one using the current balance and settings (e.g. after entering the Market APR).
+- **Settings:** Market monthly rate, 0.0000–0.1000 with ≤ 4 decimals (admin only, D-70). Interest tiers are read-only in M1 (seeded).
 - **Users:** set temporary password (forces a change), enable/disable.
 - **Export CSV:** admin only (D-38). Filters: owner, type, from, to, kind, include void. Columns = CSV v2.
 
