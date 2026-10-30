@@ -4,9 +4,12 @@ spring:
 
 server:
   port: 8080
+  # Behind the HTTPS proxy (D-83): trust its X-Forwarded-* headers, so redirects say https:// and
+  # the session cookie is marked Secure on HTTPS requests (Tomcat does that for secure requests).
+  forward-headers-strategy: native
   servlet:
     session:
-      # The session holds the API token (plan §6). Plain HTTP on the LAN, so not Secure (R-26).
+      # The session holds the API token (plan §6). Secure follows the request: set over HTTPS (D-83).
       cookie:
         http-only: true
         same-site: lax

@@ -10,9 +10,12 @@
 # on the next start, and ops/restore.sh brings back users, withholding and the
 # edit history from the nightly backup (R-21, D-58).
 #
-# Network (D-42, D-54): only the UI listens on the LAN; the API and the database
-# are on 127.0.0.1. Ports and the data dir can be moved with UI_PORT, API_PORT,
-# POSTGRES_PORT and DATA_DIR (ops/smoke.sh runs a second, throwaway stack that way).
+# Network (D-42, D-54, D-83): only the HTTPS proxy listens on the LAN (443, plus 8080
+# redirecting to it); the UI, API and database are on 127.0.0.1. Set SITE_ADDRESSES to the
+# names devices use (e.g. "loch.local, 10.0.0.105, localhost"), and have each device trust
+# the local CA once: ops/export-ca.sh. Ports and folders can be moved with HTTPS_PORT,
+# HTTP_PORT, UI_PORT, API_PORT, POSTGRES_PORT, DATA_DIR and CADDY_DIR (ops/smoke.sh runs a
+# second, throwaway stack that way).
 
 name: kinder-ledger
 
@@ -86,8 +89,27 @@ services:
       TZ: *tz
       LEDGER_API_BASE_URL: http://api:8081
     ports:
-      # The only service on the LAN, plain HTTP (D-42, R-26).
-      - "0.0.0.0:${UI_PORT:-8080}:8080"
+      # Localhost only: the LAN reaches the UI through the HTTPS proxy (D-83).
+      - "127.0.0.1:${UI_PORT:-8082}:8080"
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      ui:
+        condition: service_healthy
+    environment:
+      SITE_ADDRESSES: ${SITE_ADDRESSES:-localhost}
+      DEFAULT_SNI: ${DEFAULT_SNI:-localhost}
+    ports:
+      # The only services on the LAN (D-83): HTTPS, and plain HTTP that redirects to it
+      # (on 8080, the old UI address; port 80 is taken here).
+      - "0.0.0.0:${HTTPS_PORT:-443}:443"
+      - "0.0.0.0:${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./ops/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Caddy's local CA and certificates. A host folder, not a volume, so `down -v` keeps them.
+      - ${CADDY_DIR:-./certs/caddy}:/data
 
   backup:
     image: postgres:18

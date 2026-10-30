@@ -46,7 +46,11 @@ object E2eStack {
             POSTGRES_PORT=$DB_PORT
             API_PORT=$API_PORT
             UI_PORT=$UI_PORT
+            HTTPS_PORT=28443
+            HTTP_PORT=28088
+            SITE_ADDRESSES=localhost
             DATA_DIR=$dataDir
+            CADDY_DIR=${tmp.resolve("caddy")}
             JWT_SECRET=${secret(48)}
             ADMIN_INITIAL_PASSWORD=$ADMIN_INITIAL_PASSWORD
             LEDGER_CATCHUP_ON_START=true

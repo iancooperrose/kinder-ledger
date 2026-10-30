@@ -147,3 +147,9 @@ The plan is in `kinder-ledger-plan.md`.
 |----|----------|---------|
 | D-81 | **E2E clock:** `LEDGER_FIXED_CLOCK` (a local date-time) fixes the ledger clock, and only then does the API expose `PUT /api/v1/test/clock` (admin only, left out of the OpenAPI contract) to move it. A fixed clock also records a `clock` warning on the status page, so it can't go unnoticed in a real deployment. The E2E suite (`./gradlew :e2e:test`) brings up its own `kinder-ledger-e2e` stack from the frozen seed at 2026-10-03 12:00, like `ops/smoke.sh`. | Analyst (to confirm with owner) |
 | D-82 | **This round is the basics:** M1 delivers v1.0.0 of `kinder-ledger-version-notes.md` (HTMX web UI, data model, core functions, tests, API). The v1.1.0+ items (CLI, weekly spending report by email/Slack, TUI, expense entry by other users) are later releases and aren't in M1. Expense entry by READ_ALL users (v1.2.0) will need an access-rule change (D-30), and two of the users it lists, micah and nora, don't exist yet. | Owner (2026-10-29), recorded by analyst |
+
+## After Phase 10 (2026-10-30)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-83 | **The site is HTTPS** (changes D-42's "no HTTPS in v1"; resolves R-26). A Caddy `proxy` service is the only thing on the LAN: HTTPS on 443 for every name in `SITE_ADDRESSES` (here `loch.local, 10.0.0.105, localhost`), and plain HTTP on 8080 that only redirects to it or serves the root certificate. The UI moves to `127.0.0.1:8082`, trusts the proxy's `X-Forwarded-*` headers, and its session cookie is `Secure` over HTTPS. Certificates come from **Caddy's own local CA**; each device trusts its root once (`ops/export-ca.sh` prints the fingerprint and steps). The CA is kept in `certs/caddy` on the host (git-ignored), so `down -v` doesn't replace it. Port 80 stays with the Mac's own Apache. Still LAN-only; no remote access. | Owner (2026-10-30) |

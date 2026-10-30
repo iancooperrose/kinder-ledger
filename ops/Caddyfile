@@ -1,0 +1,33 @@
+# HTTPS for the UI (D-83). Caddy issues the certificates from its own local CA, kept in
+# ${CADDY_DIR:-./certs/caddy} on the host so `docker compose down -v` can't replace it (devices would
+# have to trust a new one). SITE_ADDRESSES lists every name/IP the family uses, e.g.
+# "loch.local, 10.0.0.105, localhost"; a name not listed gets no certificate.
+{
+	local_certs
+	skip_install_trust
+	admin off
+	# Browsing by IP sends no server name (SNI), and inside Docker Caddy can't see which address
+	# was used, so this picks the certificate: the IP listed in SITE_ADDRESSES.
+	default_sni {$DEFAULT_SNI:localhost}
+	# The http:// block below does the redirect, and also serves the root certificate.
+	auto_https disable_redirects
+}
+
+{$SITE_ADDRESSES} {
+	encode gzip
+	reverse_proxy ui:8080
+}
+
+# Plain HTTP only redirects, except the root certificate, so a phone can fetch it before it trusts it.
+# Check its fingerprint against ops/export-ca.sh's output if in doubt.
+http:// {
+	handle /kinder-ledger-ca.crt {
+		root * /data/caddy/pki/authorities/local
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+	handle {
+		redir https://{host}{uri} permanent
+	}
+}

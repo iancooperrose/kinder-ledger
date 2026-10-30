@@ -54,7 +54,7 @@ Interview date: 2026-10-03.
 | Roles | `ADMIN`, `READ_ALL`, `READ_OWN` (+ owner scope) | D-30, D-38 |
 | Scheduling | Spring `@Scheduled`, zone `America/New_York`, injected `java.time.Clock` | D-44, D-53 |
 | Runtime | Everything in `compose.yaml`: `db`, `api`, `ui`, `backup` | D-43 |
-| Network | UI on `0.0.0.0:8080` (LAN); API on `127.0.0.1:8081`; DB on `127.0.0.1:5434` | D-42, D-54 |
+| Network | HTTPS proxy (Caddy, local CA) on `0.0.0.0:443`, HTTP→HTTPS on `:8080` (LAN); UI on `127.0.0.1:8082`; API on `127.0.0.1:8081`; DB on `127.0.0.1:5434` | D-42, D-54, D-83 |
 | Tests | JUnit 5 + Kotest assertions, **Testcontainers** (`postgres:18`), WireMock (UI), **Playwright for Java** (E2E) | D-55 |
 
 ### Repository layout (end of M1)
@@ -262,7 +262,7 @@ Errors are RFC 9457 problem JSON with a stable `type` (`negative-balance`, `over
 | `/admin/settings`, `/admin/users`, `/admin/status` | admin | Market rate; temporary passwords; load/commit/push/backup/job status and warnings |
 | `/export` | admin | Filter form → download `export.csv` |
 
-- The UI holds the JWT in its HTTP session (`HttpOnly`, `SameSite=Lax` cookie; not `Secure`, because the LAN is plain HTTP, R-26).
+- The UI holds the JWT in its HTTP session (`HttpOnly`, `SameSite=Lax` cookie, `Secure` over HTTPS, D-83).
 - CSRF protection is on for all UI forms.
 - An API 401 → redirect to `/login`.
 
@@ -483,4 +483,4 @@ Each phase lists its **deliverables**, its **tests**, and a **gate**. Don't star
 | R-28 | Mitigated | Phase 1 kind counts; no history uniqueness (Phase 2) |
 
 ## 10. Out of scope for M1
-Transfers between accounts and bulk entry (D-47); editable interest tiers in the UI; HTTPS and remote access (D-42); un-void; the Kotlin/WASM UI (v2); everything in Version 2 of the requirements.
+Transfers between accounts and bulk entry (D-47); editable interest tiers in the UI; remote access (D-42; HTTPS on the LAN was added after M1, D-83); un-void; the Kotlin/WASM UI (v2); everything in Version 2 of the requirements.

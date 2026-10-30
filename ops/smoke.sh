@@ -19,6 +19,11 @@ export DATA_DIR="$tmp/data"
 ui_port="${SMOKE_UI_PORT:-18080}"
 api_port="${SMOKE_API_PORT:-18081}"
 db_port="${SMOKE_DB_PORT:-15434}"
+https_port="${SMOKE_HTTPS_PORT:-18443}"
+http_port="${SMOKE_HTTP_PORT:-18088}"
+# The LAN address: the proxy gets a certificate for it, and step 7 checks what the LAN can reach.
+ip="$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}' || true)"
+[[ -n "$ip" ]] || { echo "no LAN address found; smoke step 7 needs one" >&2; exit 1; }
 admin_initial="smoke-admin-initial"
 admin_pass="smoke-admin-changed"
 api="http://127.0.0.1:$api_port/api/v1"
@@ -30,7 +35,12 @@ POSTGRES_PASSWORD=$(openssl rand -hex 16)
 POSTGRES_PORT=$db_port
 API_PORT=$api_port
 UI_PORT=$ui_port
+HTTPS_PORT=$https_port
+HTTP_PORT=$http_port
+SITE_ADDRESSES=localhost, $ip
+DEFAULT_SNI=$ip
 DATA_DIR=$DATA_DIR
+CADDY_DIR=$tmp/caddy
 JWT_SECRET=$(openssl rand -base64 48 | tr -d '\n')
 ADMIN_INITIAL_PASSWORD=$admin_initial
 LEDGER_CATCHUP_ON_START=true
@@ -79,7 +89,10 @@ step "1. docker compose up -d --build: every service healthy"
 docker compose up -d --build --wait
 docker compose ps --format '  {{.Service}}: {{.Status}}'
 [[ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$ui_port/login")" == 200 ]] || fail "UI /login"
-ok "UI /login (200)"
+ok "UI /login on localhost (200)"
+ca="$tmp/caddy/caddy/pki/authorities/local/root.crt"
+[[ "$(curl -s -o /dev/null -w '%{http_code}' --cacert "$ca" "https://localhost:$https_port/login")" == 200 ]] || fail "https://localhost /login"
+ok "https://localhost:$https_port/login, certificate checked against the local CA (200)"
 
 step "2. ian signs in, changes the initial password, sets a temporary password for connor"
 token="$(login ian "$admin_initial")"
@@ -149,14 +162,18 @@ ok "ledger intact from the CSV: $balances_before"
 expect 204 "new temporary password for connor" POST /users/connor/password "$ian" '{"temporaryPassword":"connor-temp-2"}'
 login connor connor-temp-2 >/dev/null && ok "connor signs in again"
 
-step "7. only the UI is reachable from the LAN"
-ip="$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}' || true)"
-if [[ -z "$ip" ]]; then
-  fail "no LAN address found; run 'curl http://<mac>.local:$ui_port/login' from another device"
-fi
-[[ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://$ip:$ui_port/login")" == 200 ]] || fail "UI not reachable on $ip:$ui_port"
-ok "http://$ip:$ui_port/login (200)"
-for port in "$api_port" "$db_port"; do
+step "7. only HTTPS is reachable from the LAN (D-83)"
+headers="$(curl -s -D - -o /dev/null --max-time 5 --cacert "$ca" "https://$ip:$https_port/login")"
+[[ "$(head -1 <<< "$headers")" == *" 200"* ]] || fail "https://$ip:$https_port/login: $(head -1 <<< "$headers")"
+ok "https://$ip:$https_port/login, certificate valid for $ip (200)"
+grep -qi '^set-cookie: JSESSIONID=.*; Secure' <<< "$headers" || fail "session cookie over HTTPS isn't Secure"
+ok "session cookie is Secure over HTTPS"
+location="$(curl -s -o /dev/null -w '%{redirect_url}' --max-time 5 "http://$ip:$http_port/login")"
+[[ "$location" == "https://$ip/login" ]] || fail "http://$ip:$http_port/login redirects to '$location'"
+ok "http://$ip:$http_port/login redirects to $location"
+curl -s --max-time 5 "http://$ip:$http_port/kinder-ledger-ca.crt" | cmp -s - "$ca" || fail "root certificate download"
+ok "http://$ip:$http_port/kinder-ledger-ca.crt serves the root certificate"
+for port in "$ui_port" "$api_port" "$db_port"; do
   rc=0; curl -s -o /dev/null --max-time 5 "http://$ip:$port/" || rc=$?
   [[ "$rc" == 7 ]] || fail "$ip:$port answers from the LAN (curl exit $rc); it must be localhost only"
   ok "$ip:$port refused"
