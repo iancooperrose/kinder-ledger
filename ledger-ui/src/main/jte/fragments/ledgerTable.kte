@@ -1,0 +1,39 @@
+@import kinderledger.ui.web.*
+@param ledger: LedgerPage
+!{val r = ledger.result}
+<section id="ledger-table">
+    <p><small>${r.total} rows · newest first</small></p>
+    <figure>
+        <table class="striped">
+            <thead>
+            <tr><th>Date</th><th>Child</th><th>Account</th><th>Description</th><th>Kind</th><th class="num">Amount</th><th class="num">Balance</th></tr>
+            </thead>
+            <tbody>
+            @for(t in r.items)
+                <tr class="${if (t.isVoid) "void" else null}" data-id="${t.id.toString()}">
+                    <td><a href="/transactions/${t.id.toString()}">${t.date.toString()}</a></td>
+                    <td>${t.ownerName}</td>
+                    <td>${Fmt.type(t.type)}</td>
+                    <td>${t.description} @if(t.isVoid)<span class="badge void">void</span>@endif</td>
+                    <td>${Fmt.kind(t.kind)}</td>
+                    <td class="num">${Fmt.money(t.amount)}</td>
+                    <td class="num ${if (t.isNegative && !t.isVoid) "negative" else ""}">${Fmt.money(t.balance)}</td>
+                </tr>
+            @else
+                <tr><td colspan="7">No transactions match.</td></tr>
+            @endfor
+            </tbody>
+        </table>
+    </figure>
+    <nav class="paging">
+        @if(r.hasPrevious)
+            <a href="/ledger?${ledger.pageQuery(r.page - 1)}" hx-get="/ledger?${ledger.pageQuery(r.page - 1)}"
+               hx-target="#ledger-table" hx-swap="outerHTML" hx-push-url="true">← Newer</a>
+        @endif
+        <span>Page ${r.page + 1} of ${r.pages}</span>
+        @if(r.hasNext)
+            <a href="/ledger?${ledger.pageQuery(r.page + 1)}" hx-get="/ledger?${ledger.pageQuery(r.page + 1)}"
+               hx-target="#ledger-table" hx-swap="outerHTML" hx-push-url="true">Older →</a>
+        @endif
+    </nav>
+</section>

@@ -1,0 +1,18 @@
+{
+  "transactions": [
+    {
+      "id": "019a2b3c-0000-7000-8000-000000000009",
+      "date": "2026-10-28",
+      "description": "Birthday money",
+      "amount": "20.00",
+      "balance": "214.46",
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "spending",
+      "kind": "deposit",
+      "rate": null,
+      "status": "posted"
+    }
+  ],
+  "warnings": []
+}

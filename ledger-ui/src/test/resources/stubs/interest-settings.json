@@ -1,0 +1,23 @@
+{
+  "tiers": [
+    {
+      "minBalance": "0.00",
+      "maxBalance": "999.99",
+      "monthlyRate": "0.0200",
+      "label": "Interest (2%)"
+    },
+    {
+      "minBalance": "1000.00",
+      "maxBalance": "1999.99",
+      "monthlyRate": "0.0150",
+      "label": "Interest (1.5%)"
+    },
+    {
+      "minBalance": "10000.00",
+      "maxBalance": null,
+      "monthlyRate": null,
+      "label": "Interest (market)"
+    }
+  ],
+  "marketMonthlyRate": null
+}

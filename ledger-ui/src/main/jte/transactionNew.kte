@@ -1,0 +1,9 @@
+@import kinderledger.ui.api.Child
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param children: List<Child>
+@param form: FormState
+@template.layout(ctx = ctx, title = "New entry", content = @`
+    <h1>Deposit or withdrawal</h1>
+    @template.fragments.transactionForm(ctx = ctx, children = children, form = form)
+`)

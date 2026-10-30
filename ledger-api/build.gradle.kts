@@ -18,6 +18,7 @@ dependencies {
     implementation(libs.jackson.kotlin)
     implementation(libs.kotlin.reflect)
     implementation(libs.jgit)
+    implementation(libs.jgit.ssh)
     implementation(libs.springdoc)
     runtimeOnly(libs.flyway.postgresql)
     runtimeOnly(libs.postgresql)

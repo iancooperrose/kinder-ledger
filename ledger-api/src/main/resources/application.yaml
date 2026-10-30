@@ -13,6 +13,13 @@ ledger:
   csv-file: kinder-ledger.csv
   zone: ${TZ:America/New_York}
   catch-up-on-start: ${LEDGER_CATCHUP_ON_START:true}
+  # Test only (E2E, D-81): a fixed local date-time for "today", movable via PUT /api/v1/test/clock.
+  clock:
+    fixed: ${LEDGER_FIXED_CLOCK:}
+  data-repo:
+    remote: ${DATA_REPO_REMOTE:}
+    ssh-key: ${DATA_REPO_SSH_KEY_FILE:}
+    known-hosts: ${DATA_REPO_KNOWN_HOSTS_FILE:}
   scheduling:
     enabled: true
   auth:

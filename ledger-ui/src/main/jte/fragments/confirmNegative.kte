@@ -1,0 +1,27 @@
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param action: String
+@param target: String
+@param form: FormState
+<article class="confirm" id="confirm-negative">
+    <header><strong>This takes a balance below $0</strong></header>
+    <table>
+        <thead><tr><th>Date</th><th>Child</th><th class="num">Balance after</th></tr></thead>
+        <tbody>
+        @for(w in form.confirm.orEmpty())
+            <tr><td>${w["date"]?.toString()}</td><td>${w["owner"]?.toString()}</td><td class="num negative">${Fmt.money(w["balance"]?.toString())}</td></tr>
+        @endfor
+        </tbody>
+    </table>
+    <form method="post" action="${action}" hx-post="${action}" hx-target="${target}" hx-swap="outerHTML">
+        @template.fragments.csrf(ctx = ctx)
+        @for(e in form.values.entries)
+            <input type="hidden" name="${e.key}" value="${e.value}">
+        @endfor
+        <input type="hidden" name="acknowledgeNegativeBalance" value="true">
+        <div role="group">
+            <button type="submit">Post anyway</button>
+            <a href="${ctx.path}" role="button" class="secondary outline">Cancel</a>
+        </div>
+    </form>
+</article>

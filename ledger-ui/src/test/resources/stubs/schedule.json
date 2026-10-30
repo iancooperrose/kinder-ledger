@@ -1,0 +1,35 @@
+[
+  {
+    "sunday": "2026-10-25",
+    "age": 15,
+    "payable": true,
+    "mode": "full",
+    "reason": null,
+    "canWithhold": true,
+    "posted": true,
+    "spending": "15.00",
+    "savings": "15.00"
+  },
+  {
+    "sunday": "2026-11-01",
+    "age": 15,
+    "payable": true,
+    "mode": "half",
+    "reason": "room not cleaned",
+    "canWithhold": true,
+    "posted": false,
+    "spending": "7.50",
+    "savings": "7.50"
+  },
+  {
+    "sunday": "2026-11-08",
+    "age": 15,
+    "payable": true,
+    "mode": "full",
+    "reason": null,
+    "canWithhold": true,
+    "posted": false,
+    "spending": "15.00",
+    "savings": "15.00"
+  }
+]

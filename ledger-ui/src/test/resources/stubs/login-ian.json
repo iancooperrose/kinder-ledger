@@ -1,0 +1,11 @@
+{
+  "token": "token-ian",
+  "expiresAt": "2026-10-28T20:00:00Z",
+  "user": {
+    "username": "ian",
+    "role": "ADMIN",
+    "owner": null,
+    "ownerName": null,
+    "mustChangePassword": false
+  }
+}

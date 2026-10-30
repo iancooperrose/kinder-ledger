@@ -1,20 +1,27 @@
-# Kinder Ledger 1.0 — local PostgreSQL for Docker Desktop.
+# Kinder Ledger 1.0 — the full stack on Docker Desktop (plan Phase 9, D-43).
 #
-#   cp .env.example .env      # then set POSTGRES_PASSWORD
-#   docker compose up -d
-#   docker compose ps         # wait for "healthy"
+#   cp .env.example .env      # then set POSTGRES_PASSWORD, JWT_SECRET, ADMIN_INITIAL_PASSWORD
+#   ops/init-data-repo.sh     # once: creates ./data, the source-of-truth repo
+#   docker compose up -d --build --wait
 #
 # The database is a working copy only. On startup the API reloads the ledger
-# from kinder-ledger.csv, the source of truth (D-27, D-28).
+# from data/kinder-ledger.csv, the source of truth (D-27, D-28).
 # `docker compose down -v` deletes the volume; the ledger is rebuilt from the CSV
-# on the next start, but anything not stored in the CSV is lost (R-21).
+# on the next start, and ops/restore.sh brings back users, withholding and the
+# edit history from the nightly backup (R-21, D-58).
+#
+# Network (D-42, D-54): only the UI listens on the LAN; the API and the database
+# are on 127.0.0.1. Ports and the data dir can be moved with UI_PORT, API_PORT,
+# POSTGRES_PORT and DATA_DIR (ops/smoke.sh runs a second, throwaway stack that way).
 
 name: kinder-ledger
+
+x-tz: &tz ${TZ:-America/New_York}
 
 services:
   db:
     image: postgres:18
-    container_name: kinder-ledger-db
+    container_name: ${COMPOSE_PROJECT_NAME:-kinder-ledger}-db
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-kinder_ledger}
@@ -31,6 +38,75 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: ledger-api/Dockerfile
+    image: kinder-ledger-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: *tz
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-kinder_ledger}
+      POSTGRES_USER: ${POSTGRES_USER:-kinder_ledger}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      LEDGER_DATA_DIR: /data
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
+      LEDGER_CATCHUP_ON_START: ${LEDGER_CATCHUP_ON_START:-true}
+      # Test only (E2E, D-81). Never set in .env.
+      LEDGER_FIXED_CLOCK: ${LEDGER_FIXED_CLOCK:-}
+      DATA_REPO_REMOTE: ${DATA_REPO_REMOTE:-}
+      DATA_REPO_SSH_KEY_FILE: /run/secrets/data_repo_key
+      DATA_REPO_KNOWN_HOSTS_FILE: /run/secrets/data_repo_known_hosts
+    volumes:
+      - ${DATA_DIR:-./data}:/data
+      # Optional deploy key and known_hosts for DATA_REPO_REMOTE (R-25). The defaults are empty files.
+      - ${DATA_REPO_SSH_KEY:-./ops/empty}:/run/secrets/data_repo_key:ro
+      - ${DATA_REPO_KNOWN_HOSTS:-./ops/empty}:/run/secrets/data_repo_known_hosts:ro
+    ports:
+      - "127.0.0.1:${API_PORT:-8081}:8081"
+    # Readiness is UP once the ledger has loaded (plan §4.1); see the Dockerfile HEALTHCHECK.
+
+  ui:
+    build:
+      context: .
+      dockerfile: ledger-ui/Dockerfile
+    image: kinder-ledger-ui
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      TZ: *tz
+      LEDGER_API_BASE_URL: http://api:8081
+    ports:
+      # The only service on the LAN, plain HTTP (D-42, R-26).
+      - "0.0.0.0:${UI_PORT:-8080}:8080"
+
+  backup:
+    image: postgres:18
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["/ops/backup.sh"]
+    environment:
+      TZ: *tz
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB:-kinder_ledger}
+      PGUSER: ${POSTGRES_USER:-kinder_ledger}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      BACKUP_AT: "02:15"
+      BACKUP_KEEP_DAYS: "30"
+    volumes:
+      - ./ops/backup.sh:/ops/backup.sh:ro
+      - ${DATA_DIR:-./data}/backups:/backups
 
 volumes:
   pgdata:

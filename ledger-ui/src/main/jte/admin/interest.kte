@@ -1,0 +1,11 @@
+@import kinderledger.ui.api.Child
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param children: List<Child>
+@param form: FormState
+@template.layout(ctx = ctx, title = "Interest", content = @`
+    <h1>Post interest</h1>
+    <p>Interest posts automatically on the last Sunday of each month. Use this to post a month by hand,
+        or to replace a month's interest after changing the market rate.</p>
+    @template.fragments.interestForm(ctx = ctx, children = children, form = form)
+`)

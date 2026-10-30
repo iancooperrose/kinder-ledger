@@ -1,0 +1,32 @@
+{
+  "today": "2026-10-28",
+  "ledger": {
+    "state": "loaded",
+    "rows": 3893,
+    "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "reason": null,
+    "errors": []
+  },
+  "dataRepo": {
+    "id": "3f2a9c1d0e4b5a6978c0",
+    "message": "allowance 2026-10-25 by system",
+    "at": "2026-10-25T04:05:03Z",
+    "author": "system"
+  },
+  "catchUpAfter": "2026-09-27",
+  "marketMonthlyRate": null,
+  "lastJob": {
+    "at": "2026-10-28T09:00:00-04:00",
+    "kind": "job",
+    "outcome": "ok",
+    "message": "catch-up: nothing to post"
+  },
+  "problems": [
+    {
+      "at": "2026-10-27T10:00:00-04:00",
+      "kind": "push",
+      "outcome": "skipped",
+      "message": "DATA_REPO_REMOTE is not set"
+    }
+  ]
+}

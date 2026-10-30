@@ -1,18 +1,19 @@
 package kinderledger.ui
 
 import org.junit.jupiter.api.Test
-import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.test.context.SpringBootTest
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
-import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.get
 
-@SpringBootTest
-@AutoConfigureMockMvc
-class LedgerUiApplicationTest(@Autowired private val mvc: MockMvc) {
+class LedgerUiApplicationTest : UiTest() {
 
     @Test
     fun `context loads and health is up`() {
         mvc.get("/actuator/health").andExpect { status { isOk() } }
+    }
+
+    @Test
+    fun `htmx and pico are served from the jar`() {
+        mvc.get("/webjars/htmx.org/2.0.11/dist/htmx.min.js").andExpect { status { isOk() } }
+        mvc.get("/webjars/picocss__pico/2.1.1/css/pico.min.css").andExpect { status { isOk() } }
+        mvc.get("/css/app.css").andExpect { status { isOk() } }
     }
 }

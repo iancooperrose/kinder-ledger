@@ -1,0 +1,13 @@
+{
+  "id": "019a2b3c-0000-7000-8000-000000000001",
+  "date": "2026-10-25",
+  "description": "Allowance",
+  "amount": "15.00",
+  "balance": "194.46",
+  "owner": "connor-bouchard",
+  "ownerName": "Connor Bouchard",
+  "type": "spending",
+  "kind": "allowance",
+  "rate": null,
+  "status": "posted"
+}

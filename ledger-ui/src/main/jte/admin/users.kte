@@ -1,0 +1,9 @@
+@import kinderledger.ui.api.AdminUser
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param users: List<AdminUser>
+@param form: FormState
+@template.layout(ctx = ctx, title = "Users", content = @`
+    <h1>Users</h1>
+    @template.fragments.usersTable(ctx = ctx, users = users, form = form)
+`)

@@ -1,0 +1,26 @@
+[
+  {
+    "username": "ian",
+    "role": "ADMIN",
+    "owner": null,
+    "enabled": true,
+    "hasPassword": true,
+    "mustChangePassword": false
+  },
+  {
+    "username": "aimee",
+    "role": "READ_ALL",
+    "owner": null,
+    "enabled": true,
+    "hasPassword": false,
+    "mustChangePassword": false
+  },
+  {
+    "username": "connor",
+    "role": "READ_OWN",
+    "owner": "connor-bouchard",
+    "enabled": true,
+    "hasPassword": true,
+    "mustChangePassword": true
+  }
+]

@@ -1,0 +1,8 @@
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param detail: TransactionDetail
+@param form: FormState
+@template.layout(ctx = ctx, title = "Transaction", content = @`
+    <p><a href="/ledger?owner=${detail.txn.owner}&type=${detail.txn.type}">← ${detail.txn.ownerName} ${Fmt.type(detail.txn.type)}</a></p>
+    @template.fragments.transactionPanel(ctx = ctx, detail = detail, form = form)
+`)

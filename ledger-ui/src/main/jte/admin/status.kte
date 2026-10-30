@@ -1,0 +1,57 @@
+@import kinderledger.ui.api.CatchUp
+@import kinderledger.ui.api.SystemStatus
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param status: SystemStatus
+@param catchUp: CatchUp? = null
+@template.layout(ctx = ctx, title = "Status", content = @`
+    <h1>System status <small>${Fmt.date(status.today)}</small></h1>
+    <div class="grid">
+        <article>
+            <header><strong>Ledger</strong></header>
+            @if(status.ledger.state == "loaded")
+                <p>Loaded: ${status.ledger.rows} rows</p>
+                <p><small>SHA-256 <code>${status.ledger.sha256?.take(16)}</code></small></p>
+            @else
+                <p class="error">${status.ledger.state}: ${status.ledger.reason}</p>
+                <ul>@for(e in status.ledger.errors)<li>${e}</li>@endfor</ul>
+            @endif
+        </article>
+        <article>
+            <header><strong>Data repo</strong></header>
+            @if(status.dataRepo != null)
+                <p><code>${status.dataRepo.id.take(8)}</code> ${status.dataRepo.message}</p>
+                <p><small>${status.dataRepo.author}, ${status.dataRepo.at.toString()}</small></p>
+            @else
+                <p class="error">No commit found.</p>
+            @endif
+        </article>
+        <article>
+            <header><strong>Jobs</strong></header>
+            <p>Catch-up after ${status.catchUpAfter.toString()}</p>
+            @if(status.lastJob != null)
+                <p><small>Last job ${status.lastJob.at.toString()}: ${status.lastJob.outcome}: ${status.lastJob.message}</small></p>
+            @endif
+            <p>Market monthly rate: ${status.marketMonthlyRate ?: "not set"}</p>
+        </article>
+    </div>
+    <h2>Problems</h2>
+    <table>
+        <tbody>
+        @for(p in status.problems)
+            <tr><td>${p.at.toString()}</td><td>${p.kind}</td><td>${p.outcome}</td><td>${p.message}</td></tr>
+        @else
+            <tr><td>None.</td></tr>
+        @endfor
+        </tbody>
+    </table>
+    <h2>Catch-up</h2>
+    <form method="post" action="/admin/catch-up" hx-post="/admin/catch-up" hx-target="#catch-up" hx-swap="outerHTML">
+        @template.fragments.csrf(ctx = ctx)
+        <div role="group">
+            <button type="submit" name="dryRun" value="true" class="secondary">Dry run</button>
+            <button type="submit" name="dryRun" value="false" hx-confirm="Post every allowance and interest row that's due?">Run now</button>
+        </div>
+    </form>
+    @template.fragments.catchUp(catchUp = catchUp)
+`)

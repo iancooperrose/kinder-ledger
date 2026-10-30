@@ -1,0 +1,20 @@
+[
+  {
+    "id": "connor-bouchard",
+    "ownerName": "Connor Bouchard",
+    "nickname": "Connor",
+    "dateOfBirth": "2011-04-02"
+  },
+  {
+    "id": "kathleen-bouchard",
+    "ownerName": "Kathleen Bouchard",
+    "nickname": "Kate",
+    "dateOfBirth": "2013-10-09"
+  },
+  {
+    "id": "elizabeth-rose",
+    "ownerName": "Elizabeth Rose",
+    "nickname": "Coop",
+    "dateOfBirth": "2015-09-01"
+  }
+]

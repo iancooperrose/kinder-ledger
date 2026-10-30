@@ -1,0 +1,55 @@
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param child: WithholdingChild
+<section id="${child.anchor}">
+    <h2>${child.child.nickname} <small>${child.child.ownerName}</small></h2>
+    @template.fragments.formOutcome(form = child.form)
+    @if(!child.eligible)
+        <p>${child.child.nickname} is under 13, so the full allowance is always paid.</p>
+    @else
+        <figure>
+        <table>
+            <thead><tr><th>Sunday</th><th>Age</th><th>Allowance</th><th class="num">Spending</th><th class="num">Savings</th><th>Reason</th>
+                @if(ctx.isAdmin)<th>Change</th>@endif</tr></thead>
+            <tbody>
+            @for(w in child.weeks)
+                <tr>
+                    <td>${Fmt.date(w.sunday)}</td>
+                    <td>${w.age}</td>
+                    <td>
+                        @if(!w.payable)
+                            not payable
+                        @elseif(w.mode == "full")
+                            full
+                        @else
+                            <span class="badge withheld">${w.mode} – withheld</span>
+                        @endif
+                        @if(w.posted)<small>posted</small>@endif
+                    </td>
+                    <td class="num">${Fmt.money(w.spending)}</td>
+                    <td class="num">${Fmt.money(w.savings)}</td>
+                    <td>${w.reason}</td>
+                    @if(ctx.isAdmin)
+                        <td>
+                            @if(w.canWithhold)
+                                !{val url = "/withholding/" + child.child.id + "/" + w.sunday.toString()}
+                                <form method="post" action="${url}" hx-post="${url}" hx-target="#${child.anchor}" hx-swap="outerHTML">
+                                    @template.fragments.csrf(ctx = ctx)
+                                    <select name="mode" aria-label="Allowance for ${w.sunday.toString()}">
+                                        @for(m in listOf("full", "half", "none"))
+                                            <option value="${m}" selected="${w.mode == m}">${m}</option>
+                                        @endfor
+                                    </select>
+                                    <input name="reason" value="${w.reason}" placeholder="Reason" aria-label="Reason">
+                                    <button type="submit">Save</button>
+                                </form>
+                            @endif
+                        </td>
+                    @endif
+                </tr>
+            @endfor
+            </tbody>
+        </table>
+        </figure>
+    @endif
+</section>

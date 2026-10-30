@@ -1,0 +1,18 @@
+/* Kinder Ledger: a few additions to Pico (plan Phase 8). */
+.negative { color: var(--pico-del-color, #c62828); font-weight: 600; }
+tr.void td { text-decoration: line-through; color: var(--pico-muted-color); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.narrow { max-width: 28rem; margin-inline: auto; }
+.badge { display: inline-block; padding: 0 .5em; border-radius: .5em; font-size: .85em;
+         background: var(--pico-secondary-background); color: var(--pico-secondary-inverse); }
+.badge.withheld { background: #b26a00; color: #fff; }
+.badge.void { background: var(--pico-muted-border-color); color: var(--pico-color); }
+.error { color: var(--pico-del-color, #c62828); }
+.done { color: var(--pico-ins-color, #2e7d32); }
+.confirm { border-left: .3rem solid #b26a00; }
+.problem { border-left: .3rem solid var(--pico-del-color, #c62828); }
+form.inline { display: inline; margin: 0; }
+form.inline button, td form button { margin: 0; padding: .2rem .6rem; width: auto; }
+td form { display: flex; gap: .4rem; margin: 0; align-items: center; }
+td form select, td form input { margin: 0; padding: .2rem .4rem; height: auto; }
+.paging { display: flex; gap: 1rem; align-items: center; }

@@ -1,0 +1,6 @@
+{
+  "type": "urn:kinder-ledger:unauthorized",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "authentication required"
+}

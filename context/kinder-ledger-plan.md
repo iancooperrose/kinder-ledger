@@ -45,7 +45,7 @@ Interview date: 2026-10-03.
 |---------|--------|----------|
 | Language / runtime | Kotlin 2.x, **JDK 25**, **Spring Boot 4.x**, Gradle Kotlin DSL with a version catalog | D-34 |
 | API | `ledger-api`: Spring Web MVC, JSON only, RFC 9457 problem details, OpenAPI via springdoc | D-29, D-35 |
-| UI | `ledger-ui`: Spring Web MVC + **JTE** (`.kte`) + **HTMX 2** (vendored static file). Calls the API with `RestClient` | D-34, D-35 |
+| UI | `ledger-ui`: Spring Web MVC + **JTE** (`.kte`) + **HTMX 2** (served from a WebJar in the jar). Calls the API with `RestClient` | D-34, D-35, D-74 |
 | Future UI | v2 Kotlin/WASM UI uses the same JSON API and login flow | D-34 |
 | Persistence | PostgreSQL 18, **Flyway** migrations, Spring `JdbcClient` (no ORM) | D-55 |
 | Source of truth | `data/kinder-ledger.csv`, CSV **v2** format (§2) | D-27, D-40, D-41 |
@@ -390,10 +390,10 @@ Each phase lists its **deliverables**, its **tests**, and a **gate**. Don't star
 **Deliverables**
 - The pages in §6 as JTE templates with full-page and fragment variants.
 - `LedgerApiClient` (`RestClient`), session-held JWT, Spring Security form login delegating to the API, CSRF.
-- Minimal CSS (Pico.css, vendored). No JavaScript beyond HTMX.
+- Minimal CSS (Pico.css, served from a WebJar, D-74). No JavaScript beyond HTMX.
 
 **Tests**
-- MockMvc + WireMock (stubs taken from the Phase 7 OpenAPI examples):
+- MockMvc + WireMock (hand-written stubs, checked against the Phase 7 OpenAPI snapshot, D-75):
   - Every page renders for each role.
   - Admin-only controls are absent for read-only users.
   - A forced password change redirects.
@@ -413,8 +413,8 @@ Each phase lists its **deliverables**, its **tests**, and a **gate**. Don't star
   - `backup`: `postgres:18` running `ops/backup.sh`. At 02:15 it runs `pg_dump --exclude-table-data=ledger_transaction --exclude-table-data=app_user` to `data/backups/kinder-ledger-YYYY-MM-DD.sql`. Users are exported separately **without password hashes** (`COPY (SELECT username, role, owner_id, enabled FROM app_user)`) to `…-users.csv` (D-58). Dumps older than 30 days are pruned.
 - API nightly job (02:30) commits `data/backups/` and pushes.
 - `DataRepo.push` uses JGit SSH, controlled by `DATA_REPO_REMOTE`. If that's empty, push is skipped with a single warning (D-41).
-- `.env.example` gains `TZ`, `JWT_SECRET`, `ADMIN_INITIAL_PASSWORD`, `DATA_REPO_REMOTE`, `DATA_REPO_SSH_KEY`, `LEDGER_CATCHUP_ON_START`.
-- `ops/restore.sh` restores the latest dump and users into a fresh volume. Every restored user has `password_hash = NULL` and `must_change_password = true`. ian's hash comes back from `ADMIN_INITIAL_PASSWORD` at the next API start (D-58).
+- `.env.example` gains `TZ`, `JWT_SECRET`, `ADMIN_INITIAL_PASSWORD`, `DATA_REPO_REMOTE`, `DATA_REPO_SSH_KEY`, `LEDGER_CATCHUP_ON_START`, and optionally `DATA_REPO_KNOWN_HOSTS`, `UI_PORT`, `API_PORT`, `DATA_DIR` (D-79, D-80).
+- `ops/restore.sh` restores the latest dump and users into a fresh, empty volume with the API stopped (D-77, D-78). Every restored user has `password_hash = NULL` and `must_change_password = true`. ian's hash comes back from `ADMIN_INITIAL_PASSWORD` at the next API start (D-58).
 
 **Tests:** `ops/smoke.sh` (bash + curl):
 1. `docker compose up -d --build` → all services healthy.
@@ -422,13 +422,13 @@ Each phase lists its **deliverables**, its **tests**, and a **gate**. Don't star
 3. Post a deposit → the CSV and the data-repo log show it.
 4. `docker compose restart api` → the deposit is still there (reloaded from the CSV).
 5. Run `backup.sh` once → a dump file exists.
-6. `docker compose down -v`, then `up`, then `ops/restore.sh` → users, overrides and the audit trail are back, and the ledger is intact from the CSV. The dump contains no password hashes (grep for `$2a$`/`$2b$` finds nothing). ian logs in with `ADMIN_INITIAL_PASSWORD`. connor can't log in until ian re-issues a temporary password; after that he can.
+6. `docker compose down -v`, then `up -d db`, then `ops/restore.sh`, then `up` (D-77) → users, overrides and the audit trail are back, and the ledger is intact from the CSV. The dump contains no password hashes (grep for `$2a$`/`$2b$` finds nothing). ian logs in with `ADMIN_INITIAL_PASSWORD`. connor can't log in until ian re-issues a temporary password; after that he can.
 7. From another LAN device, or `curl http://<mac>.local:8080/login` → 200; `:8081` and `:5434` are not reachable from the LAN.
 
 **Gate:** `ops/smoke.sh` exits 0.
 
 ### Phase 10 — End-to-end acceptance & go-live → tag `v1.0.0-M1`
-**Deliverables:** Playwright suite in `e2e/` against the compose stack, run with a fixed clock (`LEDGER_FIXED_CLOCK` profile, test only) and a disposable data repo.
+**Deliverables:** Playwright suite in `e2e/` against the compose stack, run with a fixed clock (`LEDGER_FIXED_CLOCK`, test only, moved with `PUT /api/v1/test/clock`, D-81) and a disposable data repo. `./gradlew :e2e:test` brings that stack up and down itself.
 
 **Acceptance scenarios (all must pass)**
 1. **ian:** log in → dashboard shows the 6 seed balances → filter the ledger to Kathleen Savings 2026 → open a row → its edit history.

@@ -1,0 +1,45 @@
+@import kinderledger.ui.api.AdminUser
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param users: List<AdminUser>
+@param form: FormState
+<section id="users">
+    @template.fragments.formOutcome(form = form)
+    <figure>
+    <table>
+        <thead><tr><th>User</th><th>Role</th><th>Child</th><th>Status</th><th>Temporary password</th><th></th></tr></thead>
+        <tbody>
+        @for(u in users)
+            <tr id="user-${u.username}">
+                <td>${u.username}</td>
+                <td>${u.role}</td>
+                <td>${u.owner}</td>
+                <td>
+                    @if(!u.enabled)disabled
+                    @elseif(!u.hasPassword)no password
+                    @elseif(u.mustChangePassword)must change password
+                    @else active
+                    @endif
+                </td>
+                <td>
+                    <form method="post" action="/admin/users/${u.username}/password" hx-post="/admin/users/${u.username}/password" hx-target="#users" hx-swap="outerHTML">
+                        @template.fragments.csrf(ctx = ctx)
+                        <input type="text" name="temporaryPassword" minlength="8" maxlength="72" autocomplete="off" aria-label="Temporary password for ${u.username}" required>
+                        <button type="submit">Set</button>
+                    </form>
+                </td>
+                <td>
+                    @if(u.role != "ADMIN")
+                        <form method="post" action="/admin/users/${u.username}/enabled" hx-post="/admin/users/${u.username}/enabled" hx-target="#users" hx-swap="outerHTML">
+                            @template.fragments.csrf(ctx = ctx)
+                            <input type="hidden" name="enabled" value="${(!u.enabled).toString()}">
+                            <button type="submit" class="secondary">${if (u.enabled) "Disable" else "Enable"}</button>
+                        </form>
+                    @endif
+                </td>
+            </tr>
+        @endfor
+        </tbody>
+    </table>
+    </figure>
+</section>

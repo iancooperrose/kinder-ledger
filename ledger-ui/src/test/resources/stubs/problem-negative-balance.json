@@ -1,0 +1,14 @@
+{
+  "type": "urn:kinder-ledger:negative-balance",
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "this change leaves a balance below $0; send acknowledgeNegativeBalance=true to post it anyway",
+  "warnings": [
+    {
+      "id": "019a2b3c-0000-7000-8000-000000000010",
+      "owner": "connor-bouchard",
+      "date": "2026-10-28",
+      "balance": "-5.54"
+    }
+  ]
+}

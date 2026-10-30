@@ -1,0 +1,25 @@
+{
+  "today": "2026-11-02",
+  "dryRun": true,
+  "count": 6,
+  "rows": [
+    {
+      "date": "2026-11-01",
+      "owner": "connor-bouchard",
+      "type": "spending",
+      "amount": "15.00",
+      "description": "Allowance"
+    }
+  ],
+  "interest": [
+    {
+      "date": "2026-10-25",
+      "owner": "connor-bouchard",
+      "balance": "7007.64",
+      "rate": "0.0050",
+      "amount": "35.04",
+      "description": "Interest (0.5%)"
+    }
+  ],
+  "interestWarnings": []
+}

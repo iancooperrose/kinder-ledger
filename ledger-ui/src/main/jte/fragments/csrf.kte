@@ -1,0 +1,3 @@
+@import kinderledger.ui.web.PageContext
+@param ctx: PageContext
+<input type="hidden" name="${ctx.csrfParameter}" value="${ctx.csrfToken}">

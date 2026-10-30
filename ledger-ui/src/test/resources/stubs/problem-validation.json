@@ -1,0 +1,6 @@
+{
+  "type": "urn:kinder-ledger:validation",
+  "title": "Bad Request",
+  "status": 400,
+  "detail": "date can't be in the future"
+}

@@ -1,0 +1,58 @@
+@import kinderledger.ui.web.PageContext
+@param ctx: PageContext
+@param title: String
+@param content: gg.jte.Content
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${title} · Kinder Ledger</title>
+    <link rel="stylesheet" href="/webjars/picocss__pico/2.1.1/css/pico.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+    <%-- Swap 422 form answers (errors, the negative-balance confirm panel) and error pages; see PageAdvice. --%>
+    <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[2345]..","swap":true}]}'>
+    <script src="/webjars/htmx.org/2.0.11/dist/htmx.min.js" defer></script>
+</head>
+<body>
+<header class="container">
+    <nav>
+        <ul><li><a href="/" class="brand"><strong>Kinder Ledger</strong></a></li></ul>
+        @if(ctx.signedIn)
+            <ul>
+                <li><a href="/" aria-current="${if (ctx.active("/")) "page" else null}">Dashboard</a></li>
+                <li><a href="/ledger" aria-current="${if (ctx.active("/ledger")) "page" else null}">Ledger</a></li>
+                <li><a href="/withholding" aria-current="${if (ctx.active("/withholding")) "page" else null}">Withholding</a></li>
+                @if(ctx.isAdmin)
+                    <li><a href="/transactions/new" aria-current="${if (ctx.active("/transactions/new")) "page" else null}">New entry</a></li>
+                    <li>
+                        <details class="dropdown">
+                            <summary>Admin</summary>
+                            <ul dir="rtl">
+                                <li><a href="/admin/adjust">Audit</a></li>
+                                <li><a href="/admin/interest">Interest</a></li>
+                                <li><a href="/admin/settings">Settings</a></li>
+                                <li><a href="/admin/users">Users</a></li>
+                                <li><a href="/admin/status">Status</a></li>
+                                <li><a href="/export">Export</a></li>
+                            </ul>
+                        </details>
+                    </li>
+                @endif
+                <li><a href="/password" aria-current="${if (ctx.active("/password")) "page" else null}">${ctx.user!!.username}</a></li>
+                <li>
+                    <form method="post" action="/logout" class="inline">
+                        @template.fragments.csrf(ctx = ctx)
+                        <button type="submit" class="secondary outline">Sign out</button>
+                    </form>
+                </li>
+            </ul>
+        @endif
+    </nav>
+</header>
+<main class="container">
+    <div id="flash"></div>
+    ${content}
+</main>
+</body>
+</html>

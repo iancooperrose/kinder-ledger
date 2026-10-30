@@ -1,0 +1,18 @@
+@import kinderledger.ui.api.Child
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param children: List<Child>
+@param form: FormState
+<section id="interest-form">
+    @template.fragments.formOutcome(form = form)
+    <form method="post" action="/admin/interest" hx-post="/admin/interest" hx-target="#interest-form" hx-swap="outerHTML">
+        @template.fragments.csrf(ctx = ctx)
+        <div class="grid">
+            <label>Child @template.fragments.childOptions(children = children, form = form)</label>
+            <label>Month <input type="month" name="month" value="${form["month"]}" placeholder="2026-10" required></label>
+        </div>
+        <label><input type="checkbox" name="replace" value="true" checked="${form.selected("replace", "true")}">
+            Replace the month's interest (voids the existing row)</label>
+        <button type="submit">Post interest</button>
+    </form>
+</section>

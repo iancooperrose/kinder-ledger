@@ -1,0 +1,10 @@
+@import kinderledger.ui.api.Child
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param children: List<Child>
+@param form: FormState
+@template.layout(ctx = ctx, title = "Audit", content = @`
+    <h1>Audit</h1>
+    <p>Enter the balance you've checked. The difference from the ledger posts as <em>Audit (reconciliation)</em>.</p>
+    @template.fragments.adjustForm(ctx = ctx, children = children, form = form)
+`)

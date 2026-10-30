@@ -1,0 +1,9 @@
+@import kinderledger.ui.api.InterestSettings
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param settings: InterestSettings
+@param form: FormState
+@template.layout(ctx = ctx, title = "Settings", content = @`
+    <h1>Interest settings</h1>
+    @template.fragments.settingsForm(ctx = ctx, settings = settings, form = form)
+`)

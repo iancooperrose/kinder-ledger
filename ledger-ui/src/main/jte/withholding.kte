@@ -1,0 +1,10 @@
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param children: List<WithholdingChild>
+@template.layout(ctx = ctx, title = "Withholding", content = @`
+    <h1>Withholding</h1>
+    <p>Allowance can be withheld (half or none) from age 13. Past 8 and next 8 Sundays.</p>
+    @for(c in children)
+        @template.fragments.withholdingChild(ctx = ctx, child = c)
+    @endfor
+`)

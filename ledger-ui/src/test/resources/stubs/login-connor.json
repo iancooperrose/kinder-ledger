@@ -1,0 +1,11 @@
+{
+  "token": "token-connor",
+  "expiresAt": "2026-10-28T20:00:00Z",
+  "user": {
+    "username": "connor",
+    "role": "READ_OWN",
+    "owner": "connor-bouchard",
+    "ownerName": "Connor Bouchard",
+    "mustChangePassword": false
+  }
+}

@@ -1,0 +1,69 @@
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param detail: TransactionDetail
+@param form: FormState
+!{val t = detail.txn}
+!{val base = "/transactions/" + t.id.toString()}
+<section id="txn-panel">
+    <h1>${t.description} @if(t.isVoid)<span class="badge void">void</span>@endif</h1>
+    <table>
+        <tbody>
+        <tr><th scope="row">Date</th><td>${Fmt.date(t.date)}</td></tr>
+        <tr><th scope="row">Child</th><td>${t.ownerName}</td></tr>
+        <tr><th scope="row">Account</th><td>${Fmt.type(t.type)}</td></tr>
+        <tr><th scope="row">Kind</th><td>${Fmt.kind(t.kind)}</td></tr>
+        <tr><th scope="row">Amount</th><td class="num">${Fmt.money(t.amount)}</td></tr>
+        <tr><th scope="row">Balance after</th><td class="num ${if (t.isNegative && !t.isVoid) "negative" else ""}">${Fmt.money(t.balance)}</td></tr>
+        @if(t.rate != null)
+            <tr><th scope="row">Monthly rate</th><td class="num">${Fmt.percent(t.rate)}</td></tr>
+        @endif
+        <tr><th scope="row">Status</th><td>${t.status}</td></tr>
+        </tbody>
+    </table>
+
+    @template.fragments.formOutcome(form = form)
+    @if(form.confirm != null)
+        @template.fragments.confirmNegative(ctx = ctx, action = if (form.values.containsKey("void")) "$base/void" else "$base/edit", target = "#txn-panel", form = form)
+    @elseif(ctx.isAdmin && !t.isVoid)
+        <details id="edit">
+            <summary>Edit</summary>
+            <form method="post" action="${base}/edit" hx-post="${base}/edit" hx-target="#txn-panel" hx-swap="outerHTML">
+                @template.fragments.csrf(ctx = ctx)
+                <div class="grid">
+                    <label>Date <input type="date" name="date" value="${form.values["date"] ?: t.date.toString()}" required></label>
+                    <label>Amount <input name="amount" inputmode="decimal" value="${form.values["amount"] ?: t.amount}" required>
+                        <small>Signed, as stored: withdrawals are negative.</small></label>
+                </div>
+                <label>Description <input name="description" value="${form.values["description"] ?: t.description}" maxlength="200" required></label>
+                <button type="submit">Save</button>
+            </form>
+        </details>
+        <form method="post" action="${base}/void" hx-post="${base}/void" hx-target="#txn-panel" hx-swap="outerHTML"
+              hx-confirm="Void this row? It can't be undone.">
+            @template.fragments.csrf(ctx = ctx)
+            <button type="submit" class="secondary">Void</button>
+        </form>
+    @endif
+
+    <h2>Edit history</h2>
+    <table>
+        <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Change</th><th>Commit</th></tr></thead>
+        <tbody>
+        @for(e in detail.history)
+            <tr>
+                <td>${e.at.toLocalDateTime().toString().replace('T', ' ').take(16)}</td>
+                <td>${e.username}</td>
+                <td>${e.action}</td>
+                <td>
+                    @for(c in e.changes)
+                        <div>${c.first}: ${c.second ?: "–"} → ${c.third ?: "–"}</div>
+                    @endfor
+                </td>
+                <td><code>${e.dataCommit?.take(8)}</code></td>
+            </tr>
+        @else
+            <tr><td colspan="5">Imported from the spreadsheet; no edits since.</td></tr>
+        @endfor
+        </tbody>
+    </table>
+</section>

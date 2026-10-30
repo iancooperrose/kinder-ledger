@@ -1,0 +1,11 @@
+@import kinderledger.ui.api.Child
+@import kinderledger.ui.web.*
+@param children: List<Child>
+@param form: FormState
+@param name: String = "owner"
+<select name="${name}" required>
+    <option value="">Choose…</option>
+    @for(c in children)
+        <option value="${c.id}" selected="${form.selected(name, c.id)}">${c.nickname} (${c.ownerName})</option>
+    @endfor
+</select>

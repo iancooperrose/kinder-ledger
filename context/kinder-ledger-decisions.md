@@ -124,3 +124,26 @@ The plan is in `kinder-ledger-plan.md`.
 | D-72 | **Export** includes void rows by default, so an unfiltered export is byte-identical to `kinder-ledger.csv`. Files are named `kinder-ledger[-owner][-type][-from][-to].csv`. | Analyst (confirmed by owner 2026-10-04) |
 | D-73 | The **admin account can't be disabled** (422 `cannot-disable-admin`). `/v3/api-docs` is public, because the API is bound to localhost (D-54); its committed snapshot (`ledger-api/src/test/resources/openapi-snapshot.json`) makes contract changes deliberate. | Analyst (confirmed by owner 2026-10-04) |
 
+## Phase 8 (2026-10-28)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-74 | **HTMX and Pico.css are served from WebJars** inside the UI jar (versions pinned in `libs.versions.toml`), which is how the UI "vendors" them: no CDN, nothing fetched at runtime. The only JavaScript is HTMX. Form problems (validation, the `negative-balance` confirm panel) come back as **422 with the form fragment**; other errors on HTMX requests are retargeted to the page's message area. An API 401 signs the user out and sends them to `/login?expired` (`HX-Redirect` for HTMX). | Analyst (to confirm with owner) |
+| D-75 | The OpenAPI snapshot has no examples, so the UI's **WireMock stubs are hand-written JSON fixtures** (`ledger-ui/src/test/resources/stubs`). `StubContractTest` checks each one, field by field, against the snapshot's schemas, so an API contract change fails the UI build until the stubs (and the UI) follow it. | Analyst (to confirm with owner) |
+| D-76 | **UI form defaults use the API's today** (`GET /balances` `asOf`), not the UI's clock, so fixed-clock E2E runs work (D-67). The ledger page shows void rows by default, struck through. After a successful deposit or withdrawal the description and amount are cleared, so pressing Post again doesn't post it twice. | Analyst (to confirm with owner) |
+
+## Phase 9 (2026-10-28)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-77 | **Restore only into an empty database, with the API stopped:** `down -v` → `up -d --wait db` → `ops/restore.sh` → `up -d`. `restore.sh` refuses otherwise. An API started on an empty database would run catch-up before the withholding overrides are back, and post full allowances for withheld weeks. (Smoke step 6 follows this order.) | Analyst (to confirm with owner) |
+| D-78 | **Backup file layout:** one plain `kinder-ledger-YYYY-MM-DD.sql` per day holding pre-data + data, a `-- kinder-ledger: post-data` marker line, then post-data. That lets `restore.sh` load the users CSV before the foreign keys that reference `app_user` (e.g. `allowance_override.created_by`). `backup.sh` refuses to keep a dump that contains a bcrypt hash, and records each outcome in `system_event` for the status page. Pruning goes by the date in the file name, since git checkouts reset file times. | Analyst (to confirm with owner) |
+| D-79 | **Data-repo push:** in the background after every commit (ledger writes, the v2 migration, the 02:30 backups commit). A failure is recorded and retried hourly. A rejected (diverged) push counts as a failure. For SSH, a `DATA_REPO_KNOWN_HOSTS` file makes host-key checking strict; without one the key is trusted on first use for the life of the API process. | Analyst (to confirm with owner) |
+| D-80 | **Compose is parameterised** (`UI_PORT`, `API_PORT`, `POSTGRES_PORT`, `DATA_DIR`), and the db container name follows the project name (still `kinder-ledger-db` by default). That way `ops/smoke.sh` runs a throwaway `kinder-ledger-smoke` project beside the live stack, with its own env file and data repo. Images are `eclipse-temurin:25-jre` with `curl` added for the health check. | Analyst (to confirm with owner) |
+
+## Phase 10 (2026-10-29)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-81 | **E2E clock:** `LEDGER_FIXED_CLOCK` (a local date-time) fixes the ledger clock, and only then does the API expose `PUT /api/v1/test/clock` (admin only, left out of the OpenAPI contract) to move it. A fixed clock also records a `clock` warning on the status page, so it can't go unnoticed in a real deployment. The E2E suite (`./gradlew :e2e:test`) brings up its own `kinder-ledger-e2e` stack from the frozen seed at 2026-10-03 12:00, like `ops/smoke.sh`. | Analyst (to confirm with owner) |
+| D-82 | **This round is the basics:** M1 delivers v1.0.0 of `kinder-ledger-version-notes.md` (HTMX web UI, data model, core functions, tests, API). The v1.1.0+ items (CLI, weekly spending report by email/Slack, TUI, expense entry by other users) are later releases and aren't in M1. Expense entry by READ_ALL users (v1.2.0) will need an access-rule change (D-30), and two of the users it lists, micah and nora, don't exist yet. | Owner (2026-10-29), recorded by analyst |

@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "019a2b3c-0000-7000-8000-000000000001",
+      "date": "2026-10-25",
+      "description": "Allowance",
+      "amount": "15.00",
+      "balance": "194.46",
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "spending",
+      "kind": "allowance",
+      "rate": null,
+      "status": "posted"
+    },
+    {
+      "id": "019a2b3c-0000-7000-8000-000000000002",
+      "date": "2026-10-20",
+      "description": "Video game",
+      "amount": "-60.00",
+      "balance": "179.46",
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "spending",
+      "kind": "withdrawal",
+      "rate": null,
+      "status": "void"
+    },
+    {
+      "id": "019a2b3c-0000-7000-8000-000000000003",
+      "date": "2026-10-19",
+      "description": "Pizza night",
+      "amount": "-200.00",
+      "balance": "-20.54",
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "spending",
+      "kind": "withdrawal",
+      "rate": null,
+      "status": "posted"
+    }
+  ],
+  "page": 0,
+  "size": 50,
+  "total": 120
+}

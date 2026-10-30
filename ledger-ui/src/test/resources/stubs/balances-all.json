@@ -1,0 +1,47 @@
+{
+  "asOf": "2026-10-28",
+  "accounts": [
+    {
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "spending",
+      "balance": "194.46",
+      "negative": false
+    },
+    {
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "savings",
+      "balance": "6992.64",
+      "negative": false
+    },
+    {
+      "owner": "kathleen-bouchard",
+      "ownerName": "Kathleen Bouchard",
+      "type": "spending",
+      "balance": "-3.58",
+      "negative": true
+    },
+    {
+      "owner": "kathleen-bouchard",
+      "ownerName": "Kathleen Bouchard",
+      "type": "savings",
+      "balance": "4782.36",
+      "negative": false
+    },
+    {
+      "owner": "elizabeth-rose",
+      "ownerName": "Elizabeth Rose",
+      "type": "spending",
+      "balance": "116.01",
+      "negative": false
+    },
+    {
+      "owner": "elizabeth-rose",
+      "ownerName": "Elizabeth Rose",
+      "type": "savings",
+      "balance": "3669.07",
+      "negative": false
+    }
+  ]
+}

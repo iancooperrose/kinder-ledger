@@ -1,0 +1,21 @@
+{
+  "computedBalance": "194.46",
+  "verifiedBalance": "190.00",
+  "difference": "-4.46",
+  "transactions": [
+    {
+      "id": "019a2b3c-0000-7000-8000-000000000011",
+      "date": "2026-10-28",
+      "description": "Audit (reconciliation)",
+      "amount": "-4.46",
+      "balance": "190.00",
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "spending",
+      "kind": "adjustment",
+      "rate": null,
+      "status": "posted"
+    }
+  ],
+  "warnings": []
+}

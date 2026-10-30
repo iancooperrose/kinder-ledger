@@ -1,0 +1,6 @@
+{
+  "type": "urn:kinder-ledger:not-found",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "transaction not found"
+}

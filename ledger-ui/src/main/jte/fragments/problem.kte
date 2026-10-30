@@ -1,0 +1,6 @@
+@param title: String
+@param message: String
+<article class="problem" role="alert">
+    <strong>${title}</strong>
+    <p>${message}</p>
+</article>

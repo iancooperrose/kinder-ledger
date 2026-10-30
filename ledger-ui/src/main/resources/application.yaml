@@ -4,6 +4,19 @@ spring:
 
 server:
   port: 8080
+  servlet:
+    session:
+      # The session holds the API token (plan §6). Plain HTTP on the LAN, so not Secure (R-26).
+      cookie:
+        http-only: true
+        same-site: lax
+      timeout: 8h
+
+gg:
+  jte:
+    # Templates are compiled at build time (Phase 8).
+    use-precompiled-templates: true
+    template-suffix: .kte
 
 ledger:
   api-base-url: ${LEDGER_API_BASE_URL:http://localhost:8081}

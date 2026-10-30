@@ -1,0 +1,34 @@
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param dashboard: Dashboard
+@template.layout(ctx = ctx, title = "Dashboard", content = @`
+    <h1>Balances <small>as of ${Fmt.date(dashboard.asOf)}</small></h1>
+    <div class="grid">
+        @for(card in dashboard.cards)
+            <article class="child-card" id="card-${card.child.id}">
+                <header><strong>${card.child.nickname}</strong> <small>${card.child.ownerName}</small></header>
+                <table>
+                    <tbody>
+                    @for(b in listOfNotNull(card.spending, card.savings))
+                        <tr>
+                            <th scope="row"><a href="/ledger?owner=${b.owner}&type=${b.type}">${Fmt.type(b.type)}</a></th>
+                            <td class="num ${if (b.negative) "negative" else ""}">${Fmt.money(b.balance)}</td>
+                        </tr>
+                    @endfor
+                    </tbody>
+                </table>
+                <footer>
+                    @if(card.next != null)
+                        Next allowance ${Fmt.date(card.next.sunday)}:
+                        ${Fmt.money(card.next.spending ?: "0.00")} + ${Fmt.money(card.next.savings ?: "0.00")}
+                        @if(card.withheld)
+                            <span class="badge withheld" title="${card.next.reason}">${card.next.mode} – withheld</span>
+                        @endif
+                    @else
+                        No more allowance.
+                    @endif
+                </footer>
+            </article>
+        @endfor
+    </div>
+`)

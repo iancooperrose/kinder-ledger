@@ -1,0 +1,35 @@
+@import kinderledger.ui.api.Child
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param children: List<Child>
+@template.layout(ctx = ctx, title = "Export", content = @`
+    <h1>Export CSV</h1>
+    <p>Leave everything blank, with void rows included, for a copy of the source of truth.</p>
+    <form method="get" action="/export.csv">
+        <div class="grid">
+            <label>Child
+                <select name="owner"><option value="">All</option>
+                    @for(c in children)<option value="${c.id}">${c.nickname}</option>@endfor
+                </select>
+            </label>
+            <label>Account
+                <select name="type"><option value="">Both</option>
+                    @for(t in TYPES)<option value="${t}">${Fmt.type(t)}</option>@endfor
+                </select>
+            </label>
+            <label>Kind
+                <select name="kind"><option value="">Any</option>
+                    @for(k in KINDS)<option value="${k}">${Fmt.kind(k)}</option>@endfor
+                </select>
+            </label>
+        </div>
+        <div class="grid">
+            <label>From <input type="date" name="from"></label>
+            <label>To <input type="date" name="to"></label>
+            <label>Void rows
+                <select name="includeVoid"><option value="true">Include</option><option value="false">Leave out</option></select>
+            </label>
+        </div>
+        <button type="submit">Download</button>
+    </form>
+`)

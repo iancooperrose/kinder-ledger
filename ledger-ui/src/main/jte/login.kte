@@ -1,0 +1,17 @@
+@import kinderledger.ui.web.PageContext
+@param ctx: PageContext
+@param message: String?
+@template.layout(ctx = ctx, title = "Sign in", content = @`
+    <article class="narrow">
+        <h1>Sign in</h1>
+        @if(message != null)
+            <p role="alert">${message}</p>
+        @endif
+        <form method="post" action="/login">
+            @template.fragments.csrf(ctx = ctx)
+            <label>Username <input name="username" autocomplete="username" required autofocus></label>
+            <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+            <button type="submit">Sign in</button>
+        </form>
+    </article>
+`)

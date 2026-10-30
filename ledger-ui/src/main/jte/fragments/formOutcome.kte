@@ -1,0 +1,34 @@
+@import kinderledger.ui.web.*
+@param form: FormState
+@if(form.error != null)
+    <p class="error" role="alert">${form.error}</p>
+@endif
+@if(form.done != null)
+    <p class="done" role="status">${form.done}</p>
+@endif
+@if(form.transactions.isNotEmpty())
+    <table>
+        <tbody>
+        @for(t in form.transactions)
+            <tr class="${if (t.isVoid) "void" else null}">
+                <td><a href="/transactions/${t.id.toString()}">${t.date.toString()}</a></td>
+                <td>${t.ownerName} ${Fmt.type(t.type)}</td>
+                <td>${t.description}</td>
+                <td class="num">${Fmt.money(t.amount)}</td>
+                <td class="num ${if (t.isNegative && !t.isVoid) "negative" else ""}">${Fmt.money(t.balance)}</td>
+            </tr>
+        @endfor
+        </tbody>
+    </table>
+@endif
+@if(form.warnings.isNotEmpty())
+    <ul class="warnings" role="status">
+        @for(w in form.warnings)
+            @if(w.kind == "negative-balance")
+                <li class="negative">Balance below $0: ${w.owner} ${w.type} on ${w.date.toString()} is ${Fmt.money(w.amount)}.</li>
+            @else
+                <li>The interest on ${w.date.toString()} (${Fmt.money(w.amount)}) wasn't recomputed. Replace it from Admin › Interest if needed.</li>
+            @endif
+        @endfor
+    </ul>
+@endif

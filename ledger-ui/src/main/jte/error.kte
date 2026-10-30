@@ -1,0 +1,10 @@
+@import kinderledger.ui.web.PageContext
+@param ctx: PageContext
+@param status: Int
+@param title: String
+@param message: String
+@template.layout(ctx = ctx, title = title, content = @`
+    <h1>${title}</h1>
+    <p>${message}</p>
+    <p><a href="/">Back to the dashboard</a></p>
+`)

@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-10-28",
+  "accounts": [
+    {
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "spending",
+      "balance": "194.46",
+      "negative": false
+    },
+    {
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "savings",
+      "balance": "6992.64",
+      "negative": false
+    }
+  ]
+}

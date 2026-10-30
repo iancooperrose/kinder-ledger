@@ -2,6 +2,7 @@ package kinderledger.api.web
 
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldStartWith
@@ -214,7 +215,10 @@ class AdminApiTest {
         ctx.getBean(AdjustableClock::class.java).set(LocalDateTime.parse("2026-10-26T12:00"))
         ctx.getBean(AllowanceService::class.java).catchUp()
         val after = api.body(api.get("/api/v1/system/status", ian))
-        after["problems"].values().single()["message"].asString() shouldContain "no market rate is set"
+        val problems = after["problems"].values().map { it["message"].asString() }
+        problems.filter { "no market rate is set" in it } shouldHaveSize 1
+        // No DATA_REPO_REMOTE in tests: push is skipped with a single warning (D-41).
+        problems.filter { "DATA_REPO_REMOTE is not set" in it } shouldHaveSize 1
         after["dataRepo"]["author"].asString() shouldBe "system"
     }
 }

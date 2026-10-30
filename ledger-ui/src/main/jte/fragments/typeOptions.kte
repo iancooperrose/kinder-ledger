@@ -1,0 +1,7 @@
+@import kinderledger.ui.web.*
+@param form: FormState
+<select name="type" required>
+    @for(t in TYPES)
+        <option value="${t}" selected="${form.selected("type", t)}">${Fmt.type(t)}</option>
+    @endfor
+</select>

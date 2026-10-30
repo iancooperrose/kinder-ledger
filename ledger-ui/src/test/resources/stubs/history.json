@@ -1,0 +1,57 @@
+[
+  {
+    "id": 41,
+    "at": "2026-10-25T00:05:03-04:00",
+    "username": "system",
+    "action": "job_post",
+    "txnId": "019a2b3c-0000-7000-8000-000000000001",
+    "owner": "CONNOR",
+    "before": null,
+    "after": {
+      "id": "019a2b3c-0000-7000-8000-000000000001",
+      "date": "2026-10-25",
+      "description": "Allowance",
+      "amount": "15.00",
+      "balance": "194.46",
+      "owner": "Connor Bouchard",
+      "type": "Spending",
+      "kind": "allowance",
+      "rate": "",
+      "status": "posted"
+    },
+    "dataCommit": "3f2a9c1d0e4b5a6978"
+  },
+  {
+    "id": 42,
+    "at": "2026-10-26T09:12:44-04:00",
+    "username": "ian",
+    "action": "edit",
+    "txnId": "019a2b3c-0000-7000-8000-000000000001",
+    "owner": "CONNOR",
+    "before": {
+      "id": "019a2b3c-0000-7000-8000-000000000001",
+      "date": "2026-10-25",
+      "description": "Allowance",
+      "amount": "15.00",
+      "balance": "194.46",
+      "owner": "Connor Bouchard",
+      "type": "Spending",
+      "kind": "allowance",
+      "rate": "",
+      "status": "posted"
+    },
+    "after": {
+      "id": "019a2b3c-0000-7000-8000-000000000001",
+      "date": "2026-10-25",
+      "description": "Allowance (corrected)",
+      "amount": "15.00",
+      "balance": "194.46",
+      "owner": "Connor Bouchard",
+      "type": "Spending",
+      "kind": "allowance",
+      "rate": "",
+      "status": "posted"
+    },
+    "dataCommit": "8b7c6d5e4f3a2b1c0d"
+  }
+]

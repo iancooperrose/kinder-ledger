@@ -1,0 +1,51 @@
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param ledger: LedgerPage
+!{val f = ledger.filter}
+@template.layout(ctx = ctx, title = "Ledger", content = @`
+    <h1>Ledger</h1>
+    <form method="get" action="/ledger" class="filters"
+          hx-get="/ledger" hx-target="#ledger-table" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change, submit">
+        <div class="grid">
+            @if(ledger.children.size > 1)
+                <label>Child
+                    <select name="owner">
+                        <option value="">All</option>
+                        @for(c in ledger.children)
+                            <option value="${c.id}" selected="${f.owner == c.id}">${c.nickname}</option>
+                        @endfor
+                    </select>
+                </label>
+            @endif
+            <label>Account
+                <select name="type">
+                    <option value="">Both</option>
+                    @for(t in TYPES)
+                        <option value="${t}" selected="${f.type == t}">${Fmt.type(t)}</option>
+                    @endfor
+                </select>
+            </label>
+            <label>Kind
+                <select name="kind">
+                    <option value="">Any</option>
+                    @for(k in KINDS)
+                        <option value="${k}" selected="${f.kind == k}">${Fmt.kind(k)}</option>
+                    @endfor
+                </select>
+            </label>
+            <label>From <input type="date" name="from" value="${f.from?.toString()}"></label>
+            <label>To <input type="date" name="to" value="${f.to?.toString()}"></label>
+        </div>
+        <div class="grid">
+            <label>Description <input type="search" name="q" value="${f.q}" placeholder="Contains…"></label>
+            <label>Void rows
+                <select name="includeVoid">
+                    <option value="true" selected="${f.includeVoid}">Show</option>
+                    <option value="false" selected="${!f.includeVoid}">Hide</option>
+                </select>
+            </label>
+        </div>
+        <button type="submit">Filter</button>
+    </form>
+    @template.fragments.ledgerTable(ledger = ledger)
+`)

@@ -1,0 +1,27 @@
+{
+  "transactions": [
+    {
+      "id": "019a2b3c-0000-7000-8000-000000000010",
+      "date": "2026-10-28",
+      "description": "Bike",
+      "amount": "-200.00",
+      "balance": "-5.54",
+      "owner": "connor-bouchard",
+      "ownerName": "Connor Bouchard",
+      "type": "spending",
+      "kind": "withdrawal",
+      "rate": null,
+      "status": "posted"
+    }
+  ],
+  "warnings": [
+    {
+      "kind": "negative-balance",
+      "id": "019a2b3c-0000-7000-8000-000000000010",
+      "owner": "connor-bouchard",
+      "type": "spending",
+      "date": "2026-10-28",
+      "amount": "-5.54"
+    }
+  ]
+}

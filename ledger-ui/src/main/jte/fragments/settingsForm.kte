@@ -1,0 +1,30 @@
+@import kinderledger.ui.api.InterestSettings
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param settings: InterestSettings
+@param form: FormState
+<section id="settings-form">
+    <table>
+        <thead><tr><th class="num">From</th><th class="num">To</th><th class="num">Monthly rate</th><th>Label</th></tr></thead>
+        <tbody>
+        @for(t in settings.tiers)
+            <tr>
+                <td class="num">${Fmt.money(t.minBalance)}</td>
+                <td class="num">${t.maxBalance?.let { Fmt.money(it) } ?: "and up"}</td>
+                <td class="num">${t.monthlyRate?.let { Fmt.percent(it) } ?: "market: " + (settings.marketMonthlyRate?.let { Fmt.percent(it) } ?: "not set")}</td>
+                <td>${t.label}</td>
+            </tr>
+        @endfor
+        </tbody>
+    </table>
+    <p><small>Tiers are fixed in this version.</small></p>
+    @template.fragments.formOutcome(form = form)
+    <form method="post" action="/admin/settings" hx-post="/admin/settings" hx-target="#settings-form" hx-swap="outerHTML">
+        @template.fragments.csrf(ctx = ctx)
+        <label>Market monthly rate
+            <input name="marketMonthlyRate" inputmode="decimal" value="${form.values["marketMonthlyRate"] ?: settings.marketMonthlyRate}" placeholder="0.0030">
+            <small>A decimal from 0.0000 to 0.1000 (0.0030 = 0.30% a month). Blank = not set.</small>
+        </label>
+        <button type="submit">Save</button>
+    </form>
+</section>

@@ -1,0 +1,24 @@
+[
+  {
+    "sunday": "2026-10-25",
+    "age": 11,
+    "payable": true,
+    "mode": "full",
+    "reason": null,
+    "canWithhold": false,
+    "posted": true,
+    "spending": "5.50",
+    "savings": "5.50"
+  },
+  {
+    "sunday": "2026-11-01",
+    "age": 11,
+    "payable": true,
+    "mode": "full",
+    "reason": null,
+    "canWithhold": false,
+    "posted": false,
+    "spending": "5.50",
+    "savings": "5.50"
+  }
+]
