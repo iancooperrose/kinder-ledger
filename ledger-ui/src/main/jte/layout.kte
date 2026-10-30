@@ -7,6 +7,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#047857">
     <title>${title} · Kinder Ledger</title>
     <link rel="stylesheet" href="/webjars/picocss__pico/2.1.1/css/pico.min.css">
     <link rel="stylesheet" href="/css/app.css">

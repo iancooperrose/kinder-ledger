@@ -1,4 +1,58 @@
 /* Kinder Ledger: a few additions to Pico (plan Phase 8). */
+
+/*
+ * Emerald theme: Pico's primary colour, overridden with the same selectors Pico uses (this file
+ * loads after it). Emerald-700 (#047857) is the primary: 5.5:1 on white, so text and white-on-button
+ * pass WCAG AA; emerald-600 would not (3.8:1). Dark mode keeps the buttons and lightens links.
+ */
+:root:not([data-theme=dark]),
+[data-theme=light] {
+    --pico-primary: #047857;
+    --pico-primary-background: #047857;
+    --pico-primary-border: var(--pico-primary-background);
+    --pico-primary-underline: rgba(4, 120, 87, 0.5);
+    --pico-primary-hover: #065f46;
+    --pico-primary-hover-background: #065f46;
+    --pico-primary-hover-border: var(--pico-primary-hover-background);
+    --pico-primary-hover-underline: var(--pico-primary-hover);
+    --pico-primary-focus: rgba(16, 185, 129, 0.375);
+    --pico-primary-inverse: #fff;
+    --pico-text-selection-color: rgba(16, 185, 129, 0.25);
+}
+
+@media only screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --pico-primary: #34d399;
+        --pico-primary-background: #047857;
+        --pico-primary-border: var(--pico-primary-background);
+        --pico-primary-underline: rgba(52, 211, 153, 0.5);
+        --pico-primary-hover: #6ee7b7;
+        --pico-primary-hover-background: #065f46;
+        --pico-primary-hover-border: var(--pico-primary-hover-background);
+        --pico-primary-hover-underline: var(--pico-primary-hover);
+        --pico-primary-focus: rgba(52, 211, 153, 0.5);
+        --pico-primary-inverse: #fff;
+        --pico-text-selection-color: rgba(52, 211, 153, 0.3);
+    }
+}
+
+[data-theme=dark] {
+    --pico-primary: #34d399;
+    --pico-primary-background: #047857;
+    --pico-primary-border: var(--pico-primary-background);
+    --pico-primary-underline: rgba(52, 211, 153, 0.5);
+    --pico-primary-hover: #6ee7b7;
+    --pico-primary-hover-background: #065f46;
+    --pico-primary-hover-border: var(--pico-primary-hover-background);
+    --pico-primary-hover-underline: var(--pico-primary-hover);
+    --pico-primary-focus: rgba(52, 211, 153, 0.5);
+    --pico-primary-inverse: #fff;
+    --pico-text-selection-color: rgba(52, 211, 153, 0.3);
+}
+
+/* The brand in the nav bar, in the theme colour. */
+nav a.brand { color: var(--pico-primary); }
+
 .negative { color: var(--pico-del-color, #c62828); font-weight: 600; }
 tr.void td { text-decoration: line-through; color: var(--pico-muted-color); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
