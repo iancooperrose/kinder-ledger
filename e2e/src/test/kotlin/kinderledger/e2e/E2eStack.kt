@@ -13,6 +13,9 @@ import java.util.Base64
  * A throwaway compose stack for the acceptance run (plan Phase 10): project `kinder-ledger-e2e`, its own
  * ports and env file, a data repo made from the frozen seed, and the ledger clock fixed at the seed
  * cutoff (D-81). Like `ops/smoke.sh`, it never reads `.env` or touches `./data` or the real database.
+ *
+ * It runs the four images: E2E_IMAGES=<tag> uses existing ghcr.io/$GHCR_OWNER/kinder-ledger-*:<tag>
+ * (GHCR_OWNER defaults to `local`); without it, `ops/build-images.sh e2e` builds them first.
  */
 object E2eStack {
     val root: Path = Path.of(System.getProperty("kinderledger.root") ?: error("kinderledger.root not set"))
@@ -33,8 +36,13 @@ object E2eStack {
     private val envFile: Path = tmp.resolve("env")
     private val http = HttpClient.newHttpClient()
 
+    private val owner: String = System.getenv("GHCR_OWNER")?.takeIf { it.isNotBlank() } ?: "local"
+    private val images: String? = System.getenv("E2E_IMAGES")?.takeIf { it.isNotBlank() }
+
     fun up() {
-        run(listOf("ops/init-data-repo.sh", dataDir.toString()))
+        if (images == null) run(listOf("ops/build-images.sh", "e2e"), mapOf("GHCR_OWNER" to owner))
+        Files.createDirectories(dataDir)
+        Files.createDirectories(tmp.resolve("caddy"))
         val random = SecureRandom()
         fun secret(bytes: Int) = Base64.getEncoder().encodeToString(ByteArray(bytes).also(random::nextBytes))
         Files.writeString(
@@ -46,8 +54,10 @@ object E2eStack {
             POSTGRES_PORT=$DB_PORT
             API_PORT=$API_PORT
             UI_PORT=$UI_PORT
-            HTTPS_PORT=28443
-            HTTP_PORT=28088
+            GHCR_OWNER=$owner
+            KL_VERSION=${images ?: "e2e"}
+            TLS_MODE=local
+            HTTPS_PORT=28050
             SITE_ADDRESSES=localhost
             DATA_DIR=$dataDir
             CADDY_DIR=${tmp.resolve("caddy")}
@@ -58,7 +68,11 @@ object E2eStack {
             TZ=America/New_York
             """.trimIndent() + "\n",
         )
-        compose("up", "-d", "--build", "--wait")
+        compose(
+            "run", "--rm", "--no-deps", "-T", "api", "init", "--seed", "-",
+            stdin = root.resolve("wip/export/kinder-ledger.csv"),
+        )
+        compose("up", "-d", "--wait")
     }
 
     fun down() {
@@ -89,13 +103,19 @@ object E2eStack {
         return http.send(request, HttpResponse.BodyHandlers.ofString()).body()
     }
 
-    private fun compose(vararg args: String) = run(
-        listOf("docker", "compose") + args,
-        mapOf("COMPOSE_PROJECT_NAME" to "kinder-ledger-e2e", "COMPOSE_ENV_FILES" to envFile.toString(), "DATA_DIR" to dataDir.toString()),
+    private fun compose(vararg args: String, stdin: Path? = null) = run(
+        listOf("docker", "compose", "--env-file", envFile.toString(), "-f", "compose.yaml") + args,
+        // Required: the db container_name in compose.yaml interpolates it.
+        mapOf("COMPOSE_PROJECT_NAME" to "kinder-ledger-e2e"),
+        stdin,
     )
 
-    private fun run(command: List<String>, env: Map<String, String> = emptyMap()) {
-        val process = ProcessBuilder(command).directory(root.toFile()).inheritIO().also { it.environment().putAll(env) }.start()
+    private fun run(command: List<String>, env: Map<String, String> = emptyMap(), stdin: Path? = null) {
+        val builder = ProcessBuilder(command).directory(root.toFile()).redirectOutput(ProcessBuilder.Redirect.INHERIT)
+            .redirectError(ProcessBuilder.Redirect.INHERIT)
+        if (stdin != null) builder.redirectInput(stdin.toFile()) else builder.redirectInput(ProcessBuilder.Redirect.INHERIT)
+        builder.environment().putAll(env)
+        val process = builder.start()
         check(process.waitFor() == 0) { "failed: ${command.joinToString(" ")}" }
     }
 }

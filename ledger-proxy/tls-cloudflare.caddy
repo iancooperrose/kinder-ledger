@@ -1,0 +1,3 @@
+# Stub: certificates from Let's Encrypt via the Cloudflare DNS challenge. Tested in Phase 6.
+email {$ACME_EMAIL}
+acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}

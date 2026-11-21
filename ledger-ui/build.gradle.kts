@@ -41,3 +41,6 @@ tasks.test {
     systemProperty("kinderledger.root", rootProject.projectDir.absolutePath)
     inputs.file(rootProject.file("ledger-api/src/test/resources/openapi-snapshot.json"))
 }
+
+tasks.bootJar { archiveFileName.set("ledger-ui.jar") }
+tasks.jar { enabled = false }

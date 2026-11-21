@@ -1,0 +1,35 @@
+# HTTPS for the UI (D-83). Listens on 8443 inside the container (non-root); compose publishes it as
+# ${HTTPS_PORT:-8050}. TLS_MODE picks the certificate source: local (Caddy's own CA) or cloudflare.
+# SITE_ADDRESSES lists every name/IP the family uses; a name not listed gets no certificate.
+{
+	admin off
+	skip_install_trust
+	https_port 8443
+	auto_https disable_redirects
+	# Browsing by IP sends no server name (SNI), and inside Docker Caddy can't see which address
+	# was used, so this picks the certificate: the IP listed in SITE_ADDRESSES.
+	default_sni {$DEFAULT_SNI:localhost}
+	import /etc/caddy/tls-{$TLS_MODE:local}.caddy
+	# Plain HTTP sent to the HTTPS port is redirected to HTTPS on the same port.
+	servers :8443 {
+		listener_wrappers {
+			http_redirect
+			tls
+		}
+	}
+}
+
+{$SITE_ADDRESSES:localhost} {
+	encode gzip
+	# The root certificate, so a phone can fetch it before it trusts it. Check its fingerprint
+	# against `export-ca` output.
+	handle /kinder-ledger-ca.crt {
+		root * /data/caddy/pki/authorities/local
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+	handle {
+		reverse_proxy ui:8080
+	}
+}

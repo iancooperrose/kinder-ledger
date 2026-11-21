@@ -8,7 +8,7 @@ plugins {
 
 allprojects {
     group = "kinderledger"
-    version = "1.0.0-M1-SNAPSHOT"
+    version = "1.1.0-SNAPSHOT"
 }
 
 subprojects {

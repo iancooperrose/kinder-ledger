@@ -113,6 +113,6 @@ class DataRepo(private val properties: LedgerProperties, private val publisher: 
     companion object {
         const val API_AUTHOR = "kinder-ledger-api"
         const val BACKUPS = "backups"
-        private val API_IDENT = PersonIdent(API_AUTHOR, "$API_AUTHOR@kinder-ledger.local")
+        val API_IDENT = PersonIdent(API_AUTHOR, "$API_AUTHOR@kinder-ledger.local")
     }
 }

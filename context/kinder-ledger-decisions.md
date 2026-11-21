@@ -153,3 +153,46 @@ The plan is in `kinder-ledger-plan.md`.
 | ID | Decision | Made by |
 |----|----------|---------|
 | D-83 | **The site is HTTPS** (changes D-42's "no HTTPS in v1"; resolves R-26). A Caddy `proxy` service is the only thing on the LAN: HTTPS on 443 for every name in `SITE_ADDRESSES` (here `loch.local, 10.0.0.105, localhost`), and plain HTTP on 8080 that only redirects to it or serves the root certificate. The UI moves to `127.0.0.1:8082`, trusts the proxy's `X-Forwarded-*` headers, and its session cookie is `Secure` over HTTPS. Certificates come from **Caddy's own local CA**; each device trusts its root once (`ops/export-ca.sh` prints the fingerprint and steps). The CA is kept in `certs/caddy` on the host (git-ignored), so `down -v` doesn't replace it. Port 80 stays with the Mac's own Apache. Still LAN-only; no remote access. | Owner (2026-10-30) |
+
+## v1.1.0 interview (2026-11-01)
+
+The plan is in `kinder-ledger-1.1-plan.md`.
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-84 | **v1.1.0 runs on a Synology NAS (Intel/AMD, DSM 7.2+ with Container Manager)** instead of the Mac. Database and application are installed and configured by one `compose.yaml` plus `.env`. | Owner |
+| D-85 | **Prebuilt images:** the code moves to a private **GitHub** repo; GitHub Actions builds versioned images on each `v*` tag and pushes them to **GHCR**. The NAS only needs `compose.yaml` and `.env` (`docker compose pull && up`): no source, JDK or git on the NAS. | Owner |
+| D-86 | **The site is served on port 8050, home network only, with a real certificate** for `kinder.<domain>`. No domain is owned yet: buying one and putting its DNS on Cloudflare is a prerequisite, and the certificate is issued by DNS challenge (no ports opened to the internet). Until then the Caddy local CA (D-83) is the fallback. "Public" in the version notes is read as "publicly trusted certificate", not "reachable from the internet". | Owner |
+| D-87 | **Move the Mac's live data to the NAS** (the `./data` repo plus the latest backup, restored as usual). The Mac stack stops for good at cut-over; both must never run at once, or allowance would post twice. | Owner |
+| D-88 | **The data repo is also pushed to a private GitHub repo** (deploy key, D-41/D-79), so the source of truth survives the NAS. | Owner |
+| D-89 | **The seven adults (michelle, matt, aimee, micah, nora, kristin, laurel) can add expense lines:** Spending withdrawals for any child. **Add only**: they can't edit or void, not even their own; ian corrects. Every entry is audited with their name. **micah and nora are new users.** | Owner |
+| D-90 | **An adult's expense that takes a Spending balance below $0 asks for confirmation, then posts** with the warning, the same as ian's entries (D-51). | Owner |
+| D-91 | **Kids stay read-only, for their own child only** (D-30/D-32 unchanged). **Admin-issued passwords become single-use**: they work for one sign-in, which must end in a password change. | Owner |
+| D-92 | **Reports are Spending balances only**, scoped to what the requester can see (a kid sees only their own). | Owner |
+| D-93 | **Notification preferences are per user:** email and Slack are each switched on per user, **only by the admin**; the default is **off**, and with no SMTP or Slack settings configured the feature is unavailable. Email goes by **SMTP to the requester's own address**; Slack posts to **one family channel by incoming webhook**. | Owner |
+| D-94 | **CLI: a native `kl` binary** (macOS arm64, Linux amd64) that signs in to the server's API over HTTPS like the web UI and covers every web action, under the same role rules (enforced by the server). | Owner |
+| D-95 | **Import is CSV v2 only** (as exported). "Add" appends the file's new rows; "truncate and add" **replaces the whole ledger**. Both preview first, need a typed confirmation, and commit to the data repo, so they can be undone with git. | Owner |
+| D-96 | **Docs:** a generic `README.md` (any Docker host) plus `docs/install-synology.md`, the concrete runbook for this NAS. | Owner |
+| D-97 | **Build order: deploy first**: port 8050, images and the NAS move; then users and roles; import/export and the dashboard; reports; the CLI; and the real certificate once the domain exists. | Owner |
+
+## v1.1.0 review (2026-11-21)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-98 | **Withholding applies to Spending only; Savings always gets the full allowance** (changes D-46 for Savings). Half rate posts Spending as `Allowance (half – withheld)` at age × $0.50 and Savings as a full `Allowance`; no pay posts **no Spending row** but still posts Savings. Saving an override again on a Sunday already posted under the old rule repairs its Savings row (edit, or re-post where it was voided). Catch-up posts Savings even under a `none` override. | Owner |
+| D-99 | **Admin-issued single-use passwords expire after 7 days** unused (`SINGLE_USE_PASSWORD_DAYS`, default 7). Confirms the 1.1 plan proposal. | Owner |
+| D-100 | **The CLI reaches the API through the proxy:** Caddy routes only `/api/v1/*` on 8050 to the API (changes D-54). Login is throttled (5 failures per username or IP in 15 minutes → 429 for 15 minutes) and CORS stays off. **Import limits:** 10 MB per file, previews expire after 15 minutes. | Owner |
+| D-101 | **Four custom images on GHCR** (`kinder-ledger-api`, `-ui`, `-proxy`, `-backup`), multi-arch (amd64, arm64), with the ops commands built in (`api init`, `backup restore`, `proxy export-ca`). The server needs only `compose.yaml` and `.env`. | Owner |
+| D-102 | **New `CONTRIBUTOR` role** for the seven adults (READ_ALL plus adding Spending expenses). `READ_ALL` stays as a view-only role nobody holds after the migration. | Owner |
+| D-103 | **The GHCR owner is a parameter** until the GitHub repo exists: compose uses `${GHCR_OWNER}`, CI uses `github.repository_owner`. | Owner |
+
+## v1.1.0 Phase 1 (2026-11-21)
+
+Choices made while building Phase 1 (`kinder-ledger-1.1-phase1-tasks.md`).
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-104 | **One HTTPS port, no HTTP port:** Caddy runs as uid 10001 on 8443 inside the container, published as `${HTTPS_PORT:-8050}`. Plain HTTP sent to that port is redirected by the `http_redirect` listener wrapper. The 8080 redirect/CA-download port of D-83 is dropped (`HTTP_PORT` removed). Phones fetch the root from `https://<server>:8050/kinder-ledger-ca.crt` after one warning, and check the fingerprint shown by `docker compose exec proxy export-ca`. | Analyst (to confirm with owner) |
+| D-105 | **In-image ops:** `api init --seed -\|--empty` is a JGit subcommand of the API jar, reading the seed on stdin. `backup restore [file]` refuses while any other client is connected to the database (`pg_stat_activity`), or when the database isn't empty (D-77 kept without docker access). `proxy export-ca` is used with `exec`, not `run`. The repo's `ops/*.sh` 1.0 scripts stay frozen, because the live Mac stack bind-mounts them, and are removed after the move. | Analyst (to confirm with owner) |
+| D-106 | **Image tags:** releases use semver tags; an `rc` gets only `<version>` and `sha-*`. `1.1` and `latest` move only on final releases, which differs from the literal §6 of the 1.1 plan. Image paths use the lowercased GitHub owner, and the release bundle's `compose.yaml` presets the owner and version. | Analyst (to confirm with owner) |
+| D-107 | **Compose stays portable** (R-1.1-02): smoke and E2E pass `--env-file` on every call (no `COMPOSE_ENV_FILES`), and always export `COMPOSE_PROJECT_NAME`, because the db `container_name` interpolates it. The optional key-file mounts default to `/dev/null`. `compose.yaml` refuses to run without `GHCR_OWNER`. | Analyst (to confirm with owner) |

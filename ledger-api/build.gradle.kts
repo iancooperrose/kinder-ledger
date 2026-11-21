@@ -40,3 +40,6 @@ tasks.test {
     // ./gradlew :ledger-api:test -Dkinderledger.updateSnapshots=true rewrites the OpenAPI snapshot.
     systemProperty("kinderledger.updateSnapshots", providers.systemProperty("kinderledger.updateSnapshots").getOrElse("false"))
 }
+
+tasks.bootJar { archiveFileName.set("ledger-api.jar") }
+tasks.jar { enabled = false }

@@ -1,0 +1,10 @@
+# Builds the four images locally instead of pulling them. Layer it on compose.yaml; see ops/build-images.sh.
+services:
+  api:
+    build: { context: ledger-api }
+  ui:
+    build: { context: ledger-ui }
+  proxy:
+    build: { context: ledger-proxy }
+  backup:
+    build: { context: ledger-backup }

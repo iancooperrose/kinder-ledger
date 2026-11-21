@@ -1,21 +1,22 @@
-# Kinder Ledger 1.0 — the full stack on Docker Desktop (plan Phase 9, D-43).
+# Kinder Ledger 1.1 - the full stack from published images (plan Phase 1, D-84 to D-103).
 #
-#   cp .env.example .env      # then set POSTGRES_PASSWORD, JWT_SECRET, ADMIN_INITIAL_PASSWORD
-#   ops/init-data-repo.sh     # once: creates ./data, the source-of-truth repo
-#   docker compose up -d --build --wait
+#   cp .env.example .env      # then set GHCR_OWNER, POSTGRES_PASSWORD, JWT_SECRET, ADMIN_INITIAL_PASSWORD
+#   mkdir data caddy          # on Linux/NAS also: sudo chown 10001:10001 data caddy
+#   docker compose run --rm --no-deps -T api init --seed - < seed.csv     # once (or: init --empty)
+#   docker compose pull && docker compose up -d --wait
 #
 # The database is a working copy only. On startup the API reloads the ledger
 # from data/kinder-ledger.csv, the source of truth (D-27, D-28).
 # `docker compose down -v` deletes the volume; the ledger is rebuilt from the CSV
-# on the next start, and ops/restore.sh brings back users, withholding and the
-# edit history from the nightly backup (R-21, D-58).
+# on the next start, and `docker compose run --rm backup restore` brings back users, withholding
+# and the edit history from the nightly backup (R-21, D-58).
 #
-# Network (D-42, D-54, D-83): only the HTTPS proxy listens on the LAN (443, plus 8080
-# redirecting to it); the UI, API and database are on 127.0.0.1. Set SITE_ADDRESSES to the
-# names devices use (e.g. "loch.local, 10.0.0.105, localhost"), and have each device trust
-# the local CA once: ops/export-ca.sh. Ports and folders can be moved with HTTPS_PORT,
-# HTTP_PORT, UI_PORT, API_PORT, POSTGRES_PORT, DATA_DIR and CADDY_DIR (ops/smoke.sh runs a
-# second, throwaway stack that way).
+# Network (D-42, D-54, D-83): only the HTTPS proxy listens on the LAN (HTTPS_PORT, default 8050);
+# the UI, API and database are on 127.0.0.1. Set SITE_ADDRESSES to the names devices use, and have
+# each device trust the local CA once: docker compose exec proxy export-ca.
+#
+# Images come from ghcr.io/$GHCR_OWNER (tag KL_VERSION). To build them locally instead, see
+# ops/build-images.sh, which layers compose.build.yaml on top of this file.
 
 name: kinder-ledger
 
@@ -24,6 +25,7 @@ x-tz: &tz ${TZ:-America/New_York}
 services:
   db:
     image: postgres:18
+    mem_limit: 512m
     container_name: ${COMPOSE_PROJECT_NAME:-kinder-ledger}-db
     restart: unless-stopped
     environment:
@@ -43,10 +45,8 @@ services:
       retries: 10
 
   api:
-    build:
-      context: .
-      dockerfile: ledger-api/Dockerfile
-    image: kinder-ledger-api
+    image: ghcr.io/${GHCR_OWNER:?set GHCR_OWNER in .env}/kinder-ledger-api:${KL_VERSION:-1.1.0}
+    mem_limit: 768m
     restart: unless-stopped
     depends_on:
       db:
@@ -69,18 +69,17 @@ services:
       DATA_REPO_KNOWN_HOSTS_FILE: /run/secrets/data_repo_known_hosts
     volumes:
       - ${DATA_DIR:-./data}:/data
-      # Optional deploy key and known_hosts for DATA_REPO_REMOTE (R-25). The defaults are empty files.
-      - ${DATA_REPO_SSH_KEY:-./ops/empty}:/run/secrets/data_repo_key:ro
-      - ${DATA_REPO_KNOWN_HOSTS:-./ops/empty}:/run/secrets/data_repo_known_hosts:ro
+      # Optional deploy key and known_hosts for DATA_REPO_REMOTE (R-25). The defaults are /dev/null,
+      # which the API treats as "none" (not a regular file).
+      - ${DATA_REPO_SSH_KEY:-/dev/null}:/run/secrets/data_repo_key:ro
+      - ${DATA_REPO_KNOWN_HOSTS:-/dev/null}:/run/secrets/data_repo_known_hosts:ro
     ports:
       - "127.0.0.1:${API_PORT:-8081}:8081"
     # Readiness is UP once the ledger has loaded (plan §4.1); see the Dockerfile HEALTHCHECK.
 
   ui:
-    build:
-      context: .
-      dockerfile: ledger-ui/Dockerfile
-    image: kinder-ledger-ui
+    image: ghcr.io/${GHCR_OWNER:?set GHCR_OWNER in .env}/kinder-ledger-ui:${KL_VERSION:-1.1.0}
+    mem_limit: 512m
     restart: unless-stopped
     depends_on:
       api:
@@ -93,7 +92,8 @@ services:
       - "127.0.0.1:${UI_PORT:-8082}:8080"
 
   proxy:
-    image: caddy:2
+    image: ghcr.io/${GHCR_OWNER:?set GHCR_OWNER in .env}/kinder-ledger-proxy:${KL_VERSION:-1.1.0}
+    mem_limit: 128m
     restart: unless-stopped
     depends_on:
       ui:
@@ -101,23 +101,24 @@ services:
     environment:
       SITE_ADDRESSES: ${SITE_ADDRESSES:-localhost}
       DEFAULT_SNI: ${DEFAULT_SNI:-localhost}
+      TLS_MODE: ${TLS_MODE:-local}
+      HTTPS_PORT: ${HTTPS_PORT:-8050}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
     ports:
-      # The only services on the LAN (D-83): HTTPS, and plain HTTP that redirects to it
-      # (on 8080, the old UI address; port 80 is taken here).
-      - "0.0.0.0:${HTTPS_PORT:-443}:443"
-      - "0.0.0.0:${HTTP_PORT:-8080}:80"
+      # The only service on the LAN (D-83). Plain HTTP sent to this port redirects to HTTPS.
+      - "0.0.0.0:${HTTPS_PORT:-8050}:8443"
     volumes:
-      - ./ops/Caddyfile:/etc/caddy/Caddyfile:ro
       # Caddy's local CA and certificates. A host folder, not a volume, so `down -v` keeps them.
-      - ${CADDY_DIR:-./certs/caddy}:/data
+      - ${CADDY_DIR:-./caddy}:/data
 
   backup:
-    image: postgres:18
+    image: ghcr.io/${GHCR_OWNER:?set GHCR_OWNER in .env}/kinder-ledger-backup:${KL_VERSION:-1.1.0}
+    mem_limit: 256m
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
-    entrypoint: ["/ops/backup.sh"]
     environment:
       TZ: *tz
       PGHOST: db
@@ -127,7 +128,6 @@ services:
       BACKUP_AT: "02:15"
       BACKUP_KEEP_DAYS: "30"
     volumes:
-      - ./ops/backup.sh:/ops/backup.sh:ro
       - ${DATA_DIR:-./data}/backups:/backups
 
 volumes:
