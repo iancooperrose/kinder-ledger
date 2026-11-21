@@ -44,23 +44,35 @@ object Allowance {
     fun effectiveMode(owner: Owner, sunday: LocalDate, requested: AllowanceMode): AllowanceMode =
         if (canWithhold(owner, sunday)) requested else AllowanceMode.FULL
 
-    /** Per-account amount: under 13 age × $0.50; 13+ age × $1.00, or age × $0.50 when withheld to half. */
-    fun amount(owner: Owner, sunday: LocalDate, mode: AllowanceMode): Money? {
+    /**
+     * One account's amount: under 13 age × $0.50; 13+ age × $1.00. Withholding applies to **Spending only**
+     * (D-98): half is age × $0.50 and none is nothing; Savings always gets the full amount.
+     */
+    fun amount(owner: Owner, sunday: LocalDate, mode: AllowanceMode, type: AccountType): Money? {
         val age = ageOn(owner, sunday).toBigDecimal()
+        val full = Money.of(age * if (canWithhold(owner, sunday)) FULL else HALF)
+        if (type == AccountType.SAVINGS) return full
         return when (effectiveMode(owner, sunday, mode)) {
             AllowanceMode.NONE -> null
             AllowanceMode.HALF -> Money.of(age * HALF)
-            AllowanceMode.FULL -> Money.of(age * if (canWithhold(owner, sunday)) FULL else HALF)
+            AllowanceMode.FULL -> full
         }
     }
 
-    /** The rows a Sunday posts for one child: Spending, then Savings. Empty if not payable or withheld to none. */
+    /**
+     * The rows a Sunday posts for one child: Spending, then Savings. Empty if not payable. Withheld to half,
+     * Spending is `Allowance (half – withheld)`; withheld to none, there's no Spending row. Savings is always
+     * a full `Allowance` row (D-98).
+     */
     fun plan(owner: Owner, sunday: LocalDate, mode: AllowanceMode = AllowanceMode.FULL): List<PlannedAllowance> {
         if (!isPayable(owner, sunday)) return emptyList()
         val effective = effectiveMode(owner, sunday, mode)
-        val amount = amount(owner, sunday, effective) ?: return emptyList()
-        val description = if (effective == AllowanceMode.HALF) HALF_DESCRIPTION else FULL_DESCRIPTION
-        return AccountType.entries.map { PlannedAllowance(sunday, owner, it, amount, description) }
+        return AccountType.entries.mapNotNull { type ->
+            amount(owner, sunday, effective, type)?.let { amount ->
+                val withheld = type == AccountType.SPENDING && effective == AllowanceMode.HALF
+                PlannedAllowance(sunday, owner, type, amount, if (withheld) HALF_DESCRIPTION else FULL_DESCRIPTION)
+            }
+        }
     }
 }
 
@@ -76,7 +88,7 @@ object CatchUpPlanner {
     /**
      * Rows to post for [sunday]. [existing] holds the accounts that already have an allowance row that day,
      * posted or void: a Sunday is posted at most once per child and account, and a voided allowance isn't
-     * re-posted. A `none` override posts nothing.
+     * re-posted. A `none` override posts no Spending row; Savings is still posted (D-98).
      */
     fun plan(sunday: LocalDate, existing: Set<Account>, overrides: Map<Owner, AllowanceMode>): List<PlannedAllowance> =
         Owner.entries.flatMap { owner ->

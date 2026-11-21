@@ -17,6 +17,7 @@ import kinderledger.domain.AccountType.SAVINGS
 import kinderledger.domain.AccountType.SPENDING
 import kinderledger.domain.AllowanceMode
 import kinderledger.domain.Kind
+import kinderledger.domain.Money
 import kinderledger.domain.LedgerRow
 import kinderledger.domain.LedgerValidator
 import kinderledger.domain.Owner
@@ -126,8 +127,8 @@ class AllowanceCatchUpTest {
         today("2026-10-26")
         allowance.catchUp()
 
-        summary(on(KATHLEEN, "2026-10-18")) shouldContainExactly listOf("Spending 6.50 Allowance (half – withheld) posted", "Savings 6.50 Allowance (half – withheld) posted")
-        on(KATHLEEN, "2026-10-25").shouldBeEmpty()
+        summary(on(KATHLEEN, "2026-10-18")) shouldContainExactly listOf("Spending 6.50 Allowance (half – withheld) posted", "Savings 13.00 Allowance posted")
+        summary(on(KATHLEEN, "2026-10-25")) shouldContainExactly listOf("Savings 13.00 Allowance posted") // none: no Spending, Savings still paid (D-98)
         on(CONNOR, "2026-10-25") shouldHaveSize 2
         on(ELIZABETH, "2026-10-25") shouldHaveSize 2
 
@@ -135,20 +136,20 @@ class AllowanceCatchUpTest {
     }
 
     @Test
-    fun `changing an override after posting edits, voids or re-posts the rows (D-22)`() {
+    fun `changing an override after posting edits, voids or re-posts the Spending row only (D-22, D-98)`() {
         today("2026-10-12")
         allowance.catchUp()
 
-        // full -> half: edited
-        allowance.setOverride("ian", KATHLEEN, d("2026-10-11"), AllowanceMode.HALF, "dishes").changed shouldHaveSize 2
-        summary(on(KATHLEEN, "2026-10-11")) shouldContainExactly listOf("Spending 6.50 Allowance (half – withheld) posted", "Savings 6.50 Allowance (half – withheld) posted")
-        // half -> none: voided
+        // full -> half: Spending edited, Savings untouched
+        allowance.setOverride("ian", KATHLEEN, d("2026-10-11"), AllowanceMode.HALF, "dishes").changed shouldHaveSize 1
+        summary(on(KATHLEEN, "2026-10-11")) shouldContainExactly listOf("Spending 6.50 Allowance (half – withheld) posted", "Savings 13.00 Allowance posted")
+        // half -> none: Spending voided, Savings untouched
         allowance.setOverride("ian", KATHLEEN, d("2026-10-11"), AllowanceMode.NONE, "dishes and homework")
-        summary(on(KATHLEEN, "2026-10-11")) shouldContainExactly listOf("Spending 6.50 Allowance (half – withheld) void", "Savings 6.50 Allowance (half – withheld) void")
-        // none -> half: fresh rows posted
+        summary(on(KATHLEEN, "2026-10-11")) shouldContainExactly listOf("Spending 6.50 Allowance (half – withheld) void", "Savings 13.00 Allowance posted")
+        // none -> half: fresh Spending row posted
         allowance.setOverride("ian", KATHLEEN, d("2026-10-11"), AllowanceMode.HALF, "homework done after all")
-        on(KATHLEEN, "2026-10-11").filter { it.isPosted }.map { it.amount.toString() } shouldBe listOf("6.50", "6.50")
-        // half -> full (clear): edited back
+        on(KATHLEEN, "2026-10-11").filter { it.isPosted }.map { "${it.type.label} ${it.amount}" } shouldBe listOf("Spending 6.50", "Savings 13.00")
+        // half -> full (clear): Spending edited back
         allowance.clearOverride("ian", KATHLEEN, d("2026-10-11"))
         on(KATHLEEN, "2026-10-11").filter { it.isPosted }.map { "${it.amount} ${it.description}" } shouldBe listOf("13.00 Allowance", "13.00 Allowance")
         jdbc.sql("select count(*) from allowance_override").query(Long::class.java).single() shouldBe 0L
@@ -156,10 +157,40 @@ class AllowanceCatchUpTest {
         jdbc.sql("select action from audit_event where owner_id = 'kathleen-bouchard' and action like 'override%' order by id").query(String::class.java).list() shouldBe
             listOf("override_set", "override_set", "override_set", "override_cleared")
         jdbc.sql("select action from audit_event where owner_id = 'kathleen-bouchard' and txn_id is not null and username = 'ian' order by id").query(String::class.java).list() shouldBe
-            listOf("edit", "edit", "void", "void", "create", "create", "edit", "edit")
+            listOf("edit", "void", "create", "edit")
 
         allowance.catchUp().rows.shouldBeEmpty()
         BalanceCheck.kateSpendingEnd(rows()) shouldBe "135.42" // 116.42 + 6.00 + 13.00
+    }
+
+    @Test
+    fun `re-saving an override repairs a Savings row that was halved under the old rule (D-98)`() {
+        today("2026-10-12")
+        allowance.catchUp()
+        val writer = ctx.getBean(LedgerWriter::class.java)
+        // State as the pre-D-98 engine left it: both rows halved.
+        writer.write(WriteRequest("ian", on(KATHLEEN, "2026-10-11").map {
+            LedgerOperation.Update(it.id, amount = Money.of("6.50"), description = "Allowance (half – withheld)")
+        }))
+        allowance.setOverride("ian", KATHLEEN, d("2026-10-11"), AllowanceMode.HALF, "dishes").changed shouldHaveSize 1
+        summary(on(KATHLEEN, "2026-10-11")) shouldContainExactly listOf("Spending 6.50 Allowance (half – withheld) posted", "Savings 13.00 Allowance posted")
+    }
+
+    @Test
+    fun `re-saving an override repairs a Savings row that was voided or is missing (D-98)`() {
+        today("2026-10-12")
+        allowance.catchUp()
+        val writer = ctx.getBean(LedgerWriter::class.java)
+        // Voided by the old none rule.
+        writer.write(WriteRequest("ian", on(KATHLEEN, "2026-10-11").map { LedgerOperation.Void(it.id) }))
+        allowance.setOverride("ian", KATHLEEN, d("2026-10-11"), AllowanceMode.NONE, "phone").changed shouldHaveSize 1
+        summary(on(KATHLEEN, "2026-10-11")) shouldContainExactly listOf(
+            "Spending 13.00 Allowance void", "Savings 13.00 Allowance void", "Savings 13.00 Allowance posted",
+        )
+        // Savings voided with Spending already voided: half re-posts both under the new rule.
+        allowance.setOverride("ian", KATHLEEN, d("2026-10-11"), AllowanceMode.HALF, "phone again").changed shouldHaveSize 1
+        on(KATHLEEN, "2026-10-11").filter { it.isPosted }.sortedBy { it.type }.map { "${it.type.label} ${it.amount} ${it.description}" } shouldBe
+            listOf("Spending 6.50 Allowance (half – withheld)", "Savings 13.00 Allowance")
     }
 
     @Test

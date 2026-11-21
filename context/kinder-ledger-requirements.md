@@ -19,7 +19,7 @@ These refine `kinder-ledger-1.0-notes.md`. Decision IDs refer to `kinder-ledger-
 - Paid automatically **every Sunday** until the child turns **21** (D-20).
 - **Under 13:** age × $0.50 to Spending **and** age × $0.50 to Savings each week.
 - **13 and over:** age × $1 to Spending **and** age × $1 to Savings each week (D-21).
-- **Withholding (13+ only):** if agreements aren't met for a week, that week can be set to **half rate** (the under-13 amounts) or **no pay**. This can be set ahead of Sunday or applied afterwards by adjusting the posted allowance (D-22).
+- **Withholding (13+ only):** if agreements aren't met for a week, that week's **Spending** allowance can be set to **half rate** (the under-13 amount) or **no pay**; **Savings always gets the full allowance** (D-98). This can be set ahead of Sunday or applied afterwards by adjusting the posted allowance (D-22).
 - Age is the child's age on the payment date, by calendar birthday.
 
 ### Savings interest
@@ -61,7 +61,7 @@ These refine `kinder-ledger-1.0-notes.md`. Decision IDs refer to `kinder-ledger-
 
 ### Admin entries
 - Deposit, withdrawal, edit, void, audit/adjustment (enter a verified balance), manual interest post (D-47).
-- Withholding shows as `Allowance (half – withheld)` or as no rows plus the reason (D-46).
+- Withholding shows on the Spending row as `Allowance (half – withheld)`, or as no Spending row plus the reason; the Savings row is always a full `Allowance` (D-46, D-98).
 - Editing earlier Savings rows doesn't change posted interest; the app warns instead (D-48).
 
 ### Users & access (D-30)

@@ -190,13 +190,16 @@ class AllowanceService(
     }
 
     /**
-     * Makes the Sunday's allowance rows match [mode] (plan §4.3): not posted yet → nothing to do, catch-up
-     * will honour the override; to none → void the posted rows; to half/full → edit posted rows, or post
-     * fresh ones where they were voided. [dbWork] runs in the same transaction.
+     * Makes the Sunday's allowance rows match [mode] (plan §4.3), account by account: not posted yet →
+     * nothing to do, catch-up will honour the override. Otherwise each account's posted row is edited to
+     * the planned amount and description, voided if the plan has none (Spending withheld to none), or
+     * posted fresh where the plan has a row but none is posted. Savings is never withheld (D-98), so
+     * saving the same override again also repairs rows posted under the old rule. [dbWork] runs in the
+     * same transaction.
      */
     private fun applyMode(actor: String, owner: Owner, sunday: LocalDate, mode: AllowanceMode, dbWork: () -> Unit): OverrideChange {
         val rows = ledger.findAll().filter { it.owner == owner && it.date == sunday && it.kind == Kind.ALLOWANCE }
-        val operations = if (rows.isEmpty()) emptyList() else operationsFor(rows, Allowance.plan(owner, sunday, mode), mode)
+        val operations = if (rows.isEmpty()) emptyList() else operationsFor(rows, Allowance.plan(owner, sunday, mode))
         if (operations.isEmpty()) {
             tx.executeWithoutResult { dbWork() }
             return OverrideChange(null, emptyList(), emptyList())
@@ -205,15 +208,18 @@ class AllowanceService(
         return OverrideChange(null, result.rows, result.warnings)
     }
 
-    private fun operationsFor(rows: List<LedgerRow>, planned: List<PlannedAllowance>, mode: AllowanceMode): List<LedgerOperation> {
+    private fun operationsFor(rows: List<LedgerRow>, planned: List<PlannedAllowance>): List<LedgerOperation> {
         val posted = rows.filter { it.isPosted }
-        if (mode == AllowanceMode.NONE) return posted.map { LedgerOperation.Void(it.id) }
-        return planned.mapNotNull { plan ->
-            val row = posted.firstOrNull { it.type == plan.type }
+        return AccountType.entries.flatMap { type ->
+            val plan = planned.firstOrNull { it.type == type }
+            val accountRows = posted.filter { it.type == type }
+            val row = accountRows.firstOrNull()
+            // Withheld to none voids every posted row of the account; an edit changes only the first (duplicates, R-28).
             when {
-                row == null -> LedgerOperation.Insert(plan.toEntry())
-                row.amount == plan.amount && row.description == plan.description -> null
-                else -> LedgerOperation.Update(row.id, amount = plan.amount, description = plan.description)
+                plan == null -> accountRows.map { LedgerOperation.Void(it.id) }
+                row == null -> listOf(LedgerOperation.Insert(plan.toEntry()))
+                row.amount == plan.amount && row.description == plan.description -> emptyList()
+                else -> listOf(LedgerOperation.Update(row.id, amount = plan.amount, description = plan.description))
             }
         }
     }

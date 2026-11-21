@@ -55,11 +55,13 @@ class AllowanceTest {
     }
 
     @Test
-    fun `withholding at 13+ (D-22, D-46)`() {
-        Allowance.plan(KATHLEEN, d("2026-10-18"), HALF).map { it.amount.toString() to it.description } shouldBe
-            listOf("6.50" to "Allowance (half – withheld)", "6.50" to "Allowance (half – withheld)")
-        Allowance.plan(KATHLEEN, d("2026-10-18"), NONE).shouldBeEmpty()
-        Allowance.plan(CONNOR, d("2026-10-04"), HALF).map { it.amount.toString() } shouldBe listOf("7.50", "7.50")
+    fun `withholding at 13+ hits Spending only (D-22, D-98)`() {
+        Allowance.plan(KATHLEEN, d("2026-10-18"), HALF).map { Triple(it.type, it.amount.toString(), it.description) } shouldBe
+            listOf(Triple(SPENDING, "6.50", "Allowance (half – withheld)"), Triple(SAVINGS, "13.00", "Allowance"))
+        Allowance.plan(KATHLEEN, d("2026-10-18"), NONE).map { Triple(it.type, it.amount.toString(), it.description) } shouldBe
+            listOf(Triple(SAVINGS, "13.00", "Allowance"))
+        Allowance.plan(CONNOR, d("2026-10-04"), HALF).map { it.type to it.amount.toString() } shouldBe
+            listOf(SPENDING to "7.50", SAVINGS to "15.00")
     }
 
     @Test
@@ -80,12 +82,13 @@ class AllowanceTest {
     }
 
     @Test
-    fun `catch-up plan posts six rows, skips existing accounts and none overrides`() {
+    fun `catch-up plan posts six rows, skips existing accounts and withholds only Spending under none (D-98)`() {
         val sunday = d("2026-10-18")
         CatchUpPlanner.plan(sunday, emptySet(), emptyMap()) shouldHaveSize 6
         CatchUpPlanner.plan(sunday, setOf(Account(CONNOR, SPENDING)), emptyMap()).map { it.owner to it.type } shouldBe
             listOf(CONNOR to SAVINGS, KATHLEEN to SPENDING, KATHLEEN to SAVINGS, ELIZABETH to SPENDING, ELIZABETH to SAVINGS)
-        CatchUpPlanner.plan(sunday, emptySet(), mapOf(KATHLEEN to NONE)).map { it.owner }.toSet() shouldBe setOf(CONNOR, ELIZABETH)
+        CatchUpPlanner.plan(sunday, emptySet(), mapOf(KATHLEEN to NONE)).map { it.owner to it.type } shouldBe
+            listOf(CONNOR to SPENDING, CONNOR to SAVINGS, KATHLEEN to SAVINGS, ELIZABETH to SPENDING, ELIZABETH to SAVINGS)
     }
 
     @Test

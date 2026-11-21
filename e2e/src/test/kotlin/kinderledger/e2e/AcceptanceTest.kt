@@ -90,6 +90,7 @@ class AcceptanceTest {
         card(owner).locator("tr", Locator.LocatorOptions().setHas(locator("a[href='/ledger?owner=$owner&type=$type']"))).locator("td.num")
 
     private fun Page.ledgerRows(): Locator = locator("#ledger-table tr[data-id]")
+    private fun Page.accountRow(account: String): Locator = ledgerRows().filter(Locator.FilterOptions().setHas(locator("td:nth-child(3):text-is('$account')")))
 
     private fun Page.button(name: String): Locator = getByRole(AriaRole.BUTTON, Page.GetByRoleOptions().setName(name))
 
@@ -215,10 +216,14 @@ class AcceptanceTest {
         val kate1018 = "owner=kathleen-bouchard&from=2026-10-18&to=2026-10-18&kind=allowance"
         ian.navigate("/ledger?$kate1018")
         ian.ledgerRows().count() shouldBe 2
-        for (i in 0..1) {
-            val cells = ian.ledgerRows().nth(i).locator("td")
-            cells.nth(3).innerText().trim() shouldBe "Allowance (half – withheld)"
-            cells.nth(5).innerText() shouldBe "$6.50"
+        // D-98: withholding hits Spending only; Savings gets the full allowance.
+        ian.accountRow("Spending").let {
+            it.locator("td").nth(3).innerText().trim() shouldBe "Allowance (half – withheld)"
+            it.locator("td").nth(5).innerText() shouldBe "$6.50"
+        }
+        ian.accountRow("Savings").let {
+            it.locator("td").nth(3).innerText().trim() shouldBe "Allowance"
+            it.locator("td").nth(5).innerText() shouldBe "$13.00"
         }
         // 13 on 2026-10-09: the week before is the first at $13.00, in full.
         ian.navigate("/ledger?owner=kathleen-bouchard&from=2026-10-11&to=2026-10-11&kind=allowance")
@@ -227,7 +232,9 @@ class AcceptanceTest {
         setKate("2026-10-18", "none", "room not cleaned")
         ian.navigate("/ledger?$kate1018")
         ian.ledgerRows().count() shouldBe 2
-        for (i in 0..1) assertThat(ian.ledgerRows().nth(i)).hasClass("void")
+        assertThat(ian.accountRow("Spending")).hasClass("void")
+        assertThat(ian.accountRow("Savings")).not().hasClass("void")
+        ian.accountRow("Savings").locator("td").nth(5).innerText() shouldBe "$13.00"
     }
 
     @Test
