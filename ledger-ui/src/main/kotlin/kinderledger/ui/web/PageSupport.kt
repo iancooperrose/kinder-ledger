@@ -21,6 +21,7 @@ import java.time.format.DateTimeFormatter
 /** What every template needs: who is signed in, the CSRF token (plan §6) and the current path for the nav. */
 data class PageContext(val user: SessionUser?, val csrf: CsrfToken?, val path: String) {
     val isAdmin get() = user?.isAdmin == true
+    val canAddExpense get() = user?.canAddExpense == true
     val signedIn get() = user != null && !user.mustChangePassword
     val csrfParameter get() = csrf?.parameterName ?: "_csrf"
     val csrfToken get() = csrf?.token.orEmpty()
@@ -42,6 +43,9 @@ object Fmt {
     fun negative(amount: String?) = amount?.startsWith("-") == true
 
     fun date(d: LocalDate) = d.format(shortDate)
+
+    /** A moment, shown in UTC: single-use passwords expire in real time (D-91). */
+    fun instant(i: java.time.Instant) = i.atOffset(java.time.ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("EEE d MMM yyyy HH:mm")) + " UTC"
 
     fun type(code: String) = code.replaceFirstChar { it.uppercase() }
 

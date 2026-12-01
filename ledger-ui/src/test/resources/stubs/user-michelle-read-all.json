@@ -1,0 +1,10 @@
+{
+  "username": "michelle",
+  "role": "READ_ALL",
+  "owner": null,
+  "enabled": true,
+  "hasPassword": true,
+  "mustChangePassword": false,
+  "passwordStatus": "set",
+  "singleUseExpiresAt": null
+}

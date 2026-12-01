@@ -71,13 +71,20 @@ class AcceptanceTest {
         click("form[action='/login'] button[type=submit]")
     }
 
-    /** First sign-in with a temporary password: every page sends you to /password until it's changed (D-37). */
-    private fun Page.firstSignIn(username: String, temporary: String, new: String) {
-        signIn(username, temporary)
+    /**
+     * First sign-in with a single-use password: every page sends you to /password until you choose your own,
+     * and there is no current-password field, because the single-use one is already used up (D-37, D-91).
+     */
+    private fun Page.firstSignIn(username: String, singleUse: String, new: String) {
+        signIn(username, singleUse)
         assertThat(this).hasURL(Pattern.compile(".*/password$"))
         navigate("/ledger")
         assertThat(this).hasURL(Pattern.compile(".*/password$"))
-        fill("[name=currentPassword]", temporary)
+        choosePassword(new)
+    }
+
+    private fun Page.choosePassword(new: String) {
+        assertThat(locator("[name=currentPassword]")).hasCount(0)
         fill("[name=newPassword]", new)
         fill("[name=confirmPassword]", new)
         click("form[action='/password'] button[type=submit]")
@@ -315,11 +322,15 @@ class AcceptanceTest {
     @Order(7)
     fun `7 aimee (READ_ALL) - all children, withholding and history, no write controls, no export`() {
         ian.navigate("/admin/users")
+        // aimee is a CONTRIBUTOR after V3; READ_ALL is exercised here (D-102).
+        ian.locator("form[action='/admin/users/aimee/role'] select[name=role]").selectOption("READ_ALL")
+        assertThat(ian.locator("#users [role=status]")).hasText("aimee is now READ_ALL. They need to sign in again.")
+        assertThat(ian.locator("#user-aimee select[name=role]")).hasValue("READ_ALL")
         for (user in listOf("aimee", "connor", "kate", "coop")) {
             val form = ian.locator("form[action='/admin/users/$user/password']")
             form.locator("[name=temporaryPassword]").fill("$user-temporary")
             form.locator("button").click()
-            assertThat(ian.locator("#users [role=status]")).hasText("Temporary password set for $user.")
+            assertThat(ian.locator("#users [role=status]")).containsText("Single-use password set for $user. It works once, until ")
         }
 
         val aimee = session()
@@ -327,6 +338,7 @@ class AcceptanceTest {
         assertThat(aimee.locator("article.child-card")).hasCount(3)
         assertThat(aimee.locator("nav")).not().containsText("New entry")
         assertThat(aimee.locator("nav")).not().containsText("Admin")
+        assertThat(aimee.locator("nav")).not().containsText("Add expense")
 
         aimee.navigate("/withholding")
         assertThat(aimee.locator("#withholding-kathleen-bouchard")).containsText("none – withheld")
@@ -340,6 +352,7 @@ class AcceptanceTest {
 
         aimee.navigate("/export")?.status() shouldBe 403
         aimee.navigate("/transactions/new")?.status() shouldBe 403
+        aimee.navigate("/expenses/new")?.status() shouldBe 403
     }
 
     @Test
@@ -372,6 +385,57 @@ class AcceptanceTest {
             }
             page.navigate("/transactions/${someTransaction.getValue(child)}")?.status() shouldBe 200
         }
+    }
+
+    @Test
+    @Order(9)
+    fun `9 micah (CONTRIBUTOR) - first sign-in, an expense for Coop, ian sees it with micah's name`() {
+        ian.navigate("/admin/users")
+        val form = ian.locator("form[action='/admin/users/micah/password']")
+        form.locator("[name=temporaryPassword]").fill("micah-single-use")
+        form.locator("button").click()
+        assertThat(ian.locator("#users [role=status]")).containsText("Single-use password set for micah.")
+        assertThat(ian.locator("#user-micah")).containsText("single-use until")
+
+        val micah = session()
+        micah.signIn("micah", "micah-single-use")
+        assertThat(micah).hasURL(Pattern.compile(".*/password$"))
+        // A single-use password works once: a second session with it stays at the sign-in page.
+        val second = session()
+        second.signIn("micah", "micah-single-use")
+        assertThat(second).hasURL(Pattern.compile(".*/login\\?error$"))
+        micah.choosePassword("micah-own-pass")
+
+        val before = money(micah.balance("elizabeth-rose", "spending").innerText())
+        micah.card("elizabeth-rose").getByText("Add expense").click()
+        assertThat(micah).hasURL(Pattern.compile(".*/expenses/new\\?owner=elizabeth-rose$"))
+        assertThat(micah.locator("#expense-form select[name=owner]")).hasValue("elizabeth-rose")
+        micah.fill("#expense-form [name=description]", "Expense (E2E art supplies)")
+        micah.fill("#expense-form [name=amount]", "12.34")
+        micah.button("Add expense").click()
+        assertThat(micah.locator("#expense-form [role=status]").first()).hasText("Expense posted.")
+
+        micah.navigate("/")
+        assertThat(micah.balance("elizabeth-rose", "spending")).hasText(display(before - BigDecimal("12.34")))
+
+        // The row is read-only for a contributor (D-89).
+        micah.navigate("/ledger?owner=elizabeth-rose&type=spending")
+        val row = micah.ledgerRows().first()
+        assertThat(row.locator("td").nth(3)).hasText("Expense (E2E art supplies)")
+        row.locator("a").click()
+        assertThat(micah.locator("#txn-panel h2")).hasText("Edit history")
+        assertThat(micah.locator("#txn-panel form")).hasCount(0)
+
+        ian.navigate("/ledger?owner=elizabeth-rose&type=spending")
+        val top = ian.ledgerRows().first()
+        assertThat(top.locator("td").nth(3)).hasText("Expense (E2E art supplies)")
+        assertThat(top.locator("td").nth(5)).hasText("−$12.34")
+        top.locator("a").click()
+        assertThat(ian.locator("#txn-panel")).containsText("micah")
+        assertThat(ian.locator("#txn-panel")).containsText("create")
+
+        ian.navigate("/admin/status")
+        assertThat(ian.locator("main")).containsText("by micah: Expense (E2E art supplies) -12.34")
     }
 
     /** `$1,234.56` / `−$3.00` → 1234.56 / -3.00. */

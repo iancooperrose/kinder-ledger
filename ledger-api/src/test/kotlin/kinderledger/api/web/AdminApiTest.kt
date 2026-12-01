@@ -185,8 +185,12 @@ class AdminApiTest {
     @Test
     fun `users can be listed and disabled, but not the admin`() {
         val list = api.body(api.get("/api/v1/users", ian)).values()
-        list.map { it["username"].asString() } shouldContainExactly listOf("ian", "aimee", "kristin", "laurel", "matt", "michelle", "connor", "coop", "kate")
-        list.single { it["username"].asString() == "kate" }.let { it["owner"].asString() shouldBe "kathleen-bouchard"; it["hasPassword"].asBoolean() shouldBe true }
+        list.map { it["username"].asString() } shouldContainExactly listOf("ian", "aimee", "kristin", "laurel", "matt", "micah", "michelle", "nora", "connor", "coop", "kate")
+        list.map { it["role"].asString() } shouldContainExactly listOf("ADMIN") + List(7) { "CONTRIBUTOR" } + List(3) { "READ_OWN" }
+        list.single { it["username"].asString() == "kate" }.let {
+            it["owner"].asString() shouldBe "kathleen-bouchard"; it["hasPassword"].asBoolean() shouldBe true
+            it["passwordStatus"].asString() shouldBe "set"; it["singleUseExpiresAt"].isNull shouldBe true
+        }
 
         fun patch(user: String, enabled: Boolean) = api.call("PATCH", "/api/v1/users/$user", ian, mapOf("enabled" to enabled))
         patch("connor", false).statusCode() shouldBe 200
@@ -199,6 +203,66 @@ class AdminApiTest {
         patch("nobody", false).statusCode() shouldBe 404
         api.call("PATCH", "/api/v1/users/connor", ian, emptyMap<String, Any>()).statusCode() shouldBe 400
         jdbc.sql("select action from audit_event where action like 'user_%abled' order by id").query(String::class.java).list() shouldBe listOf("user_disabled", "user_enabled")
+    }
+
+    @Test
+    fun `role changes only between CONTRIBUTOR and READ_ALL, never for ian or kids, and sign the user out`() {
+        fun patch(user: String, body: Map<String, Any?>) = api.call("PATCH", "/api/v1/users/$user", ian, body)
+
+        patch("matt", mapOf("role" to "READ_ALL")).let { it.statusCode() shouldBe 200; api.body(it)["role"].asString() shouldBe "READ_ALL" }
+        api.get("/api/v1/balances", tokens["matt"]).statusCode() shouldBe 401 // signed out
+        val matt = api.login("matt", "final-matt-1")
+        api.call("POST", "/api/v1/expenses", matt, mapOf("owner" to "elizabeth-rose", "date" to "2026-10-01", "description" to "Expense (x)", "amount" to "1.00")).statusCode() shouldBe 403
+
+        // The same role is a no-op: no sign-out and no audit event.
+        patch("matt", mapOf("role" to "READ_ALL")).statusCode() shouldBe 200
+        api.get("/api/v1/balances", matt).statusCode() shouldBe 200
+        patch("matt", mapOf("role" to "CONTRIBUTOR")).statusCode() shouldBe 200
+        jdbc.sql("select (before->>'role') || '>' || (after->>'role') from audit_event where action = 'user_role_changed' order by id").query(String::class.java).list() shouldBe
+            listOf("CONTRIBUTOR>READ_ALL", "READ_ALL>CONTRIBUTOR")
+
+        patch("ian", mapOf("role" to "READ_ALL")).let { it.statusCode() shouldBe 422; typeOf(it) shouldBe "urn:kinder-ledger:cannot-change-admin-role" }
+        patch("connor", mapOf("role" to "CONTRIBUTOR")).let { it.statusCode() shouldBe 422; typeOf(it) shouldBe "urn:kinder-ledger:invalid-role-change" }
+        patch("matt", mapOf("role" to "ADMIN")).let { it.statusCode() shouldBe 422; typeOf(it) shouldBe "urn:kinder-ledger:invalid-role-change" }
+        patch("matt", mapOf("role" to "READ_OWN")).let { it.statusCode() shouldBe 422; typeOf(it) shouldBe "urn:kinder-ledger:invalid-role-change" }
+        patch("matt", mapOf("role" to "BOSS")).let { it.statusCode() shouldBe 400; typeOf(it) shouldBe "urn:kinder-ledger:validation" }
+        patch("nobody", mapOf("role" to "READ_ALL")).statusCode() shouldBe 404
+
+        // Role is applied before enabled, in one call.
+        patch("laurel", mapOf("role" to "READ_ALL", "enabled" to false)).body().let { api.json.readTree(it) }.let {
+            it["role"].asString() shouldBe "READ_ALL"; it["enabled"].asBoolean() shouldBe false
+        }
+    }
+
+    @Test
+    fun `the users list shows single-use status and expiry`() {
+        fun view(user: String) = api.body(api.get("/api/v1/users", ian)).values().single { it["username"].asString() == user }
+        fun shift(user: String, interval: String) = jdbc.sql("update app_user set password_issued_at = now() - interval '$interval' where username = ?").param(user).update()
+
+        // A fresh database: ian's initial password is single-use but he has used it; micah has nothing yet.
+        jdbc.sql("update app_user set password_hash = null, must_change_password = true, password_single_use = false, password_issued_at = null where username = 'nora'").update()
+        view("nora")["passwordStatus"].asString() shouldBe "none"
+        view("nora")["hasPassword"].asBoolean() shouldBe false
+
+        api.call("POST", "/api/v1/users/nora/password", ian, mapOf("temporaryPassword" to "temp-nora-2")).statusCode() shouldBe 204
+        val issued = view("nora")
+        issued["passwordStatus"].asString() shouldBe "single-use"
+        issued["mustChangePassword"].asBoolean() shouldBe true
+        val expiry = java.time.Instant.parse(issued["singleUseExpiresAt"].asString())
+        val expected = java.time.Instant.now().plus(java.time.Duration.ofDays(7))
+        java.time.Duration.between(expiry, expected).abs().toMinutes() shouldBe 0L
+
+        api.login("nora", "temp-nora-2")
+        view("nora")["passwordStatus"].asString() shouldBe "used"
+        view("nora")["hasPassword"].asBoolean() shouldBe false
+
+        api.call("POST", "/api/v1/users/nora/password", ian, mapOf("temporaryPassword" to "temp-nora-3")).statusCode() shouldBe 204
+        shift("nora", "7 days 1 minute")
+        view("nora")["passwordStatus"].asString() shouldBe "expired"
+
+        api.call("POST", "/api/v1/users/nora/password", ian, mapOf("temporaryPassword" to "temp-nora-4")).statusCode() shouldBe 204
+        api.completeFirstSignIn(api.login("nora", "temp-nora-4"), "nora-final-1")
+        view("nora").let { it["passwordStatus"].asString() shouldBe "set"; it["singleUseExpiresAt"].isNull shouldBe true }
     }
 
     @Test

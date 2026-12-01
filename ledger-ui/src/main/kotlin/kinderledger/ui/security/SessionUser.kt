@@ -22,6 +22,9 @@ data class SessionUser(
 ) : Serializable {
     val isAdmin get() = role == ADMIN
 
+    /** ADMIN and CONTRIBUTOR may add expenses (D-89). */
+    val canAddExpense get() = role == ADMIN || role == CONTRIBUTOR
+
     fun toAuthentication(): Authentication =
         UsernamePasswordAuthenticationToken.authenticated(this, null, listOf(SimpleGrantedAuthority("ROLE_$role")))
 
@@ -29,6 +32,7 @@ data class SessionUser(
 
     companion object {
         const val ADMIN = "ADMIN"
+        const val CONTRIBUTOR = "CONTRIBUTOR"
 
         fun of(r: TokenResponse) = SessionUser(r.user.username, r.user.role, r.user.owner, r.user.ownerName, r.user.mustChangePassword, r.token, r.expiresAt)
     }

@@ -11,6 +11,7 @@ import com.github.tomakehurst.wiremock.http.Fault
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldNotContain
 import kinderledger.ui.security.SessionUser
 import org.junit.jupiter.api.Test
 import org.springframework.mock.web.MockHttpSession
@@ -93,18 +94,43 @@ class AuthFlowTest : UiTest() {
         stub(
             post(urlPathEqualTo("/api/v1/auth/password"))
                 .withHeader("Authorization", equalTo("Bearer token-connor"))
-                .withRequestBody(equalToJson("""{"currentPassword":"temporary-1","newPassword":"my-own-pass"}""")),
+                .withRequestBody(equalToJson("""{"newPassword":"my-own-pass"}""")),
             "login-connor",
         )
         mvc.post("/password") {
             this.session = session
             with(csrf())
-            param("currentPassword", "temporary-1")
             param("newPassword", "my-own-pass")
             param("confirmPassword", "my-own-pass")
         }.andExpect { redirectedUrl("/") }
         session.user().shouldNotBeNull().mustChangePassword shouldBe false
         mvc.get("/") { this.session = session }.andExpect { status { isOk() } }
+    }
+
+    @Test
+    fun `the forced change page has no current-password field, a normal one does`() {
+        mvc.get("/password") { with(signedIn(TestUser.CONNOR, mustChangePassword = true)) }
+            .andReturn().response.contentAsString.let {
+                it shouldContain "Your single-use password has been used."
+                it shouldNotContain "currentPassword"
+            }
+        mvc.get("/password") { with(signedIn(TestUser.CONNOR)) }.andReturn().response.contentAsString shouldContain "currentPassword"
+    }
+
+    @Test
+    fun `a normal change still asks for the current password`() {
+        stub(
+            post(urlPathEqualTo("/api/v1/auth/password"))
+                .withRequestBody(equalToJson("""{"currentPassword":"old-pass-1","newPassword":"my-own-pass"}""")),
+            "login-connor",
+        )
+        mvc.post("/password") {
+            with(signedIn(TestUser.CONNOR))
+            with(csrf())
+            param("currentPassword", "old-pass-1")
+            param("newPassword", "my-own-pass")
+            param("confirmPassword", "my-own-pass")
+        }.andExpect { redirectedUrl("/") }
     }
 
     @Test

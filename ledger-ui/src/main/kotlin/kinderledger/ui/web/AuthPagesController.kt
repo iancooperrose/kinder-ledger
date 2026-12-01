@@ -26,7 +26,7 @@ class AuthPagesController(private val api: LedgerApiClient, private val contextR
         model.addAttribute(
             "message",
             when {
-                "error" in flags -> "Sign-in failed. Check your username and password."
+                "error" in flags -> "Sign-in failed. Check your username and password. A single-use password works for one sign-in and expires; ask ian for a new one."
                 "unavailable" in flags -> "The ledger service isn't answering. Try again in a minute."
                 "expired" in flags -> "Your session ended. Please sign in again."
                 "logout" in flags -> "You're signed out."
@@ -45,7 +45,7 @@ class AuthPagesController(private val api: LedgerApiClient, private val contextR
     /** The API returns a fresh token without the password-change flag; it replaces the one in the session. */
     @PostMapping("/password")
     fun changePassword(
-        @RequestParam currentPassword: String,
+        @RequestParam(required = false) currentPassword: String?,
         @RequestParam newPassword: String,
         @RequestParam confirmPassword: String,
         request: HttpServletRequest,
@@ -56,7 +56,9 @@ class AuthPagesController(private val api: LedgerApiClient, private val contextR
             "The new passwords don't match."
         } else {
             try {
-                val token = api.changePassword(currentPassword, newPassword)
+                // The first change after a single-use sign-in sends no current password: the API has already cleared it (D-91).
+                val pending = (SecurityContextHolder.getContext().authentication?.principal as? SessionUser)?.mustChangePassword == true
+                val token = api.changePassword(if (pending) null else currentPassword.orEmpty(), newPassword)
                 val context = SecurityContextHolder.getContext().apply { authentication = SessionUser.of(token).toAuthentication() }
                 contextRepository.saveContext(context, request, response)
                 return "redirect:/"

@@ -12,7 +12,7 @@ A small, self-hosted ledger for children's allowance, savings interest and spend
 - **Source of truth**: a CSV file in its own git repository. Every change is a git commit, optionally pushed off-site. The database is a working copy, rebuilt from the CSV at every start.
 - **HTTPS** on the home network, with **nightly backups** that never contain password hashes.
 
-> **Status.** This README describes **v1.1.0 Phase 1** (in progress, see [the 1.1.0 plan](context/kinder-ledger-1.1-plan.md)): prebuilt images on GHCR, HTTPS on port 8050, and the `init`, `restore` and `export-ca` commands that run inside the images. The images are published when a `v*` release tag is pushed; until the first release, build them yourself (see [Development](#development)). Later 1.1.0 work (expense entry by family members, import, email/Slack reports, a real certificate) isn't built yet, and the sections marked **(1.1.0)** describe that planned behaviour. The old `ops/*.sh` scripts are for the 1.0 Mac stack only. For the Synology NAS runbook, see [docs/install-synology.md](docs/install-synology.md).
+> **Status.** This README describes **v1.1.0 Phase 1** (in progress, see [the 1.1.0 plan](context/kinder-ledger-1.1-plan.md)): prebuilt images on GHCR, HTTPS on port 8050, and the `init`, `restore` and `export-ca` commands that run inside the images. The images are published when a `v*` release tag is pushed; until the first release, build them yourself (see [Development](#development)). Later 1.1.0 work (expense entry by family members, import, email/Slack reports, a real certificate) isn't built yet, and the sections marked **(1.1.0)** describe that planned behaviour. The old `ops/*.sh` scripts are for the 1.0 Mac stack only. For this family's server (an Intel Mac mini running Ubuntu Server, D-108), see [docs/install-macmini.md](docs/install-macmini.md).
 
 > **Built for one family.** The three children (Connor, Kate and Coop) and the users (ian, aimee, matt, michelle, kristin, laurel, connor, kate, coop) are fixed in the code (`ledger-domain` `Owner`, and Flyway `V1__init.sql`). Another family can run it after changing those two places. Making children and users configurable is a later version.
 
@@ -22,7 +22,7 @@ A small, self-hosted ledger for children's allowance, savings interest and spend
 1. [How it fits together](#how-it-fits-together)
 2. [Requirements](#requirements)
 3. [Install with Docker Compose](#install-with-docker-compose)
-4. [Install on a Synology NAS](#install-on-a-synology-nas)
+4. [Install on the Mac mini (Ubuntu Server)](#install-on-the-mac-mini-ubuntu-server)
 5. [Configuration reference (`.env`)](#configuration-reference-env)
 6. [First sign-in and users](#first-sign-in-and-users)
 7. [HTTPS and certificates](#https-and-certificates)
@@ -71,7 +71,7 @@ What lives where:
 
 ## Requirements
 
-- **Docker Engine 24+ with the Compose plugin v2.20+** (Docker Desktop on macOS/Windows, Docker Engine on Linux, or Container Manager on Synology DSM 7.2+).
+- **Docker Engine 24+ with the Compose plugin v2.20+** (Docker Desktop on macOS/Windows, or Docker Engine on Linux, e.g. Ubuntu Server with Docker's apt repository).
 - **x86_64 (amd64) or ARM64.**
 - **2 GB of free RAM** (two JVMs, PostgreSQL and Caddy use about 1.5 GB) and **2 GB of disk** for the images, plus a few MB a year for data.
 - Read access to the images on GHCR. If the package is private, a GitHub token with `read:packages` and `docker login ghcr.io`.
@@ -80,7 +80,7 @@ What lives where:
 
 ## Install with Docker Compose
 
-These steps work on any Docker host (Linux server, Mac, or a NAS with SSH). They run the prebuilt images, so the server needs no source code.
+These steps work on any Docker host (a Linux server such as the Mac mini running Ubuntu, a Mac, or a NAS with SSH). They run the prebuilt images, so the server needs no source code.
 
 ### 1. Get the install bundle
 
@@ -107,7 +107,7 @@ Edit `.env` and set at least these (full list in the [configuration reference](#
 | `GHCR_OWNER` | The lowercase GitHub owner of the images, e.g. `ian-example` |
 | `POSTGRES_PASSWORD` | Any strong value: `openssl rand -hex 24` |
 | `JWT_SECRET` | 32+ random bytes: `openssl rand -base64 48` |
-| `ADMIN_INITIAL_PASSWORD` | ian's first password, 8–72 characters. It's used only while ian has no password, and must be changed at first sign-in |
+| `ADMIN_INITIAL_PASSWORD` | ian's first password, 8–72 characters. It's single-use: it works for one sign-in, and ian must then choose his own. Blank it after go-live |
 | `SITE_ADDRESSES` | Every name or IP that devices will type, comma-separated, e.g. `myserver.local, 192.168.1.20, localhost` |
 | `DEFAULT_SNI` | The IP from `SITE_ADDRESSES`, so browsing by IP gets the right certificate |
 | `TZ` | Your time zone (allowance runs on Sundays at 00:05 local time) |
@@ -154,15 +154,16 @@ This prints the root certificate's **SHA-256 fingerprint** and expiry, and gives
 
 Go to **`https://<a name from SITE_ADDRESSES>:8050`**. Then continue with [First sign-in and users](#first-sign-in-and-users).
 
-## Install on a Synology NAS
+## Install on the Mac mini (Ubuntu Server)
 
-The step-by-step runbook for a Synology NAS (Intel/AMD, DSM 7.2+ with Container Manager), including moving an existing install over, is in **[docs/install-synology.md](docs/install-synology.md)**. It's written for 1.1.0, with prebuilt images and port 8050. In short:
+The step-by-step runbook for this family's server, an Intel Mac mini running Ubuntu Server LTS with Docker Engine and the compose plugin (D-108), including moving an existing install over, is in **[docs/install-macmini.md](docs/install-macmini.md)**. In short:
 
-1. Install **Container Manager** and enable **SSH**.
-2. Create a shared folder (e.g. `/volume1/docker/kinder-ledger`) and give **uid 10001** (the containers' user) ownership of its `data` and `caddy` folders.
-3. Put `compose.yaml` and `.env` in that folder, with `GHCR_OWNER` set and `HTTPS_PORT=8050`; DSM itself uses 80, 443, 5000 and 5001.
-4. Over SSH: `sudo docker compose pull && sudo docker compose up -d --wait`.
-5. Use Container Manager › Project to watch it.
+1. Install Ubuntu Server LTS (on a 2018 T2 model, via t2linux.org) with OpenSSH, wired Ethernet and a DHCP reservation.
+2. Install Docker Engine and the compose plugin from Docker's apt repository; enable ufw for 22 and 8050 from the LAN.
+3. In `/opt/kinder-ledger`, put `compose.yaml` and `.env` (with `GHCR_OWNER` set), then `mkdir data caddy && sudo chown 10001:10001 data caddy`.
+4. `docker compose pull && docker compose up -d --wait`.
+
+The older Synology runbook, [docs/install-synology.md](docs/install-synology.md), is kept for reference only.
 
 ## Configuration reference (`.env`)
 
@@ -177,7 +178,8 @@ Compose reads `.env` from the project folder. Never commit it.
 | `POSTGRES_PORT` | `5434` | Localhost port for the database (maintenance only) |
 | `TZ` | `America/New_York` | Time zone for allowance Sundays, month-end interest and the 02:15 backup |
 | `JWT_SECRET` | — (**required**) | Signs sign-in tokens; at least 32 bytes. Changing it signs everyone out |
-| `ADMIN_INITIAL_PASSWORD` | — | ian's password, used only while ian has none (first start, or after a restore) |
+| `ADMIN_INITIAL_PASSWORD` | — | ian's single-use password, applied while ian has no password (first start, or after a restore) or his unused one has expired. **Blank it after go-live** |
+| `SINGLE_USE_PASSWORD_DAYS` | `7` | How many days a single-use password stays valid (1–365) |
 | `LEDGER_CATCHUP_ON_START` | `true` | Post due allowance and interest at startup; `false` only for a first, held start |
 | `TLS_MODE` | `local` | `local` = Caddy's own certificate authority. (`cloudflare` is a stub until the real-certificate phase.) An unknown value stops the proxy at startup |
 | `SITE_ADDRESSES` | `localhost` | Names and IPs to issue HTTPS certificates for, comma-separated |
@@ -191,21 +193,27 @@ Compose reads `.env` from the project folder. Never commit it.
 | `DATA_REPO_KNOWN_HOSTS` | — | Host path of a `known_hosts` for the remote; without one the host key is trusted on first use |
 | `LEDGER_FIXED_CLOCK` | — | **Tests only.** Fixes "today"; leave unset |
 
-Coming in 1.1.0: `ACME_EMAIL`, `CLOUDFLARE_API_TOKEN`, `SMTP_*`, `SLACK_WEBHOOK_URL` and `SINGLE_USE_PASSWORD_DAYS` (see the [1.1.0 plan §7](context/kinder-ledger-1.1-plan.md)).
+Coming in 1.1.0: `ACME_EMAIL`, `CLOUDFLARE_API_TOKEN`, `SMTP_*` and `SLACK_WEBHOOK_URL` (see the [1.1.0 plan §7](context/kinder-ledger-1.1-plan.md)).
 
 ## First sign-in and users
 
-1. Sign in as **`ian`** with `ADMIN_INITIAL_PASSWORD`. You're sent to **Change password** before anything else.
+1. Sign in as **`ian`** with `ADMIN_INITIAL_PASSWORD`. You're sent to **Change password** before anything else, and there's no current-password field: the first password is used up by that sign-in.
 2. Check the dashboard balances against your records.
-3. **Admin › Users**: set a **temporary password** for each person and give it to them. They must change it at their first sign-in. (In 1.1.0 these become single-use and expire.)
+3. **Blank `ADMIN_INITIAL_PASSWORD`** in `.env` after go-live (then `docker compose up -d`). While it's set, it is applied again whenever ian has no password or his unused one has expired.
+4. **Admin › Users**: issue a **single-use password** for each person and give it to them.
+   - It works for **one sign-in**. That sign-in takes them straight to **Change password**, where they choose their own; they don't need to type the single-use one again.
+   - It **expires** after `SINGLE_USE_PASSWORD_DAYS` (7 by default). The Users page shows "single-use until …", "expired", or "used (waiting for a new password)".
+   - If someone signs in but leaves without choosing a password, or the password expires, issue a new one. The old session stops working.
 
 | Role | Users | Can |
 |------|-------|-----|
 | Admin | ian | Everything: entries, edits, voids, audits, withholding, interest, settings, users, export, status |
-| Read all | aimee, matt, michelle, kristin, laurel | See every child's balances, ledger, history and withholding (**(1.1.0)**: plus micah and nora, and adding Spending expenses) |
+| Contributor | micah, nora, and (from the 1.1.0 upgrade) aimee, matt, michelle, kristin, laurel | See every child's balances, ledger, history and withholding, and **Add expense** (a Spending withdrawal). They can't edit or void, not even their own |
+| Read all | none by default | The same view as a contributor, without Add expense |
 | Read own | connor, kate, coop | See only their own child. Anything else answers "not found" |
 
-Passwords are 8–72 characters. Disabling a user, or setting a new password for them, signs them out everywhere at once.
+- ian can move an adult between **Contributor** and **Read all** on **Admin › Users**. ian's own role and the children's roles can't change. A role change **signs that user out**; they sign in again.
+- Passwords are 8–72 characters. Disabling a user, or issuing a new password for them, signs them out everywhere at once.
 
 ## HTTPS and certificates
 
@@ -267,7 +275,7 @@ docker compose up -d --wait
 - `restore` refuses to run if anything else is connected to the database (the API, say) or the database isn't empty. If the API started on an empty database, it would post allowance before the withholding came back.
 - After a restore:
   - nobody has a password;
-  - ian signs in with `ADMIN_INITIAL_PASSWORD` and sets temporary passwords for everyone else;
+  - ian signs in with `ADMIN_INITIAL_PASSWORD` and issues single-use passwords to everyone else;
   - the ledger reloads from the CSV.
 
 **Moving to another server:**
@@ -340,4 +348,5 @@ The `ops/*.sh` scripts (`init-data-repo.sh`, `restore.sh`, `export-ca.sh`, `back
 | [context/kinder-ledger-1.1-plan.md](context/kinder-ledger-1.1-plan.md) | The v1.1.0 implementation plan |
 | [context/kinder-ledger-decisions.md](context/kinder-ledger-decisions.md) | Every decision (D-xx), with who made it |
 | [context/kinder-ledger-risks.md](context/kinder-ledger-risks.md) | Risks (R-xx) and their status |
-| [docs/install-synology.md](docs/install-synology.md) | Installing on a Synology NAS, and moving an existing install there |
+| [docs/install-macmini.md](docs/install-macmini.md) | Installing on the Mac mini (Ubuntu Server), moving an existing install there, and later internet access |
+| [docs/install-synology.md](docs/install-synology.md) | Superseded Synology NAS runbook (reference only) |

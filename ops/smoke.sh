@@ -135,6 +135,7 @@ ian="$(body .token)"
 ok "ian's password changed"
 expect 204 "temporary password for connor" POST /users/connor/password "$ian" '{"temporaryPassword":"connor-temp-1"}'
 login connor connor-temp-1 >/dev/null && ok "connor signs in with the temporary password"
+expect 401 "connor's single-use password works once" POST /auth/login "" '{"username":"connor","password":"connor-temp-1"}'
 # A withholding override, so step 6 can show overrides survive a restore.
 req GET "/children/kathleen-bouchard/schedule?past=1&next=3" "$ian" >/dev/null
 sunday="$(body '[.[] | select(.canWithhold and (.posted | not))][0].sunday')"
@@ -183,9 +184,9 @@ ok "ian signs in with ADMIN_INITIAL_PASSWORD"
 [[ "$(req POST /auth/password "$token" "{\"currentPassword\":\"$admin_initial\",\"newPassword\":\"$admin_pass\"}")" == 200 ]] || fail "change ian's password"
 ian="$(body .token)"
 req GET /users "$ian" >/dev/null
-[[ "$(body 'length')" == 9 ]] || fail "expected 9 users"
+[[ "$(body 'length')" == 11 ]] || fail "expected 11 users"
 [[ "$(body '[.[] | select(.hasPassword and .username != "ian")] | length')" == 0 ]] || fail "a restored user has a password"
-ok "9 users back; only ian has a password"
+ok "11 users back; only ian has a password"
 req GET "/children/kathleen-bouchard/overrides?from=$sunday&to=$sunday" "$ian" >/dev/null
 [[ "$(body '.[0].reason')" == "smoke test" ]] || fail "override not restored"
 ok "withholding override for $sunday restored"

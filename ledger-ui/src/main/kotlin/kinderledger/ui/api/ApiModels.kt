@@ -79,7 +79,20 @@ data class Adjustment(val computedBalance: String, val verifiedBalance: String, 
 data class Tier(val minBalance: String, val maxBalance: String?, val monthlyRate: String?, val label: String)
 data class InterestSettings(val tiers: List<Tier>, val marketMonthlyRate: String?)
 
-data class AdminUser(val username: String, val role: String, val owner: String?, val enabled: Boolean, val hasPassword: Boolean, val mustChangePassword: Boolean)
+data class AdminUser(
+    val username: String,
+    val role: String,
+    val owner: String?,
+    val enabled: Boolean,
+    val hasPassword: Boolean,
+    val mustChangePassword: Boolean,
+    /** `none`, `single-use`, `expired`, `used` or `set`. */
+    val passwordStatus: String,
+    val singleUseExpiresAt: Instant?,
+) {
+    /** Only the adults swap between CONTRIBUTOR and READ_ALL (D-102). */
+    val roleChangeable get() = role == "CONTRIBUTOR" || role == "READ_ALL"
+}
 
 data class SystemEvent(val at: OffsetDateTime, val kind: String, val outcome: String, val message: String)
 data class Commit(val id: String, val message: String, val at: Instant, val author: String)
@@ -115,6 +128,8 @@ data class CreateTransaction(
     val kind: String,
     val acknowledgeNegativeBalance: Boolean,
 )
+
+data class CreateExpense(val owner: String, val date: LocalDate, val description: String, val amount: String, val acknowledgeNegativeBalance: Boolean)
 
 data class EditTransaction(val date: LocalDate?, val description: String?, val amount: String?, val acknowledgeNegativeBalance: Boolean)
 data class AdjustmentRequest(val owner: String, val type: String, val asOf: LocalDate, val verifiedBalance: String, val acknowledgeNegativeBalance: Boolean)

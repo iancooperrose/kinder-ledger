@@ -42,22 +42,29 @@ class ApiClient(context: ConfigurableApplicationContext) {
         return body(r)["token"].asString()
     }
 
+    /** The first change after a single-use sign-in sends no current password (D-91). */
+    fun completeFirstSignIn(token: String, new: String): String {
+        val r = call("POST", "/api/v1/auth/password", token, mapOf("newPassword" to new))
+        check(r.statusCode() == 200) { "first sign-in: ${r.statusCode()} ${r.body()}" }
+        return body(r)["token"].asString()
+    }
+
     /**
-     * The go-live flow for all 9 users (D-37): ian logs in with the initial password and changes it, then
-     * sets temporary passwords; each user logs in and changes theirs. Returns username -> working token.
+     * The go-live flow for all 11 users (D-37, D-91): ian signs in with the initial password and chooses his own,
+     * then issues single-use passwords; each user signs in once and chooses theirs. Returns username -> working token.
      */
     fun provisionAll(): Map<String, String> {
-        val ian = changePassword(login("ian", ApiHarness.ADMIN_INITIAL_PASSWORD), ApiHarness.ADMIN_INITIAL_PASSWORD, "ian-password-1")
+        val ian = completeFirstSignIn(login("ian", ApiHarness.ADMIN_INITIAL_PASSWORD), "ian-password-1")
         val tokens = mutableMapOf("ian" to ian)
         for (user in USERS - "ian") {
             val set = call("POST", "/api/v1/users/$user/password", ian, mapOf("temporaryPassword" to "temp-$user-1"))
             check(set.statusCode() == 204) { "set $user: ${set.statusCode()} ${set.body()}" }
-            tokens[user] = changePassword(login(user, "temp-$user-1"), "temp-$user-1", "final-$user-1")
+            tokens[user] = completeFirstSignIn(login(user, "temp-$user-1"), "final-$user-1")
         }
         return tokens
     }
 
     companion object {
-        val USERS = listOf("ian", "aimee", "matt", "michelle", "kristin", "laurel", "connor", "kate", "coop")
+        val USERS = listOf("ian", "aimee", "matt", "michelle", "kristin", "laurel", "micah", "nora", "connor", "kate", "coop")
     }
 }

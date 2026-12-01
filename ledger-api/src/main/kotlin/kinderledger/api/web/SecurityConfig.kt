@@ -28,8 +28,9 @@ import jakarta.servlet.http.HttpServletResponse
 
 /**
  * Access rules (plan §4.7). Roles gate actions; which children a user sees is applied in the queries.
- * A token issued while a password change is required carries no role, so it can only call
- * `/auth/password` and `/me`.
+ * A token issued while a password change is required (a first sign-in with a single-use password, D-91)
+ * carries no role, so it can call only `GET /me`, `POST /auth/password` and the public endpoints.
+ * Everything else, `POST /expenses` included, answers 403 `password-change-required`.
  */
 @Configuration
 @EnableWebSecurity
@@ -53,7 +54,8 @@ class SecurityConfig(private val json: JsonMapper) {
                 for (adminOnly in listOf("/api/v1/export.csv", "/api/v1/users/**", "/api/v1/settings/**", "/api/v1/jobs/**", "/api/v1/system/**")) {
                     authorize(adminOnly, hasRole("ADMIN"))
                 }
-                authorize(HttpMethod.GET, "/api/v1/**", hasAnyRole("ADMIN", "READ_ALL", "READ_OWN"))
+                authorize(HttpMethod.POST, "/api/v1/expenses", hasAnyRole("ADMIN", "CONTRIBUTOR")) // D-89
+                authorize(HttpMethod.GET, "/api/v1/**", hasAnyRole("ADMIN", "CONTRIBUTOR", "READ_ALL", "READ_OWN"))
                 authorize("/api/v1/**", hasRole("ADMIN")) // every write (D-30)
                 authorize(anyRequest, denyAll)
             }

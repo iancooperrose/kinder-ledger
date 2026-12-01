@@ -27,6 +27,7 @@ ledger:
     token-ttl: 8h
     admin-initial-password: ${ADMIN_INITIAL_PASSWORD:}
     bcrypt-cost: 12
+    single-use-password-days: ${SINGLE_USE_PASSWORD_DAYS:7}
 
 server:
   port: 8081

@@ -1,0 +1,10 @@
+@import kinderledger.ui.api.Child
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param children: List<Child>
+@param form: FormState
+@template.layout(ctx = ctx, title = "Add expense", content = @`
+    <h1>Add expense</h1>
+    <p>Spending withdrawal for a child. Only ian can change or void it.</p>
+    @template.fragments.expenseForm(ctx = ctx, children = children, form = form)
+`)

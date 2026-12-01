@@ -116,7 +116,7 @@ class LedgerLoadTest {
             ctx.jdbc().sql("select reason from allowance_override").query(String::class.java).single() shouldBe "room not cleaned"
             ctx.jdbc().sql("select count(*) from audit_event").query(Long::class.java).single() shouldBe 1L
             ctx.jdbc().sql("select value from setting where key = 'market_monthly_rate'").query(String::class.java).single() shouldBe "0.0030"
-            ctx.jdbc().sql("select count(*) from app_user").query(Long::class.java).single() shouldBe 9L
+            ctx.jdbc().sql("select count(*) from app_user").query(Long::class.java).single() shouldBe 11L
         }
     }
 

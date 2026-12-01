@@ -30,9 +30,10 @@ object Stubs {
         .withBody(body(name))
 }
 
-/** The three kinds of user (plan §4.7), signed in the way [kinderledger.ui.security.SecurityConfig] signs them in. */
+/** The kinds of user (plan §4.7), signed in the way [kinderledger.ui.security.SecurityConfig] signs them in. */
 enum class TestUser(val role: String, val owner: String?, val ownerName: String?) {
     IAN("ADMIN", null, null),
+    MICAH("CONTRIBUTOR", null, null),
     AIMEE("READ_ALL", null, null),
     CONNOR("READ_OWN", "connor-bouchard", "Connor Bouchard");
 

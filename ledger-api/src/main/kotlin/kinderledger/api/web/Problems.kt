@@ -1,7 +1,9 @@
 package kinderledger.api.web
 
 import kinderledger.api.allowance.OverrideNotAllowedException
+import kinderledger.api.auth.CannotChangeAdminRoleException
 import kinderledger.api.auth.CannotDisableAdminException
+import kinderledger.api.auth.InvalidRoleChangeException
 import kinderledger.api.auth.InvalidPasswordException
 import kinderledger.api.interest.InterestNotAllowedException
 import kinderledger.api.auth.LoginFailedException
@@ -53,6 +55,12 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
 
     @ExceptionHandler(CannotDisableAdminException::class)
     fun cannotDisableAdmin(e: CannotDisableAdminException) = problem(HttpStatus.UNPROCESSABLE_CONTENT, "cannot-disable-admin", e.message)
+
+    @ExceptionHandler(CannotChangeAdminRoleException::class)
+    fun cannotChangeAdminRole(e: CannotChangeAdminRoleException) = problem(HttpStatus.UNPROCESSABLE_CONTENT, "cannot-change-admin-role", e.message)
+
+    @ExceptionHandler(InvalidRoleChangeException::class)
+    fun invalidRoleChange(e: InvalidRoleChangeException) = problem(HttpStatus.UNPROCESSABLE_CONTENT, "invalid-role-change", e.message)
 
     @ExceptionHandler(LoginFailedException::class)
     fun loginFailed(e: LoginFailedException) = problem(HttpStatus.UNAUTHORIZED, "unauthorized", e.message)

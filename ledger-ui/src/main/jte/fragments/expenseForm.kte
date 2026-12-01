@@ -1,0 +1,22 @@
+@import kinderledger.ui.api.Child
+@import kinderledger.ui.web.*
+@param ctx: PageContext
+@param children: List<Child>
+@param form: FormState
+<section id="expense-form">
+    @template.fragments.formOutcome(form = form)
+    @if(form.confirm != null)
+        @template.fragments.confirmNegative(ctx = ctx, action = "/expenses", target = "#expense-form", form = form)
+    @else
+        <form method="post" action="/expenses" hx-post="/expenses" hx-target="#expense-form" hx-swap="outerHTML">
+            @template.fragments.csrf(ctx = ctx)
+            <div class="grid">
+                <label>Child @template.fragments.childOptions(children = children, form = form)</label>
+                <label>Date <input type="date" name="date" value="${form["date"]}" required></label>
+                <label>Amount <input name="amount" inputmode="decimal" value="${form["amount"]}" placeholder="12.50" required></label>
+            </div>
+            <label>Description <input name="description" value="${form["description"]}" maxlength="200" placeholder="Expense (store)" required></label>
+            <button type="submit">Add expense</button>
+        </form>
+    @endif
+</section>

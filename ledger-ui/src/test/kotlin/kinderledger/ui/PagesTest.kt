@@ -36,6 +36,7 @@ class PagesTest : UiTest() {
     @MethodSource("adminPages")
     fun `admin pages render for the admin and are forbidden to everyone else`(path: String, marker: String) {
         page(TestUser.IAN, path) shouldContain marker
+        forbidden(TestUser.MICAH, path)
         forbidden(TestUser.AIMEE, path)
         forbidden(TestUser.CONNOR, path)
         api.verify(0, getRequestedFor(urlPathEqualTo("/api/v1/export.csv")))
@@ -114,7 +115,7 @@ class PagesTest : UiTest() {
         page(TestUser.IAN, "/") shouldContain "New entry"
         page(TestUser.IAN, "/withholding") shouldContain "hx-post=\"/withholding/connor-bouchard/2026-11-01\""
 
-        for (user in listOf(TestUser.AIMEE, TestUser.CONNOR)) {
+        for (user in listOf(TestUser.MICAH, TestUser.AIMEE, TestUser.CONNOR)) {
             val txn = page(user, "/transactions/$TXN")
             txn shouldNotContain "/edit"
             txn shouldNotContain "/void"
@@ -124,6 +125,32 @@ class PagesTest : UiTest() {
             nav shouldNotContain "/export"
             page(user, "/withholding") shouldNotContain "hx-post"
         }
+    }
+
+    @Test
+    fun `Add expense appears for contributors and the admin, not for read-only users and kids`() {
+        for (user in listOf(TestUser.IAN, TestUser.MICAH)) {
+            page(user, "/") shouldContain """<a href="/expenses/new">Add expense</a>"""
+            page(user, "/") shouldContain "/expenses/new?owner=connor-bouchard"
+            page(user, "/ledger") shouldContain "Add expense"
+        }
+        for (user in listOf(TestUser.AIMEE, TestUser.CONNOR)) {
+            page(user, "/") shouldNotContain "Add expense"
+            page(user, "/ledger") shouldNotContain "Add expense"
+        }
+    }
+
+    @Test
+    fun `the users page shows the role, single-use status and expiry, with the role picker only for adults`() {
+        val html = page(TestUser.IAN, "/admin/users")
+        html shouldContain "single-use until Wed 4 Nov 2026 09:30 UTC"
+        html shouldContain "used (waiting for a new password)"
+        html shouldContain "expired"
+        html shouldContain "no password"
+        html shouldContain "/admin/users/michelle/role"
+        html shouldContain "/admin/users/aimee/role"
+        html shouldNotContain "/admin/users/connor/role"
+        html shouldNotContain "/admin/users/ian/role"
     }
 
     @Test
@@ -151,7 +178,7 @@ class PagesTest : UiTest() {
             Arguments.of("/admin/adjust", "Audit"),
             Arguments.of("/admin/interest", "Post interest"),
             Arguments.of("/admin/settings", "Interest (market)"),
-            Arguments.of("/admin/users", "must change password"),
+            Arguments.of("/admin/users", "single-use until"),
             Arguments.of("/admin/status", "3893 rows"),
             Arguments.of("/export", "Export CSV"),
         )

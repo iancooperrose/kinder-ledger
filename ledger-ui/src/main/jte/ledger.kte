@@ -4,6 +4,9 @@
 !{val f = ledger.filter}
 @template.layout(ctx = ctx, title = "Ledger", content = @`
     <h1>Ledger</h1>
+    @if(ctx.canAddExpense)
+        <p><a href="/expenses/new${if (f.owner.isNullOrBlank()) "" else "?owner=" + f.owner}">Add expense</a></p>
+    @endif
     <form method="get" action="/ledger" class="filters"
           hx-get="/ledger" hx-target="#ledger-table" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change, submit">
         <div class="grid">

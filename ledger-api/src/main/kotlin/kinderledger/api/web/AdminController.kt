@@ -2,8 +2,11 @@ package kinderledger.api.web
 
 import kinderledger.api.admin.TransactionService
 import kinderledger.api.allowance.SettingsRepository
+import kinderledger.api.auth.AppUser
+import kinderledger.api.auth.AuthProperties
 import kinderledger.api.auth.AuthService
 import kinderledger.api.auth.CurrentUser
+import kinderledger.api.auth.Role
 import kinderledger.api.auth.UserRepository
 import kinderledger.api.interest.InterestSettingsService
 import kinderledger.api.ledger.DataRepo
@@ -11,10 +14,7 @@ import kinderledger.api.ledger.LedgerLoadState
 import kinderledger.api.ledger.LedgerLoader
 import kinderledger.api.ledger.WriteResult
 import kinderledger.api.ledger.byCode
-import kinderledger.domain.AccountType
 import kinderledger.domain.Kind
-import kinderledger.domain.Money
-import kinderledger.domain.Owner
 import kinderledger.domain.csv.CsvLedgerCodec
 import org.springframework.format.annotation.DateTimeFormat
 import org.springframework.http.HttpHeaders
@@ -60,8 +60,36 @@ data class EditTransactionRequest(
 data class VoidRequest(val acknowledgeNegativeBalance: Boolean = false)
 data class AdjustmentRequest(val owner: String, val type: String, val asOf: LocalDate, val verifiedBalance: String, val acknowledgeNegativeBalance: Boolean = false)
 data class AdjustmentView(val computedBalance: String, val verifiedBalance: String, val difference: String, val transactions: List<TransactionView>, val warnings: List<WarningView>)
-data class UserAdminView(val username: String, val role: String, val owner: String?, val enabled: Boolean, val hasPassword: Boolean, val mustChangePassword: Boolean)
-data class UserPatchRequest(val enabled: Boolean? = null)
+/**
+ * `passwordStatus`: `none` (no password), `single-use` (issued, not yet used), `expired` (single-use, past its expiry),
+ * `used` (signed in once, new password pending) or `set` (the user's own).
+ */
+data class UserAdminView(
+    val username: String,
+    val role: String,
+    val owner: String?,
+    val enabled: Boolean,
+    val hasPassword: Boolean,
+    val mustChangePassword: Boolean,
+    val passwordStatus: String,
+    val singleUseExpiresAt: Instant?,
+) {
+    companion object {
+        fun of(u: AppUser, props: AuthProperties, now: Instant): UserAdminView {
+            val expiresAt = if (u.passwordSingleUse) u.passwordIssuedAt?.let(props::singleUseExpiry) else null
+            val status = when {
+                u.passwordSingleUse && u.passwordHash == null -> "used"
+                u.passwordSingleUse -> if (expiresAt == null || !now.isBefore(expiresAt)) "expired" else "single-use"
+                u.passwordHash == null -> "none"
+                else -> "set"
+            }
+            return UserAdminView(u.username, u.role.name, u.owner?.slug, u.enabled, u.passwordHash != null, u.mustChangePassword, status, expiresAt)
+        }
+    }
+}
+
+/** Send `enabled`, `role` or both. Role is CONTRIBUTOR or READ_ALL, for the adults only. */
+data class UserPatchRequest(val enabled: Boolean? = null, val role: String? = null)
 
 data class EventView(val at: OffsetDateTime, val kind: String, val outcome: String, val message: String)
 data class CommitView(val id: String, val message: String, val at: Instant, val author: String)
@@ -88,6 +116,7 @@ class AdminController(
     private val repo: DataRepo,
     private val settings: SettingsRepository,
     private val interestSettings: InterestSettingsService,
+    private val authProperties: AuthProperties,
     private val clock: Clock,
 ) {
 
@@ -141,13 +170,19 @@ class AdminController(
     }
 
     @GetMapping("/users")
-    fun users() = users.findAll().map { UserAdminView(it.username, it.role.name, it.owner?.slug, it.enabled, it.passwordHash != null, it.mustChangePassword) }
+    fun users(): List<UserAdminView> {
+        val now = Instant.now()
+        return users.findAll().map { UserAdminView.of(it, authProperties, now) }
+    }
 
     @PatchMapping("/users/{username}")
     fun patchUser(@AuthenticationPrincipal jwt: Jwt, @PathVariable username: String, @RequestBody body: UserPatchRequest): UserAdminView {
-        val enabled = body.enabled ?: throw BadRequestException("nothing to change: send {\"enabled\": true|false}")
-        val u = auth.setEnabled(actor(jwt), username, enabled)
-        return UserAdminView(u.username, u.role.name, u.owner?.slug, u.enabled, u.passwordHash != null, u.mustChangePassword)
+        if (body.enabled == null && body.role == null) throw BadRequestException("nothing to change: send {\"enabled\": true|false} or {\"role\": \"CONTRIBUTOR\"|\"READ_ALL\"}")
+        val role = body.role?.let { r -> Role.entries.firstOrNull { it.name == r } ?: throw BadRequestException("unknown role '$r'") }
+        var u: AppUser? = null
+        if (role != null) u = auth.setRole(actor(jwt), username, role)
+        if (body.enabled != null) u = auth.setEnabled(actor(jwt), username, body.enabled)
+        return UserAdminView.of(u!!, authProperties, Instant.now())
     }
 
     @GetMapping("/system/status")
@@ -170,8 +205,8 @@ class AdminController(
     }
 
     private fun actor(jwt: Jwt) = CurrentUser.of(jwt).username
-    private fun owner(slug: String) = Owner.bySlug(slug) ?: throw BadRequestException("unknown owner '$slug'")
-    private fun type(code: String) = AccountType.byCode(code) ?: throw BadRequestException("type must be spending or savings")
-    private fun money(text: String) = Money.parseCsv(text.trim()) ?: throw BadRequestException("amount '$text' must have exactly 2 decimals, e.g. 12.50")
+    private fun owner(slug: String) = parseOwner(slug)
+    private fun type(code: String) = parseType(code)
+    private fun money(text: String) = parseMoney(text)
     private fun view(r: WriteResult) = WriteView(r.rows.map(TransactionView::of), r.warnings.map(WarningView::of))
 }

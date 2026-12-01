@@ -118,7 +118,7 @@ class AdminPagesController(private val api: LedgerApiClient) {
         return "admin/users"
     }
 
-    /** Sets a temporary password; the user must change it at the next sign-in (D-37). */
+    /** Issues a single-use password: it works for one sign-in, until it expires (D-37, D-91). The API calls it a temporary password. */
     @PostMapping("/admin/users/{username}/password")
     fun temporaryPassword(
         @PathVariable username: String,
@@ -128,8 +128,26 @@ class AdminPagesController(private val api: LedgerApiClient) {
         model: Model,
     ): String {
         val form = Forms.submit(mapOf("username" to username), response) {
-            api.setTemporaryPassword(username, Forms.required(temporaryPassword, "Temporary password"))
-            FormState(done = "Temporary password set for $username.")
+            api.setTemporaryPassword(username, Forms.required(temporaryPassword, "Single-use password"))
+            val until = api.users().firstOrNull { it.username == username }?.singleUseExpiresAt
+            FormState(done = "Single-use password set for $username. It works once" + (until?.let { ", until ${Fmt.instant(it)}" } ?: "") + ".")
+        }
+        return usersFragment(form, request, model)
+    }
+
+    /** CONTRIBUTOR or READ_ALL, for the adults only; the user signs in again (D-62, D-102). */
+    @PostMapping("/admin/users/{username}/role")
+    fun role(
+        @PathVariable username: String,
+        @RequestParam(required = false) role: String?,
+        request: HttpServletRequest,
+        response: HttpServletResponse,
+        model: Model,
+    ): String {
+        val form = Forms.submit(mapOf("username" to username), response) {
+            val r = Forms.required(role, "Role")
+            api.setRole(username, r)
+            FormState(done = "$username is now $r. They need to sign in again.")
         }
         return usersFragment(form, request, model)
     }

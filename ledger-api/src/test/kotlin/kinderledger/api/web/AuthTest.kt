@@ -93,14 +93,22 @@ class AuthTest {
 
     @Test
     fun `password rules and wrong current password are rejected`() {
-        val token = api.login("ian", ApiHarness.ADMIN_INITIAL_PASSWORD)
-        fun change(current: String, new: String) = api.call("POST", "/api/v1/auth/password", token, mapOf("currentPassword" to current, "newPassword" to new))
+        val pending = api.login("ian", ApiHarness.ADMIN_INITIAL_PASSWORD)
+        fun change(token: String, current: String?, new: String) =
+            api.call("POST", "/api/v1/auth/password", token, listOfNotNull(current?.let { "currentPassword" to it }, "newPassword" to new).toMap())
 
-        change("wrong-current-pw", "a-good-password").let { it.statusCode() shouldBe 400; type(it) shouldBe "urn:kinder-ledger:invalid-password" }
-        change(ApiHarness.ADMIN_INITIAL_PASSWORD, "short").statusCode() shouldBe 400
-        change(ApiHarness.ADMIN_INITIAL_PASSWORD, "x".repeat(73)).statusCode() shouldBe 400
-        change(ApiHarness.ADMIN_INITIAL_PASSWORD, ApiHarness.ADMIN_INITIAL_PASSWORD).statusCode() shouldBe 400
-        change(ApiHarness.ADMIN_INITIAL_PASSWORD, "a-good-password").statusCode() shouldBe 200
+        // On the pending token no current password is needed, but the rules still apply.
+        change(pending, null, "short").let { it.statusCode() shouldBe 400; type(it) shouldBe "urn:kinder-ledger:invalid-password" }
+        change(pending, null, "x".repeat(73)).statusCode() shouldBe 400
+        change(pending, null, "a-good-password").statusCode() shouldBe 200
+
+        // On a normal token the current password is required and must match.
+        val token = api.login("ian", "a-good-password")
+        change(token, "wrong-current-pw", "another-good-pw").let { it.statusCode() shouldBe 400; type(it) shouldBe "urn:kinder-ledger:invalid-password" }
+        change(token, null, "another-good-pw").statusCode() shouldBe 400
+        change(token, "a-good-password", "short").statusCode() shouldBe 400
+        change(token, "a-good-password", "a-good-password").statusCode() shouldBe 400
+        change(token, "a-good-password", "another-good-pw").statusCode() shouldBe 200
     }
 
     @Test

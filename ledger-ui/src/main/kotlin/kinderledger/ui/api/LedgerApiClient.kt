@@ -64,8 +64,9 @@ class LedgerApiClient(properties: UiProperties, json: JsonMapper) {
     fun login(username: String, password: String): TokenResponse =
         post("/auth/login", mapOf("username" to username, "password" to password))
 
-    fun changePassword(current: String, new: String): TokenResponse =
-        post("/auth/password", mapOf("currentPassword" to current, "newPassword" to new))
+    /** [current] is null for the first change after a single-use sign-in; the API then needs no current password (D-91). */
+    fun changePassword(current: String?, new: String): TokenResponse =
+        post("/auth/password", if (current == null) mapOf("newPassword" to new) else mapOf("currentPassword" to current, "newPassword" to new))
 
     // Reads (scoped by the API, D-32)
 
@@ -96,6 +97,9 @@ class LedgerApiClient(properties: UiProperties, json: JsonMapper) {
     fun voidTransaction(id: String, acknowledgeNegativeBalance: Boolean): WriteResult =
         post("/transactions/$id/void", mapOf("acknowledgeNegativeBalance" to acknowledgeNegativeBalance))
 
+    /** A Spending withdrawal for a child, by a contributor or the admin (D-89). */
+    fun createExpense(body: CreateExpense): WriteResult = post("/expenses", body)
+
     fun adjust(body: AdjustmentRequest): Adjustment = post("/adjustments", body)
 
     fun postInterest(owner: String, month: String, replace: Boolean): WriteResult =
@@ -121,6 +125,9 @@ class LedgerApiClient(properties: UiProperties, json: JsonMapper) {
 
     fun setEnabled(username: String, enabled: Boolean): AdminUser =
         http.patch().uri("/users/{u}", username).body(mapOf("enabled" to enabled)).retrieve().body(AdminUser::class.java)!!
+
+    fun setRole(username: String, role: String): AdminUser =
+        http.patch().uri("/users/{u}", username).body(mapOf("role" to role)).retrieve().body(AdminUser::class.java)!!
 
     fun status(): SystemStatus = get({ it.path("/system/status").build() })
 

@@ -196,3 +196,22 @@ Choices made while building Phase 1 (`kinder-ledger-1.1-phase1-tasks.md`).
 | D-105 | **In-image ops:** `api init --seed -\|--empty` is a JGit subcommand of the API jar, reading the seed on stdin. `backup restore [file]` refuses while any other client is connected to the database (`pg_stat_activity`), or when the database isn't empty (D-77 kept without docker access). `proxy export-ca` is used with `exec`, not `run`. The repo's `ops/*.sh` 1.0 scripts stay frozen, because the live Mac stack bind-mounts them, and are removed after the move. | Analyst (to confirm with owner) |
 | D-106 | **Image tags:** releases use semver tags; an `rc` gets only `<version>` and `sha-*`. `1.1` and `latest` move only on final releases, which differs from the literal §6 of the 1.1 plan. Image paths use the lowercased GitHub owner, and the release bundle's `compose.yaml` presets the owner and version. | Analyst (to confirm with owner) |
 | D-107 | **Compose stays portable** (R-1.1-02): smoke and E2E pass `--env-file` on every call (no `COMPOSE_ENV_FILES`), and always export `COMPOSE_PROJECT_NAME`, because the db `container_name` interpolates it. The optional key-file mounts default to `/dev/null`. `compose.yaml` refuses to run without `GHCR_OWNER`. | Analyst (to confirm with owner) |
+
+## Hosting change (2026-11-21)
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-108 | **The server is an Intel Mac mini running Ubuntu Server LTS with Docker Engine and the compose plugin**, instead of the Synology NAS (changes D-84). It runs the same linux/amd64 images from GHCR, with only `compose.yaml` + `.env` on the box (D-85 unchanged). The NAS isn't used to run the app; it may serve as a backup target later. The runbook is `docs/install-macmini.md`; `docs/install-synology.md` is kept for reference, not maintained. | Owner |
+| D-109 | **Internet access comes later through Cloudflare Tunnel plus Cloudflare Access**, from the same home server: a `cloudflared` container connects out, with no port forwarding, and Access (email one-time code, free tier) sits in front of the app's own login. Until then the site stays LAN-only (D-86's "home network only" holds for 1.1.0). If home hosting proves unreliable, the same compose bundle moves to a small VPS by backup and restore. | Owner |
+| D-110 | **No Kubernetes in 1.1.x.** Docker Compose on the Mac mini; k3s is reconsidered with the v2.0.0 "kubernetes support" item. | Owner |
+
+## v1.1.0 Phase 2 (2026-12-01)
+
+Choices made while building Phase 2 (`kinder-ledger-1.1-phase2-tasks.md`).
+
+| ID | Decision | Made by |
+|----|----------|---------|
+| D-111 | **Single-use passwords:** the first sign-in clears the stored hash (a compare-and-set, so of two racing sign-ins exactly one wins) and returns a `pwd_change` token that can call only `/me` and the password change. That first change needs no current password. Expiry is checked at sign-in against real time and fails with the same generic 401. A user may choose the same string ian issued; nothing is left to compare against. Using a single-use password isn't audited; issuing and changing are. | Analyst (to confirm with owner) |
+| D-112 | **`ADMIN_INITIAL_PASSWORD` is re-applied at start** while ian has no password or an expired single-use one (his only recovery from a lost session). Blank it in `.env` once live. At the V3 upgrade, pending 1.0 temporary passwords become single-use with 7 days from the upgrade. | Analyst (to confirm with owner) |
+| D-113 | **Roles change only between CONTRIBUTOR and READ_ALL**, by ian; there is never a second admin, and kids stay READ_OWN. A role change signs the user out (`token_version`). Contributors' expenses are audited as `create` under their own name. | Analyst (to confirm with owner) |
+| D-114 | **Phase 4 will have to extend the users backup** (`email`, `email_enabled`, `slack_enabled` aren't in it), which ends the byte-identical rule between `ledger-backup/*.sh` and the frozen `ops/` copies. | Analyst (to confirm with owner) |

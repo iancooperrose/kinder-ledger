@@ -7,24 +7,39 @@
     @template.fragments.formOutcome(form = form)
     <figure>
     <table>
-        <thead><tr><th>User</th><th>Role</th><th>Child</th><th>Status</th><th>Temporary password</th><th></th></tr></thead>
+        <thead><tr><th>User</th><th>Role</th><th>Child</th><th>Status</th><th>Single-use password</th><th></th></tr></thead>
         <tbody>
         @for(u in users)
             <tr id="user-${u.username}">
                 <td>${u.username}</td>
-                <td>${u.role}</td>
+                <td>
+                    @if(u.roleChangeable)
+                        <form method="post" action="/admin/users/${u.username}/role" hx-post="/admin/users/${u.username}/role" hx-target="#users" hx-swap="outerHTML" hx-trigger="change">
+                            @template.fragments.csrf(ctx = ctx)
+                            <select name="role" aria-label="Role of ${u.username}">
+                                <option value="CONTRIBUTOR" selected="${u.role == "CONTRIBUTOR"}">CONTRIBUTOR</option>
+                                <option value="READ_ALL" selected="${u.role == "READ_ALL"}">READ_ALL</option>
+                            </select>
+                            <noscript><button type="submit">Set</button></noscript>
+                        </form>
+                    @else
+                        ${u.role}
+                    @endif
+                </td>
                 <td>${u.owner}</td>
                 <td>
                     @if(!u.enabled)disabled
-                    @elseif(!u.hasPassword)no password
-                    @elseif(u.mustChangePassword)must change password
+                    @elseif(u.passwordStatus == "none")no password
+                    @elseif(u.passwordStatus == "single-use")single-use until ${if (u.singleUseExpiresAt != null) Fmt.instant(u.singleUseExpiresAt) else ""}
+                    @elseif(u.passwordStatus == "expired")expired
+                    @elseif(u.passwordStatus == "used")used (waiting for a new password)
                     @else active
                     @endif
                 </td>
                 <td>
                     <form method="post" action="/admin/users/${u.username}/password" hx-post="/admin/users/${u.username}/password" hx-target="#users" hx-swap="outerHTML">
                         @template.fragments.csrf(ctx = ctx)
-                        <input type="text" name="temporaryPassword" minlength="8" maxlength="72" autocomplete="off" aria-label="Temporary password for ${u.username}" required>
+                        <input type="text" name="temporaryPassword" minlength="8" maxlength="72" autocomplete="off" aria-label="Single-use password for ${u.username}" required>
                         <button type="submit">Set</button>
                     </form>
                 </td>

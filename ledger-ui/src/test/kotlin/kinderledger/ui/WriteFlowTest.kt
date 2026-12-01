@@ -132,12 +132,20 @@ class WriteFlowTest : UiTest() {
     }
 
     @Test
-    fun `users can be given a temporary password and disabled`() {
+    fun `users can be given a single-use password and disabled`() {
         api.stubFor(post(urlPathEqualTo("/api/v1/users/connor/password")).willReturn(aResponse().withStatus(204)))
         stub(patch(urlPathEqualTo("/api/v1/users/connor")), "users")
         mvc.post("/admin/users/connor/password") { admin("temporaryPassword" to "temp-pass-1") }
-            .andReturn().response.contentAsString shouldContain "Temporary password set for connor."
+            .andReturn().response.contentAsString shouldContain "Single-use password set for connor. It works once, until Tue 20 Oct 2026 09:30 UTC."
         api.verify(postRequestedFor(urlPathEqualTo("/api/v1/users/connor/password")).withRequestBody(equalToJson("""{"temporaryPassword":"temp-pass-1"}""")))
+    }
+
+    @Test
+    fun `the admin can change a user's role`() {
+        stub(patch(urlPathEqualTo("/api/v1/users/michelle")), "user-michelle-read-all")
+        mvc.post("/admin/users/michelle/role") { admin("role" to "READ_ALL") }
+            .andReturn().response.contentAsString shouldContain "michelle is now READ_ALL. They need to sign in again."
+        api.verify(patchRequestedFor(urlPathEqualTo("/api/v1/users/michelle")).withRequestBody(equalToJson("""{"role":"READ_ALL"}""")))
     }
 
     @Test

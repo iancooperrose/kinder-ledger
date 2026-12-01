@@ -76,6 +76,7 @@ class SecurityConfig {
                 // Admin-only pages and every write (plan §4.7); the API enforces the same rules.
                 authorize("/admin/**", hasRole(SessionUser.ADMIN))
                 authorize("/transactions/new", hasRole(SessionUser.ADMIN))
+                authorize("/expenses/**", hasAnyRole(SessionUser.ADMIN, SessionUser.CONTRIBUTOR))
                 authorize("/export", hasRole(SessionUser.ADMIN))
                 authorize("/export.csv", hasRole(SessionUser.ADMIN))
                 authorize(HttpMethod.POST, "/transactions/**", hasRole(SessionUser.ADMIN))

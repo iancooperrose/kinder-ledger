@@ -18,6 +18,9 @@
                     </tbody>
                 </table>
                 <footer>
+                    @if(ctx.canAddExpense)
+                        <p><a href="/expenses/new?owner=${card.child.id}">Add expense</a></p>
+                    @endif
                     @if(card.next != null)
                         Next allowance ${Fmt.date(card.next.sunday)}:
                         ${Fmt.money(card.next.spending ?: "0.00")} + ${Fmt.money(card.next.savings ?: "0.00")}

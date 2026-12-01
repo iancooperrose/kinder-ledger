@@ -1,5 +1,7 @@
 # Installing Kinder Ledger on the Synology NAS
 
+> **Superseded by [install-macmini.md](install-macmini.md) (D-108); kept for reference, not maintained.**
+
 The runbook for **this family's NAS**: a Synology Intel/AMD model, DSM 7.2+ with Container Manager. It installs Kinder Ledger from prebuilt images, serves it on **port 8050**, and moves the live data over from the Mac (`loch`). Decisions D-84 to D-97 are in [the decisions file](../context/kinder-ledger-decisions.md), and the work is in [the 1.1.0 plan](../context/kinder-ledger-1.1-plan.md).
 
 > **Status: for v1.1.0.** **Phase 1** is built: the four images (`api`, `ui`, `proxy`, `backup`), the in-image `init`, `restore` and `export-ca` commands, and port 8050. It's tested on the Mac, **not yet on the NAS**, so steps marked *verify on the NAS* are unconfirmed. The images reach GHCR when the first `v*` release tag is pushed (use `KL_VERSION=1.1.0-rc.1` for the first one). Steps marked **(P4)**, **(P6)** etc. still need that later phase. The Mac install in the [README](../README.md) uses the same images.

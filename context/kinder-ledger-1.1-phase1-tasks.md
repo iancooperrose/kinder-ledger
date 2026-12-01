@@ -1,6 +1,6 @@
 # v1.1.0 Phase 1 — Task Plan (local build)
 
-From `kinder-ledger-1.1-plan.md` §3, §4.1 and §6 Phase 1, and decisions D-84 to D-103. The owner prerequisites P-1 to P-6 aren't done yet, so this round covers only what can be built and verified **on the Mac (arm64)**. Publishing to GHCR, the NAS install and the move from the Mac are in the handoff list (§H).
+From `kinder-ledger-1.1-plan.md` §3, §4.1 and §6 Phase 1, and decisions D-84 to D-103. The owner prerequisites P-1 to P-6 aren't done yet, so this round covers only what can be built and verified **on the Mac (arm64)**. Publishing to GHCR, the install on the server (Mac mini, D-108) and the move from the Mac are in the handoff list (§H).
 
 ## Rule 0: don't disturb the live Mac stack
 The live stack runs as compose project `kinder-ledger` (containers `kinder-ledger-{db,api,ui,proxy,backup}`), using `./data` and `certs/caddy`. It **bind-mounts `./ops/Caddyfile`, `./ops/backup.sh` and `./ops/empty`** from the working tree.
@@ -222,7 +222,7 @@ docker ps --format '{{.Names}} {{.Ports}}' | grep '^kinder-ledger-'   # live sta
       - Troubleshooting: 8050;
       - Development: `ops/build-images.sh`, `compose.build.yaml`, `ops/smoke.sh [--images TAG]`, `E2E_IMAGES`;
       - note that the old `ops/*.sh` scripts are for the 1.0 Mac stack only.
-    - **docs/install-synology.md:**
+    - **docs/install-synology.md** (done; superseded by `docs/install-macmini.md` for the server (Mac mini), D-108):
       - §3.2: add `GHCR_OWNER`;
       - §3.3: add an ACL check (`ls -le`; if it shows `+`, `sudo synoacltool -del <dir>`), marked "verify on the NAS";
       - §4.6: `exec proxy export-ca`, not `run --rm`, because `run` starts the depends_on chain;
@@ -264,10 +264,10 @@ docker ps --format '{{.Names}} {{.Ports}}' | grep '^kinder-ledger-'   # live sta
 ## H — Owner handoff (deferred)
 - **H-1 (P-1):** create the private repo, decide about `wip/` (the tests need the seed), and push. Then check that CI is green.
 - **H-2:** tag `v1.1.0-rc.1`. Check that the release publishes 4 multi-arch images plus the bundle.
-- **H-3 (P-3, P-4):** create the PAT and run `docker login ghcr.io` on the Mac and the NAS. Get the NAS ready.
+- **H-3 (P-3, P-4):** create the PAT and run `docker login ghcr.io` on the Mac and the server (Mac mini). Get the server ready (`docs/install-macmini.md` §2–4).
 - **H-4:** run `GHCR_OWNER=<owner> ops/smoke.sh --images 1.1.0-rc.1` on the Mac.
-- **H-5:** run smoke on the NAS in a throwaway project on spare ports. It needs jq, openssl, curl, git, the seed and sudo. Check `docker stats` (R-1.1-01).
-- **H-6 (P-2):** set up the data repo, the deploy key and known_hosts on the NAS.
-- **H-7:** do the NAS install and the move (install-synology §3–4), then check the Phase 1 gate on the NAS.
+- **H-5:** run smoke on the server (Mac mini) in a throwaway project on spare ports. It needs jq, openssl, curl, git, the seed and sudo. Check `docker stats` (R-1.1-01).
+- **H-6 (P-2):** set up the data repo, the deploy key and known_hosts on the server (Mac mini).
+- **H-7:** do the install on the server (Mac mini) and the move (install-macmini §5–6), then check the Phase 1 gate on the server.
 - **H-8:** don't recreate the Mac stack from the new compose before the move. If you must, set `GHCR_OWNER=local`, `KL_VERSION=dev`, `HTTPS_PORT=443` and `CADDY_DIR=./certs/caddy` in `.env`, then run `ops/build-images.sh dev`.
 - **H-9:** after retiring the Mac, delete the old `ops/*` scripts and update D-80 and D-83.

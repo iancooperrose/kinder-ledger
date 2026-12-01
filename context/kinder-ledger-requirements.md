@@ -69,13 +69,14 @@ These refine `kinder-ledger-1.0-notes.md`. Decision IDs refer to `kinder-ledger-
 | User | Role | Can see | Can change |
 |------|------|---------|------------|
 | ian | Admin | All children, all accounts | Everything: deposits, withdrawals, edits, withholding, Market APR, settings |
-| aimee, matt, michelle, kristin, laurel | Read-only (all) | All children, all accounts | Nothing |
+| aimee, matt, michelle, kristin, laurel, micah, nora | Contributor (D-102) | All children, all accounts | Add expenses (Spending withdrawals); nothing else, not even their own entries (D-89) |
+| (any adult ian chooses) | Read-only (all) | All children, all accounts | Nothing |
 | connor | Read-only (own) | Connor Bouchard's accounts only | Nothing |
 | kate | Read-only (own) | Kathleen Bouchard's accounts only | Nothing |
 | coop | Read-only (own) | Elizabeth Rose's accounts only | Nothing |
 
 - Read-only users can also see the **edit history** and **withholding** within their scope, and **change their own password**. **CSV export is admin only** (D-38).
-- Login is username + password. Ian sets the first passwords, and users must change theirs at first login (D-36, D-37).
+- Login is username + password. Ian issues single-use passwords: each works for one sign-in and expires (7 days by default), and the user then chooses their own (D-36, D-37, D-91). Ian can move an adult between Contributor and Read-only (all); that signs them out (D-62).
 - Access is enforced **by the API on every request**, including lists, balances, totals, and history. A read-only (own) user must not be able to see another child's data, even in totals (D-32).
 
 ## Version 2

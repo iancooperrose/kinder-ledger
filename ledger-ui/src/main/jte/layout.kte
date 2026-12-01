@@ -24,6 +24,9 @@
                 <li><a href="/" aria-current="${if (ctx.active("/")) "page" else null}">Dashboard</a></li>
                 <li><a href="/ledger" aria-current="${if (ctx.active("/ledger")) "page" else null}">Ledger</a></li>
                 <li><a href="/withholding" aria-current="${if (ctx.active("/withholding")) "page" else null}">Withholding</a></li>
+                @if(ctx.canAddExpense)
+                    <li><a href="/expenses/new" aria-current="${if (ctx.active("/expenses")) "page" else null}">Add expense</a></li>
+                @endif
                 @if(ctx.isAdmin)
                     <li><a href="/transactions/new" aria-current="${if (ctx.active("/transactions/new")) "page" else null}">New entry</a></li>
                     <li>

@@ -5,7 +5,29 @@
     "owner": null,
     "enabled": true,
     "hasPassword": true,
-    "mustChangePassword": false
+    "mustChangePassword": false,
+    "passwordStatus": "set",
+    "singleUseExpiresAt": null
+  },
+  {
+    "username": "michelle",
+    "role": "CONTRIBUTOR",
+    "owner": null,
+    "enabled": true,
+    "hasPassword": true,
+    "mustChangePassword": true,
+    "passwordStatus": "single-use",
+    "singleUseExpiresAt": "2026-11-04T09:30:00Z"
+  },
+  {
+    "username": "micah",
+    "role": "CONTRIBUTOR",
+    "owner": null,
+    "enabled": true,
+    "hasPassword": false,
+    "mustChangePassword": true,
+    "passwordStatus": "used",
+    "singleUseExpiresAt": "2026-11-04T09:30:00Z"
   },
   {
     "username": "aimee",
@@ -13,7 +35,9 @@
     "owner": null,
     "enabled": true,
     "hasPassword": false,
-    "mustChangePassword": false
+    "mustChangePassword": false,
+    "passwordStatus": "none",
+    "singleUseExpiresAt": null
   },
   {
     "username": "connor",
@@ -21,6 +45,8 @@
     "owner": "connor-bouchard",
     "enabled": true,
     "hasPassword": true,
-    "mustChangePassword": true
+    "mustChangePassword": true,
+    "passwordStatus": "expired",
+    "singleUseExpiresAt": "2026-10-20T09:30:00Z"
   }
 ]

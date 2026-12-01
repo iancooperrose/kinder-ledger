@@ -164,7 +164,7 @@
       "ChangePasswordRequest" : {
         "properties" : {
           "currentPassword" : {
-            "type" : "string"
+            "type" : [ "string", "null" ]
           },
           "newPassword" : {
             "type" : "string"
@@ -266,6 +266,27 @@
             "type" : "string"
           },
           "outcome" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "ExpenseRequest" : {
+        "properties" : {
+          "acknowledgeNegativeBalance" : {
+            "type" : "boolean"
+          },
+          "amount" : {
+            "type" : "string"
+          },
+          "date" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "owner" : {
             "type" : "string"
           }
         },
@@ -738,8 +759,15 @@
           "owner" : {
             "type" : [ "string", "null" ]
           },
+          "passwordStatus" : {
+            "type" : "string"
+          },
           "role" : {
             "type" : "string"
+          },
+          "singleUseExpiresAt" : {
+            "format" : "date-time",
+            "type" : [ "string", "null" ]
           },
           "username" : {
             "type" : "string"
@@ -751,6 +779,9 @@
         "properties" : {
           "enabled" : {
             "type" : [ "boolean", "null" ]
+          },
+          "role" : {
+            "type" : [ "string", "null" ]
           }
         },
         "type" : "object"
@@ -1190,6 +1221,34 @@
           }
         },
         "tags" : [ "allowance-controller" ]
+      }
+    },
+    "/api/v1/expenses" : {
+      "post" : {
+        "operationId" : "create_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ExpenseRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/WriteView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "expense-controller" ]
       }
     },
     "/api/v1/export.csv" : {
