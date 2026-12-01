@@ -81,6 +81,7 @@ Reply "confirmed", or give your changes. These are the analyst's calls, already 
 - [ ] **D-104:** a single HTTPS port, 8050; the plain-HTTP 8080 port is gone. Phones download the root certificate over HTTPS after accepting one warning.
 - [ ] **D-105:** `backup restore` refuses while anything is connected to the database, or when the database isn't empty. The old `ops/` scripts stay frozen until the old Mac is retired.
 - [ ] **D-106:** release candidates don't move the `1.1` and `latest` image tags; only final releases do.
+- [ ] **D-111 to D-114:** single-use password behaviour, `ADMIN_INITIAL_PASSWORD` re-applied while ian has no password, roles only CONTRIBUTOR/READ_ALL, and the Phase 4 backup-script change. See the decisions file.
 - [ ] **D-107:** compose and smoke avoid newer compose features, and `compose.yaml` refuses to run without `GHCR_OWNER`.
 - [ ] **Phase 2 defaults:**
   - there is never a second admin; roles switch only between CONTRIBUTOR and READ_ALL;
@@ -94,7 +95,6 @@ Reply "confirmed", or give your changes. These are the analyst's calls, already 
 - [ ] **After 1.1.0 (You):** internet access with Cloudflare Tunnel and Access (D-109), runbook **§9**.
 
 ## What Claude is working on
-- [~] **Phase 2:** users, CONTRIBUTOR role, single-use passwords, expenses (branch `v1.1/phase-2`).
-- [~] Rewriting the 1.1 plan and writing `docs/install-macmini.md` for the Mac mini (D-108).
-- [ ] After Phase 2: point the README at the Mac mini runbook, then commit.
+- [x] **Phase 2** built and committed on `v1.1/phase-2` (local gate passed: 484 API, 98 UI, 95 domain tests, smoke, E2E 9/9). Needs the server upgrade to `v1.1.0-rc.2` once the repo and server exist.
+- [x] 1.1 plan, `docs/install-macmini.md` and the README now describe the Mac mini (D-108).
 - [ ] Next: Phase 3 (import, export everything, the dashboard full name), then Phase 4 (reports) and Phase 5 (the `kl` CLI).
