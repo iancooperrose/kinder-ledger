@@ -242,7 +242,7 @@ On the router, reserve **`<ip>`** for the Mac mini's **wired** MAC address (`ip 
 ## 4. GitHub access
 
 ### 4.1 Pulling images from GHCR
-1. On GitHub, create a **fine-grained personal access token** with **`read:packages`** for `<owner>` (P-3). If fine-grained tokens can't be given package access for `<owner>`, use a classic token with only `read:packages`. *(verify on GitHub at the time)* Give it a long expiry and put a reminder in the calendar (R-1.1-06).
+1. On GitHub, create a **classic** personal access token (Settings › Developer settings › Personal access tokens › Tokens (classic)) with **only `read:packages`** (P-3). GitHub's container registry doesn't accept fine-grained tokens. Give it a long expiry and put a reminder in the calendar (R-1.1-06).
 2. Log in as `<admin-user>` (the user that runs `docker compose`):
 
    ```bash

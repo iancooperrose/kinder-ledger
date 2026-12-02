@@ -33,7 +33,7 @@ Background: the v1.1.0 plan is `context/kinder-ledger-1.1-plan.md`; decisions ar
 - [ ] **(You)** In each of the four packages, open Package settings and check that the visibility is **Private** and that the repo has access.
 
 ### 3. GitHub tokens and the data repo (P-2, P-3)
-- [ ] **(You)** Create a fine-grained personal access token: Settings › Developer settings › Fine-grained tokens. Give it **read access to packages** only (the "Packages: Read" permission; for a classic token, `read:packages`) and the longest expiry you're comfortable with. **Put a calendar reminder a week before it expires.** Keep it in your password manager; it's used in §4 of the runbook.
+- [ ] **(You)** Create a **classic** personal access token (GitHub's container registry doesn't accept fine-grained tokens): Settings › Developer settings › Personal access tokens › **Tokens (classic)** › Generate new token (classic). Tick **only `read:packages`** and choose the longest expiry you're comfortable with. **Put a calendar reminder a week before it expires.** GitHub shows it once, so copy it straight into your password manager. You'll type it on the Mac mini with `docker login ghcr.io -u <your-github-login>` (runbook §4); it never goes into the repo.
 - [ ] **(You)** Create a second private repo `kinder-ledger-data`, **empty**, the same way as step 1. The deploy key is added from the Mac mini in runbook §4 (with **write** access).
 
 ### 4. Mac mini hardware facts
